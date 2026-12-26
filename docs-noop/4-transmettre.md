@@ -13,14 +13,14 @@
 | GitHub | `gh auth login`, avec accès à `noop-base` (privé) et `noop-whoop` |
 
 ```bash
-gh repo clone youssef-aitelourf/noop-base
+gh repo clone youssef-aitelourf/noop-base -- -b feat/comptes
 ```
 
 ```bash
-gh repo clone youssef-aitelourf/noop-whoop
+gh repo clone youssef-aitelourf/noop-whoop -- -b feat/comptes-invitation
 ```
 
-Dans `noop-base`, prendre la branche `feat/comptes`. Dans `noop-whoop`, la branche `feat/comptes-invitation`.
+Ces commandes prennent directement les bonnes branches. La documentation n'est pas encore sur `main`.
 
 ## 3. Ce qui n'est pas dans GitHub
 
