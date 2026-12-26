@@ -1,9 +1,24 @@
 # Ce qu'il faut transmettre
 
-## 1. Choisir la machine
+## 1. Préparer le Mac distant
 
-- **Mac distant avec Xcode 26** : tout est possible. C'est le bon choix pour les étapes 2, 3 et 6.
-- **Linux** : serveur et écriture du code seulement. Les écrans se vérifient ailleurs.
+Youssef a choisi un Mac. Il peut tout faire : serveur, app, simulateur et Maestro.
+
+1. Installer **Xcode 26** ou plus récent, l'ouvrir une fois, accepter sa licence et installer un simulateur iOS avec l'iPhone 17 Pro.
+2. Installer [Homebrew](https://brew.sh), puis les outils :
+
+```bash
+brew install gh xcodegen openjdk@17 uv mobile-dev-inc/tap/maestro
+```
+
+3. Installer Grok Build :
+
+```bash
+curl -fsSL https://x.ai/cli/unified/install.sh | bash
+```
+
+4. Cloner les dépôts **hors de Documents et du Bureau**, par exemple dans `~/noop` : macOS y bloque certains tests.
+5. Prévoir 16 Go de mémoire au moins, et une seule construction à la fois.
 
 ## 2. Donner accès au code
 
@@ -38,16 +53,16 @@ Ces commandes prennent directement les bonnes branches. La documentation n'est p
 `scp`, depuis ce Mac, pour la base d'aliments (remplacer `MACHINE`) :
 
 ```bash
-scp ~/Documents/Projets/noop-whoop/server/build/foods.db MACHINE:noop-whoop/server/build/
+scp ~/Documents/Projets/noop-whoop/server/build/foods.db MACHINE:noop/noop-whoop/server/build/
 ```
 
-Créer d'abord le dossier `noop-whoop/server/build` sur l'autre machine.
+Créer d'abord le dossier `~/noop/noop-whoop/server/build` sur l'autre machine.
 
 ## 4. Ce qu'il ne faut pas transmettre
 
 - Le mot de passe de ton VPS et celui de ton compte Noop.
 - `~/.config/noop/age.key`, qui ouvre les sauvegardes. Garde-la sur ce Mac et fais-en une copie sûre. Elle ne sert qu'à restaurer.
-- Ton compte Apple, sauf pour l'étape Apple Santé, que tu fais toi-même sur ce Mac.
+- Ton compte Apple, sauf pour l'étape Apple Santé, que tu fais toi-même sur ton Mac actuel.
 - Tes vraies données de santé.
 
 Le mot de passe de ton VPS a été écrit dans une ancienne conversation : change-le.
@@ -79,7 +94,6 @@ Réponds en français simple, avec « tu ». Ne fusionne, ne publie et ne déplo
 
 | Question | Avant |
 | --- | --- |
-| Mac distant ou Linux | De commencer |
 | Mettre les comptes en ligne | L'essai de l'app avec ton vrai compte |
 | Qui paie l'IA du coach | L'étape 3 |
 | Copier les mesures brutes du bracelet | L'étape 4 |
