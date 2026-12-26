@@ -1,0 +1,100 @@
+# État du projet au 26 décembre 2026
+
+## En bref
+
+- **L'app actuelle est en service** : version 0.1.70 dans SideStore, avec son serveur en ligne. Elle reste en place jusqu'à l'étape 7.
+- **La nouvelle app part de NOOP 12** (`ryanbr/noop`, v12.0.0). Les étapes 0 et 1 sont codées et testées sur Mac.
+- **Les comptes ne sont pas en ligne** : le serveur du VPS tourne encore avec l'ancienne version.
+- **Rien n'a été testé sur un vrai iPhone** pour la nouvelle app, **ni avec un vrai bracelet** pour les deux.
+
+## Où est le code
+
+| Quoi | Dépôt | Branche |
+| --- | --- | --- |
+| App actuelle, publiée | `noop-whoop` | `main` |
+| Serveur avec les comptes (étape 1) | `noop-whoop` | `feat/comptes-invitation`, pas fusionnée, pas déployée |
+| Base de la nouvelle app (étape 0) | `noop-base` | `main` |
+| Nouvelle app avec les comptes (étape 1) | `noop-base` | `feat/comptes`, pas fusionnée |
+
+Les autres branches de `noop-whoop` sont d'anciens travaux déjà repris dans `main`. Ne pas repartir d'elles.
+
+## Étape 0 : la base NOOP, faite
+
+- NOOP se construit pour le simulateur et pour l'iPhone, avec ses widgets, sans l'app de montre.
+- L'app d'essai a son propre identifiant et s'installe à côté de l'app actuelle.
+- Pas, poids, pouls au repos, sommeil et séances d'Apple Santé sont lus avec les bonnes valeurs sur 7 jours. Une deuxième synchronisation ne crée pas de doublon.
+- Tests de NOOP : 6 613 lancés, 6 échecs dus à la langue du Mac ou aux tests eux-mêmes.
+- **Pas fait** : l'essai sur iPhone avec SideStore (Apple Santé, widgets, rafraîchissement). Youssef l'a repoussé.
+
+## Étape 1 : les comptes, codée et testée
+
+**Serveur** (`noop-whoop/server`)
+
+| Pour qui | Routes |
+| --- | --- |
+| Public | `POST /v1/auth/login`, `register`, `recover`, `logout` |
+| Son compte | `GET /v1/account` ; `POST /v1/account/password`, `recovery-code`, `delete` ; `DELETE /v1/account/devices/{id}` |
+| Propriétaire | `GET` et `POST /v1/invitations`, `DELETE /v1/invitations/{code}`, `GET /v1/people`, `POST /v1/people/{id}/disable`, `enable`, `recovery-code` |
+
+- Une invitation sert à une personne et expire après 7 jours.
+- Le code de secours s'affiche une seule fois ; le serveur n'en garde qu'une empreinte. L'utiliser change le mot de passe, déconnecte les autres appareils et crée un nouveau code.
+- Mot de passe : 12 caractères au moins. C'est le seul écart avec les croquis.
+- Supprimer un compte efface ses données tout de suite. Elles restent dans les sauvegardes chiffrées 14 jours au plus.
+
+**App** (`noop-base`)
+
+- `Packages/NoopCloud` : appels au serveur, jeton dans le trousseau.
+- `StrandiOS/Account` : écrans de connexion, inscription, secours, compte et invitations. On y accède par « Plus » puis « Mon compte ».
+- « Continuer sans compte » laisse NOOP utilisable seul.
+- L'adresse du serveur vient de `NOOP_SERVER`, dans un fichier ignoré par Git. Vide, l'app la demande.
+- Les écrans sont dans le style de NOOP. Notre style arrive à l'étape 6.
+
+Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes-resultat-sombre.png), [final](croquis/comptes-resultat-final.png).
+
+**Vérifié**
+
+| Vérification | Résultat |
+| --- | --- |
+| Tests du serveur | 359 réussis, 1 ignoré |
+| Tests de `NoopCloud` | 6 réussis |
+| Parcours Maestro des comptes (4) | Réussis, chacun au moins une fois sur la version finale |
+| Parcours Maestro de l'étape 0 (5) | Réussis |
+| Construction iPhone, version finale | Réussie |
+| Outils Python de NOOP | 120 réussis |
+
+**Pas vérifié** : les tests de l'app Mac de NOOP (`StrandTests`) depuis l'ajout des comptes, le parcours « sécurité » en thème clair, un vrai iPhone, le vrai serveur.
+
+**Reste pour finir l'étape 1**, avec l'accord de Youssef :
+
+1. Fusionner `feat/comptes-invitation` dans `main` de `noop-whoop`. Cela publie aussi une nouvelle version de l'app actuelle dans SideStore.
+2. Déployer le serveur, puis lancer `make-owner` pour le compte de Youssef (voir [5-commandes.md](5-commandes.md)).
+3. Vérifier que le compte existant se connecte et que toutes ses données sont là.
+4. Fusionner `feat/comptes` dans `main` de `noop-base`.
+
+## Les données en ligne
+
+Le serveur garde un compte, avec les aliments notés, objectifs, aliments personnels, profil, lignes du coach, poids et séances. Un test automatique prouve que la mise à jour des comptes garde tout. Une sauvegarde chiffrée part chaque nuit, 14 sont gardées.
+
+L'app actuelle copie ses données vers le serveur. **La nouvelle app ne copie encore rien** : c'est l'étape 4.
+
+## Défauts connus
+
+| Défaut | Quand le corriger |
+| --- | --- |
+| Page Sommeil de NOOP vide quand le sommeil vient seulement d'Apple Santé | Étape 2 |
+| Sommeil d'avant minuit compté la veille (lu dans le code, à prouver par un test) | Étape 2 |
+| Traduction française incomplète, « vous » au lieu de « tu » | Étape 6 |
+| D'autres langues disent encore qu'il n'y a pas de cloud | Étape 6 |
+| L'audit de traduction de NOOP signale 21 lignes : nos textes sont dans leur propre fichier `Account.xcstrings` | Attendu |
+| iOS propose d'enregistrer le mot de passe même après une connexion ratée | Étape 6, à revoir |
+| Un écran noir vu une fois au premier lancement de l'app actuelle, au simulateur | À surveiller |
+
+## Le bracelet
+
+Attendu le lundi 28 ou le mardi 29 décembre 2026.
+
+Dans l'app actuelle, six défauts ont été corrigés dans la 0.1.68 par comparaison avec NOOP 12 : réponses lues au mauvais endroit, mesures inconnues perdues, heure jamais réglée, mémoire lue trop rarement, appairage refusé non signalé, températures inventées. La 0.1.70 a retiré la VFC estimée. Rien n'a servi sur un vrai bracelet.
+
+Dans la nouvelle app, c'est la liaison de NOOP qui sert. Nos corrections n'ont pas à y être reportées.
+
+À savoir : un bracelet qui enregistre en version 25 ne donne pas le pouls dans sa mémoire. Il faut alors le pouls en direct la nuit.

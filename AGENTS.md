@@ -1,4 +1,74 @@
-# AGENTS.md — working on NOOP
+# AGENTS.md: Noop, our fork of NOOP
+
+This is Youssef's private iPhone app, built on NOOP 12.0.0. **Part 1 is ours and wins over everything below it.**
+Part 2 is NOOP's own guide, kept unchanged because it explains the code we build on.
+
+# Part 1: our rules
+
+## Start here
+
+Read [docs-noop/LISEZ-MOI.md](docs-noop/LISEZ-MOI.md), then `1-etat.md` (state), `2-plan.md` (plan) and
+`3-consignes.md` (what Youssef asked for). Commands are in `5-commandes.md`.
+
+- **Current work: step 2, nutrition.** Sketches and plan first, code after Youssef agrees.
+- **At the end of step 2, stop.** Youssef decides what comes next.
+- The server, the published app and the nutrition and coach code to reuse are in the sibling repository `../noop-whoop`.
+
+## How to work
+
+1. Say what you will touch before changing anything. New screens need sketches, a plan and Youssef's agreement.
+2. One new branch per step, from `main`: `feat/<short-name>` or `fix/<short-name>`. Tell Youssef its name.
+   Step 2 starts from `feat/comptes` until that branch is merged.
+3. Write the tests with the code. Run them, then the Maestro flows. After a fix, replay only what was fixed.
+4. Show real captures with made-up data: light, dark, largest text, French and English.
+5. Update `docs-noop/1-etat.md` and `docs-noop/2-plan.md` in the same branch.
+6. **Ask before merging to `main`, publishing to SideStore, deploying the server or changing Caddy.**
+   An agreement covers that one release only. App and server are released together.
+
+Talk to Youssef in simple French, with "tu". Say plainly what was not tested. Collect his remarks without coding
+until he says to start. Code, comments and commits are in English; the app speaks French and English.
+
+## What changes from NOOP's guide
+
+| NOOP's guide says | Here |
+| --- | --- |
+| No server, no account, no cloud | Accounts, nutrition, coach and sync use Youssef's own server. No other destination, no telemetry |
+| Keep Android and Mac identical | iPhone only. Do not port our additions, do not break the shared packages |
+| All text in `Localizable.xcstrings`, ten languages | Our screens have their own string table, French and English |
+| PRs go to `ryanbr/noop` | Never push or open a PR there. `upstream` is read-only |
+
+Everything else still applies: Bluetooth safety, additive database migrations, design tokens, clean-room rules,
+licence. The licence is PolyForm Noncommercial: personal use only, keep `LICENSE` and the notices.
+
+## Code rules
+
+- Our code lives in its own folders: `Packages/NoopCloud`, `StrandiOS/Account`, `Tests-E2E`, `docs-noop`.
+  Touch NOOP's files as little as possible, so its next versions can still be merged.
+- Never invent a value. Missing data is shown as missing. Food values come from the database, never from the model.
+- The coach changes nothing without Youssef's agreement.
+- NOOP must stay usable without an account and without network.
+- A new saved field is optional, so that older data still loads.
+- Tokens go in the Keychain. Never log strap frames, serial numbers, tokens or health data.
+- No Apple Health writing in the trial version until step 7: it would duplicate the published app's data.
+
+## Machine limits
+
+- iPhone builds, simulator and Maestro need a Mac with Xcode 26 (iOS 26 SDK). Linux can do the server and the pure
+  Swift packages only. On Linux, never claim that a screen works: say it was not built.
+- One Xcode build at a time, never during Maestro. Turn the simulator off after the tests.
+- Write long command output to `logs/` or `build/`; both are ignored by Git.
+- Only `app-build` and `swift-packages` are enabled on GitHub. Mac minutes are limited: check a step, not every commit.
+
+## Git and secrets
+
+- Add files one by one. No `git add -A`, no force push, no history rewriting.
+- No password, key, server address, e-mail or real health data in Git, even though this repository is private.
+  The server's name goes in the ignored `Config/BundleIdSecrets.xcconfig`. Use `noop.example.com` in examples.
+- Never ask Youssef for a password in the conversation.
+
+---
+
+# Part 2: NOOP's guide (upstream)
 
 Guidance for anyone (human or AI agent) submitting a pull request. This is the high-signal map;
 [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) is the full guide (BLE safety contract, design-system

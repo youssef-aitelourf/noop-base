@@ -1,6 +1,14 @@
 appId: com.youssefaitelourf.essai.noop
-name: Un serveur injoignable est dit clairement, et l'app s'ouvre sans compte
+name: L'app s'ouvre sans compte, et un serveur injoignable est dit clairement
 ---
+- launchApp:
+    clearState: true
+    arguments: { "-noop.onboarded": "YES", "-noop.acceptedTermsVersion": "2.0", "-noop.lastSeenChangelogVersion": "12.0.0", "-noop.account.testServer": "none" }
+- extendedWaitUntil: { visible: "Continuer sans compte", timeout: 60000 }
+- tapOn: "Continuer sans compte"
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 30000 }
+- assertNotVisible: "Se connecter"
+# Last, because iOS then offers to save the password in a window that Maestro cannot see.
 - launchApp:
     clearState: true
     arguments: { "-noop.onboarded": "YES", "-noop.acceptedTermsVersion": "2.0", "-noop.lastSeenChangelogVersion": "12.0.0", "-noop.account.testServer": "none" }
@@ -17,9 +25,3 @@ name: Un serveur injoignable est dit clairement, et l'app s'ouvre sans compte
 - tapOn: { text: "Se connecter", index: 1 }
 - extendedWaitUntil: { visible: "Serveur injoignable.*", timeout: 20000 }
 - takeScreenshot: 13-injoignable
-- tapOn: { id: "BackButton" }
-# iOS offers to save the password that was typed.
-- tapOn: { text: "Plus tard", optional: true }
-- tapOn: "Continuer sans compte"
-- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 30000 }
-- assertNotVisible: "Se connecter"
