@@ -1,0 +1,21 @@
+appId: com.youssefaitelourf.essai.noop
+name: Après une fermeture, tout est encore là et rien n'est en double
+---
+- stopApp
+- launchApp
+- tapOn: "Plus"
+- swipe: { start: "50%,70%", end: "50%,20%" }
+- runFlow:
+    when: { notVisible: "Apple Santé" }
+    commands: [ tapOn: "Data|DATA|Données" ]
+- swipe: { start: "50%,70%", end: "50%,20%" }
+- tapOn: "Apple Santé"
+- tapOn: "Synchroniser maintenant"
+- extendedWaitUntil: { visible: "Connecté", timeout: 30000 }
+- assertVisible: "6.000"
+- tapOn: "Sommeil"
+- waitForAnimationToEnd
+- takeScreenshot: sommeil-apple
+- tapOn: "Aujourd'hui"
+- waitForAnimationToEnd
+- takeScreenshot: accueil-apple

@@ -1,0 +1,25 @@
+appId: com.youssefaitelourf.essai.noop
+name: Le widget affiche les scores de l'app
+---
+- pressKey: Home
+- longPressOn: { point: "50%,70%" }
+- tapOn: { text: "Modifier", optional: true }
+- tapOn: "Ajouter un widget"
+- waitForAnimationToEnd
+- takeScreenshot: galerie
+- tapOn: "Rechercher des widgets"
+- inputText: "NOOP"
+- waitForAnimationToEnd
+- takeScreenshot: recherche
+- tapOn: { point: "50%,29%" }
+- waitForAnimationToEnd
+- takeScreenshot: choix
+- tapOn: ".*Ajouter (un|le) widget.*"
+- waitForAnimationToEnd
+- tapOn: { text: "OK|Terminé", optional: true }
+- waitForAnimationToEnd
+- takeScreenshot: widget
+# The three scores of the demonstration data, the same as on the Today page.
+- assertVisible: ".*67.*"
+- assertVisible: ".*83.*"
+- assertVisible: ".*91.*"

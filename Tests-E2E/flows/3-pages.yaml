@@ -1,0 +1,28 @@
+appId: com.youssefaitelourf.essai.noop
+name: Les pages, avec les données de démonstration
+---
+- launchApp: { arguments: { "--demo-seed": "1" } }
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 30000 }
+- waitForAnimationToEnd
+- takeScreenshot: accueil
+- swipe: { start: "50%,75%", end: "50%,25%" }
+- takeScreenshot: accueil-bas
+- tapOn: "Tendances"
+- waitForAnimationToEnd
+- takeScreenshot: tendances
+- tapOn: "Sommeil"
+- waitForAnimationToEnd
+- takeScreenshot: sommeil
+- tapOn: "Coach"
+- waitForAnimationToEnd
+- takeScreenshot: coach
+- tapOn: "Plus"
+- assertVisible: "Tout le reste, à portée d'un tap"
+- tapOn: "Entraînements"
+- waitForAnimationToEnd
+- takeScreenshot: entrainements
+- tapOn: "Plus"
+- scrollUntilVisible: { element: "Stress", centerElement: true }
+- tapOn: "Stress"
+- waitForAnimationToEnd
+- takeScreenshot: stress

@@ -1,0 +1,20 @@
+name: HealthSeed
+options: { deploymentTarget: { iOS: "17.0" } }
+targets:
+  HealthSeed:
+    type: application
+    platform: iOS
+    sources: [HealthSeed.swift]
+    info:
+      path: build/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSHealthShareUsageDescription: "Test data for the simulator."
+        NSHealthUpdateUsageDescription: "Test data for the simulator."
+    entitlements:
+      path: build/HealthSeed.entitlements
+      properties: { com.apple.developer.healthkit: true }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.youssefaitelourf.essai.healthseed
+        SWIFT_VERSION: "5.0"

@@ -1,0 +1,33 @@
+appId: com.youssefaitelourf.essai.noop
+name: NOOP lit Apple Santé
+---
+- launchApp
+- tapOn: "Plus"
+# "Data" has no French translation in NOOP 12.
+- swipe: { start: "50%,70%", end: "50%,20%" }
+- tapOn: "Data|DATA|Données"
+- swipe: { start: "50%,70%", end: "50%,20%" }
+- tapOn: "Apple Santé"
+- runFlow:
+    when: { visible: "Activer Apple Santé" }
+    commands:
+      - tapOn: "Activer Apple Santé"
+      # One page for writing, one for reading.
+      - extendedWaitUntil: { visible: "(Sélectionner|Désélectionner) .*rubriques", timeout: 60000 }
+      - repeat:
+          times: 2
+          commands:
+            - tapOn: { text: "Sélectionner .*rubriques", optional: true }
+            - repeat: { times: 5, commands: [ swipe: { start: "50%,85%", end: "50%,15%", duration: 200 } ] }
+            - tapOn: { text: "Autoriser|Continuer", optional: true }
+- runFlow:
+    when: { visible: "Toutes les données enregistrées.*" }
+    commands:
+      - tapOn: "Toutes les données enregistrées.*"
+      - tapOn: "Autoriser"
+- extendedWaitUntil: { visible: "Connecté|Synchronisation", timeout: 30000 }
+- takeScreenshot: lu
+- assertVisible: "6.000"
+- assertVisible: "52 bpm"
+- scrollUntilVisible: { element: "80.0 kg|80,0 kg" }
+- takeScreenshot: poids

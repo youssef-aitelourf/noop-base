@@ -1,0 +1,13 @@
+appId: com.youssefaitelourf.essai.healthseed
+name: Remplit Apple Santé avec des valeurs connues
+---
+- launchApp
+- extendedWaitUntil: { visible: "Sélectionner les .* rubriques|Terminé", timeout: 60000 }
+- runFlow:
+    when: { visible: "Sélectionner les .* rubriques" }
+    commands:
+      - tapOn: "Sélectionner les .* rubriques"
+      - swipe: { start: "50%,80%", end: "50%,20%" }
+      - swipe: { start: "50%,80%", end: "50%,20%" }
+      - tapOn: "Autoriser"
+- extendedWaitUntil: { visible: "Terminé", timeout: 30000 }
