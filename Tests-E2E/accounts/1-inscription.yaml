@@ -1,0 +1,65 @@
+appId: com.youssefaitelourf.essai.noop
+name: Un code d'invitation ouvre un compte, puis on revient avec le code de secours
+---
+- launchApp
+- extendedWaitUntil: { visible: "Tes données, sur ton téléphone et sur ton serveur", timeout: 60000 }
+- waitForAnimationToEnd
+- takeScreenshot: 1-premier-lancement
+- tapOn: "J'ai un code d'invitation"
+- tapOn: { id: "Code d'invitation" }
+- inputText: "aaaaaaaa"
+- tapOn: { id: "E-mail" }
+- inputText: "alex@example.com"
+- tapOn: { id: "Mot de passe" }
+- inputText: "premier-mot-de-passe"
+- waitForAnimationToEnd
+- takeScreenshot: 2a-clavier
+- tapOn: "Créer un compte"
+- waitForAnimationToEnd
+- tapOn: "Créer mon compte"
+- extendedWaitUntil: { visible: "Ce code d'invitation n'est pas valable ou a expiré.*", timeout: 15000 }
+- tapOn: { id: "Code d'invitation" }
+- eraseText: 12
+- inputText: ${CODE}
+- assertVisible: { id: "Code d'invitation", text: "${CODE}" }
+- tapOn: "Créer un compte"
+- waitForAnimationToEnd
+- assertNotVisible: "Ce code d'invitation n'est pas valable ou a expiré.*"
+- takeScreenshot: 2-creer-un-compte
+- tapOn: "Créer mon compte"
+- extendedWaitUntil: { visible: "Garde ce code", timeout: 15000 }
+- waitForAnimationToEnd
+- takeScreenshot: 3-code-de-secours
+- copyTextFrom: { id: "account.code" }
+- evalScript: ${output.recovery = maestro.copiedText}
+- tapOn: "Je l'ai gardé"
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 30000 }
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
+- assertNotVisible: "Continuer sans compte"
+- tapOn: "Plus"
+- runFlow: ouvrir-compte.yml
+- assertVisible: "alex@example.com"
+- extendedWaitUntil: { visible: "Cet appareil", timeout: 15000 }
+- assertNotVisible: "Inviter quelqu'un"
+- scrollUntilVisible: { element: "Se déconnecter" }
+- tapOn: "Se déconnecter"
+- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
+- extendedWaitUntil: { visible: "Se connecter ou utiliser un code", timeout: 15000 }
+- tapOn: "Se connecter ou utiliser un code"
+- tapOn: "Se connecter"
+- tapOn: "Mot de passe oublié ?"
+- tapOn: { id: "E-mail" }
+- inputText: "alex@example.com"
+- tapOn: { id: "Code de secours" }
+- inputText: ${output.recovery}
+- tapOn: { id: "Nouveau mot de passe" }
+- inputText: "deuxieme-mot-de-passe"
+- tapOn: { text: "Nouveau mot de passe", index: 0 }
+- waitForAnimationToEnd
+- takeScreenshot: 4-nouveau-mot-de-passe
+- tapOn: "Changer le mot de passe"
+- extendedWaitUntil: { visible: "Garde ce code", timeout: 15000 }
+- tapOn: "Je l'ai gardé"
+- extendedWaitUntil: { visible: "Connecté", timeout: 15000 }

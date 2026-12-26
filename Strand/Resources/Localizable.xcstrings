@@ -1,6 +1,7 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "My account": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Mein Konto"}}, "es": {"stringUnit": {"state": "translated", "value": "Mi cuenta"}}, "fr": {"stringUnit": {"state": "translated", "value": "Mon compte"}}, "it": {"stringUnit": {"state": "translated", "value": "Il mio account"}}, "pl": {"stringUnit": {"state": "translated", "value": "Moje konto"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A minha conta"}}, "ru": {"stringUnit": {"state": "translated", "value": "Мой аккаунт"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "我的账户"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "我的帳戶"}}}},
     "Move, relative to tonight": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Move, relative to tonight"}}, "de": {"stringUnit": {"state": "translated", "value": "Bewegung, relativ zu dieser Nacht"}}, "es": {"stringUnit": {"state": "translated", "value": "Movimiento, en relación con esta noche"}}, "fr": {"stringUnit": {"state": "translated", "value": "Mouvement, par rapport à cette nuit"}}, "it": {"stringUnit": {"state": "translated", "value": "Movimento, rispetto a questa notte"}}, "pl": {"stringUnit": {"state": "translated", "value": "Ruch, w odniesieniu do tej nocy"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Movimento, em relação a esta noite"}}, "ru": {"stringUnit": {"state": "translated", "value": "Движение, относительно этой ночи"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "活动，相对于今晚"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "活動，相對於今晚"}}}},
     "Route and GPS distance, without the heart-rate and calorie summary": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Route and GPS distance, without the heart-rate and calorie summary"}}, "de": {"stringUnit": {"state": "translated", "value": "Route und GPS-Distanz, ohne die Herzfrequenz- und Kalorienübersicht"}}, "es": {"stringUnit": {"state": "translated", "value": "Ruta y distancia GPS, sin el resumen de frecuencia cardiaca y calorías"}}, "fr": {"stringUnit": {"state": "translated", "value": "Itinéraire et distance GPS, sans le récapitulatif de fréquence cardiaque et de calories"}}, "it": {"stringUnit": {"state": "translated", "value": "Percorso e distanza GPS, senza il riepilogo di frequenza cardiaca e calorie"}}, "pl": {"stringUnit": {"state": "translated", "value": "Trasa i dystans GPS, bez podsumowania tętna i kalorii"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Rota e distância GPS, sem o resumo de frequência cardíaca e calorias"}}, "ru": {"stringUnit": {"state": "translated", "value": "Маршрут и GPS-дистанция, без сводки пульса и калорий"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "路线和 GPS 距离，不含心率和卡路里摘要"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "路線和 GPS 距離，不含心率和卡路里摘要"}}}},
     "Export Workout Route": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Export Workout Route"}}, "de": {"stringUnit": {"state": "translated", "value": "Trainingsroute exportieren"}}, "es": {"stringUnit": {"state": "translated", "value": "Exportar ruta del entrenamiento"}}, "fr": {"stringUnit": {"state": "translated", "value": "Exporter l’itinéraire de la séance"}}, "it": {"stringUnit": {"state": "translated", "value": "Esporta il percorso dell’allenamento"}}, "pl": {"stringUnit": {"state": "translated", "value": "Eksportuj trasę treningu"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Exportar rota do treino"}}, "ru": {"stringUnit": {"state": "translated", "value": "Экспортировать маршрут тренировки"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "导出运动路线"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "匯出運動路線"}}}},
@@ -23396,59 +23397,65 @@
       }
     },
     "A WHOOP membership runs $300–480 a year, for life. NOOP does this for free: one person, no servers, no subscription.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine WHOOP-Mitgliedschaft kostet 300–480 $ im Jahr, lebenslang. NOOP macht das kostenlos: eine Person, keine Server, kein Abo."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine WHOOP-Mitgliedschaft kostet 300–480 $ im Jahr, lebenslang. NOOP macht das kostenlos: eine Person, keine Server, kein Abo."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una membresía de WHOOP cuesta entre $300 y $480 al año, de por vida. NOOP hace esto gratis: una sola persona, sin servidores, sin suscripción."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una membresía de WHOOP cuesta entre $300 y $480 al año, de por vida. NOOP hace esto gratis: una sola persona, sin servidores, sin suscripción."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un abonnement WHOOP coûte 300–480 $ par an, à vie. NOOP fait cela gratuitement : une seule personne, aucun serveur, aucun abonnement."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un abonnement WHOOP coûte 300–480 $ par an, à vie. NOOP fait cela gratuitement, sans abonnement."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un abbonamento WHOOP costa 300–480 $ all'anno, a vita. NOOP lo fa gratis, una persona, nessun server, nessun abbonamento."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un abbonamento WHOOP costa 300–480 $ all'anno, a vita. NOOP lo fa gratis, una persona, nessun server, nessun abbonamento."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma filiação no WHOOP custa entre 300 e 480 dólares por ano, para toda a vida. A NOOP faz isso de graça: uma pessoa, sem servidores, sem assinatura."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma filiação no WHOOP custa entre 300 e 480 dólares por ano, para toda a vida. A NOOP faz isso de graça: uma pessoa, sem servidores, sem assinatura."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подписка WHOOP стоит $300–480 в год, пожизненно. NOOP делает то же самое бесплатно: один человек, без серверов, без подписки."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписка WHOOP стоит $300–480 в год, пожизненно. NOOP делает то же самое бесплатно: один человек, без серверов, без подписки."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WHOOP 会员资格每年 300–480 美元，终身如此。NOOP 免费做到这一点，一个人，没有服务器，没有订阅。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP 会员资格每年 300–480 美元，终身如此。NOOP 免费做到这一点，一个人，没有服务器，没有订阅。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WHOOP 會員資格每年 300–480 美元，終身如此。NOOP 免費做到這一點，一個人，沒有伺服器，沒有訂閱。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP 會員資格每年 300–480 美元，終身如此。NOOP 免費做到這一點，一個人，沒有伺服器，沒有訂閱。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Członkostwo WHOOP kosztuje 300–480 dolarów rocznie przez całe życie. NOOP robi to za darmo: jedna osoba, bez serwerów, bez subskrypcji."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Członkostwo WHOOP kosztuje 300–480 dolarów rocznie przez całe życie. NOOP robi to za darmo: jedna osoba, bez serwerów, bez subskrypcji."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A WHOOP membership runs $300–480 a year, for life. NOOP does this for free, with no subscription."
           }
         }
       }
@@ -25671,59 +25678,65 @@
       }
     },
     "A private window into your recovery, sleep and strain. Read straight from your strap, kept only on %@.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein privater Blick auf deine Erholung, deinen Schlaf und deine Belastung. Direkt vom Strap gelesen, nur auf %@ gespeichert."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein privater Blick auf deine Erholung, deinen Schlaf und deine Belastung. Direkt vom Strap gelesen, nur auf %@ gespeichert."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una ventana privada a tu recuperación, sueño y esfuerzo. Leída directamente desde tu pulsera y guardada solo en %@."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ventana privada a tu recuperación, sueño y esfuerzo. Leída directamente desde tu pulsera y guardada solo en %@."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une fenêtre privée sur votre récupération, votre sommeil et votre effort. Lue directement depuis votre bracelet, conservée uniquement sur votre %@."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fenêtre privée sur votre récupération, votre sommeil et votre effort. Lue directement depuis votre bracelet. Sans compte, elle reste uniquement sur votre %@."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una finestra privata sul tuo recupero, sonno e carico, letta direttamente dalla tua fascia, conservata solo su %@."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una finestra privata sul tuo recupero, sonno e carico, letta direttamente dalla tua fascia, conservata solo su %@."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uma janela privada para a tua recuperação, sono e tensão. Leia diretamente da tua bracelete, mantido apenas em %@."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma janela privada para a tua recuperação, sono e tensão. Leia diretamente da tua bracelete, mantido apenas em %@."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Личное окно в ваше восстановление, сон и нагрузку. Считывается прямо с браслета и хранится только на %@."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Личное окно в ваше восстановление, сон и нагрузку. Считывается прямо с браслета и хранится только на %@."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一扇通往你恢复、睡眠与强度的私密窗口，直接从手环读取，只保存在 %@ 上。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一扇通往你恢复、睡眠与强度的私密窗口，直接从手环读取，只保存在 %@ 上。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一扇通往你恢復、睡眠與強度的私密窗口，直接從手環讀取，只保存在 %@ 上。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一扇通往你恢復、睡眠與強度的私密窗口，直接從手環讀取，只保存在 %@ 上。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prywatne okno na regenerację, sen i wysiłek. Czytaj prosto z paska, przechowywanego tylko na %@."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prywatne okno na regenerację, sen i wysiłek. Czytaj prosto z paska, przechowywanego tylko na %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A private window into your recovery, sleep and strain. Read straight from your strap. Without an account, kept only on %@."
           }
         }
       }
@@ -27012,65 +27025,65 @@
       }
     },
     "ALL YOUR DATA · NONE OF THE CLOUD": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ALL DEINE DATEN · NICHTS IN DER CLOUD"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALL DEINE DATEN · NICHTS IN DER CLOUD"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ALL YOUR DATA · NONE OF THE CLOUD"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOUR DATA · ON YOUR PHONE FIRST"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TODOS TUS DATOS · NADA EN LA NUBE"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TODOS TUS DATOS · NADA EN LA NUBE"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TOUTES VOS DONNÉES · SANS LE CLOUD"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VOS DONNÉES · D'ABORD SUR VOTRE TÉLÉPHONE"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TUTTI I TUOI DATI · NIENTE CLOUD"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TUTTI I TUOI DATI · NIENTE CLOUD"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "TODOS OS SEUS DADOS · NENHUMA NUVEM"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TODOS OS SEUS DADOS · NENHUMA NUVEM"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ВСЕ ВАШИ ДАННЫЕ · НИКАКИХ ОБЛАЧНЫХ СЕРВИСОВ"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВСЕ ВАШИ ДАННЫЕ · НИКАКИХ ОБЛАЧНЫХ СЕРВИСОВ"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的全部数据 · 不上云端"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的全部数据 · 不上云端"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的全部資料 · 不上雲端"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的全部資料 · 不上雲端"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "WSZYSTKIE TWOJE DANE · ŻADNE Z CHMURY"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WSZYSTKIE TWOJE DANE · ŻADNE Z CHMURY"
           }
         }
       }
@@ -70669,59 +70682,65 @@
       }
     },
     "Everything lives on %@. No account, no sync, no cloud. Your thread is yours alone.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles lebt auf %@. Kein Konto, kein Sync, keine Cloud. Dein Chat-Verlauf gehört dir allein."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles lebt auf %@. Kein Konto, kein Sync, keine Cloud. Dein Chat-Verlauf gehört dir allein."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo vive en %@. Sin cuenta, sin sincronización, sin nube. Tu conversación es solo tuya."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo vive en %@. Sin cuenta, sin sincronización, sin nube. Tu conversación es solo tuya."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout vit sur %@. Pas de compte, pas de synchronisation, pas de cloud. Votre fil n'appartient qu'à vous."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte, tout reste sur %@."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutto risiede su %@. Niente account, niente sincronizzazione, niente cloud. La tua conversazione è solo tua."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto risiede su %@. Niente account, niente sincronizzazione, niente cloud. La tua conversazione è solo tua."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tudo vive em %@. Sem conta, sem sincronização, sem cloud. O teu tópico é somente seu."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo vive em %@. Sem conta, sem sincronização, sem cloud. O teu tópico é somente seu."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Всё хранится на %@. Без аккаунта, без синхронизации, без облака. Ваша переписка принадлежит только вам."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё хранится на %@. Без аккаунта, без синхронизации, без облака. Ваша переписка принадлежит только вам."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切都留在 %@ 上。没有账号、没有同步、没有云端。你的对话只属于你。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都留在 %@ 上。没有账号、没有同步、没有云端。你的对话只属于你。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切都保存在 %@ 上。沒有帳號、沒有同步、沒有雲端。你的對話只屬於你自己。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都保存在 %@ 上。沒有帳號、沒有同步、沒有雲端。你的對話只屬於你自己。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystko żyje na %@. Bez konta, bez synchronizacji, bez chmury. Twój wątek jest wyłącznie Twój."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystko żyje na %@. Bez konta, bez synchronizacji, bez chmury. Twój wątek jest wyłącznie Twój."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account, everything lives on %@."
           }
         }
       }
@@ -70850,59 +70869,65 @@
       }
     },
     "Everything stays on your device": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles bleibt auf deinem Gerät"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles bleibt auf deinem Gerät"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo se queda en tu dispositivo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo se queda en tu dispositivo"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout reste sur votre appareil"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte, tout reste sur votre appareil"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutto resta sul tuo dispositivo"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto resta sul tuo dispositivo"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tudo permanece no teu dispositivo"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tudo permanece no teu dispositivo"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Всё остаётся на вашем устройстве"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё остаётся на вашем устройстве"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切都留在你的设备上"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都留在你的设备上"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切都留在你的裝置上"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都留在你的裝置上"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystko pozostaje na Twoim urządzeniu"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystko pozostaje na Twoim urządzeniu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account, everything stays on your device"
           }
         }
       }
@@ -76164,59 +76189,65 @@
       }
     },
     "Fused on %@. Nothing leaves it: no account, no cloud.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zusammengeführt auf %@. Nichts verlässt es: kein Konto, keine Cloud."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusammengeführt auf %@. Nichts verlässt es: kein Konto, keine Cloud."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fusionado en %@. Nada sale de ahí: sin cuenta, sin nube."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionado en %@. Nada sale de ahí: sin cuenta, sin nube."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fusionné sur %@. Rien n'en sort : pas de compte, pas de cloud."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionné sur %@. Sans compte, rien n'en sort."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuso su %@. Niente esce, nessun account, nessun cloud."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuso su %@. Niente esce, nessun account, nessun cloud."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fundido em %@. Não sai nada: nenhuma conta, nenhuma nuvem."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fundido em %@. Não sai nada: nenhuma conta, nenhuma nuvem."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Объединено на %@. Ничего не покидает устройство: без аккаунта, без облака."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Объединено на %@. Ничего не покидает устройство: без аккаунта, без облака."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 %@ 上融合。没有任何内容离开它，无账户，无云端。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 上融合。没有任何内容离开它，无账户，无云端。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 %@ 上融合。沒有任何內容離開它，無帳戶，無雲端。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 上融合。沒有任何內容離開它，無帳戶，無雲端。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Połączone z %@. Nic go nie opuszcza: żadne konto, żadna chmura."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połączone z %@. Nic go nie opuszcza: żadne konto, żadna chmura."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fused on %@. Without an account, nothing leaves it."
           }
         }
       }
@@ -76280,59 +76311,65 @@
       }
     },
     "Generated by NOOP on %@ · all on-device, no account, no cloud.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erstellt von NOOP auf %@ · alles auf dem Gerät, kein Konto, keine Cloud."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellt von NOOP auf %@ · alles auf dem Gerät, kein Konto, keine Cloud."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generado por NOOP el %@ · todo en el dispositivo, sin cuenta, sin nube."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generado por NOOP el %@ · todo en el dispositivo, sin cuenta, sin nube."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Généré par NOOP le %@ · tout sur l'appareil, pas de compte, pas de cloud."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Généré par NOOP le %@, sur l'appareil."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generato da NOOP su %@ · tutto sul dispositivo, nessun account, nessun cloud."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generato da NOOP su %@ · tutto sul dispositivo, nessun account, nessun cloud."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gerado por NOOP em %@ · tudo no dispositivo, sem conta, sem cloud."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerado por NOOP em %@ · tudo no dispositivo, sem conta, sem cloud."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Создано в NOOP на %@ · всё на устройстве, без аккаунта, без облака."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создано в NOOP на %@ · всё на устройстве, без аккаунта, без облака."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "由 NOOP 于 %@ 生成 · 全部在设备本地，无账户，无云端。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 NOOP 于 %@ 生成 · 全部在设备本地，无账户，无云端。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "由 NOOP 於 %@ 生成 · 全部在裝置本地，無帳戶，無雲端。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 NOOP 於 %@ 生成 · 全部在裝置本地，無帳戶，無雲端。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wygenerowane przez NOOP na %@ · wszystko na urządzeniu, bez konta, bez chmury."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wygenerowane przez NOOP na %@ · wszystko na urządzeniu, bez konta, bez chmury."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generated by NOOP on %@, on the device."
           }
         }
       }
@@ -89959,59 +89996,65 @@
       }
     },
     "It all stays on your strap and %@: no account, no cloud.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles bleibt auf deinem Strap und %@: kein Konto, keine Cloud."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles bleibt auf deinem Strap und %@: kein Konto, keine Cloud."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo permanece en tu pulsera y en %@: sin cuenta, sin nube."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todo permanece en tu pulsera y en %@: sin cuenta, sin nube."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tout reste sur votre bracelet et %@ : pas de compte, pas de cloud."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte, tout reste sur votre bracelet et %@."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutto resta sulla tua fascia e su %@: nessun account, nessun cloud."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutto resta sulla tua fascia e su %@: nessun account, nessun cloud."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fica tudo na tua bracelete e %@: sem conta, sem nuvem."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fica tudo na tua bracelete e %@: sem conta, sem nuvem."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Всё остаётся на вашем браслете и %@: без аккаунта, без облака."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё остаётся на вашем браслете и %@: без аккаунта, без облака."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切都留在你的手环和 %@ 上：无账号，无云端。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都留在你的手环和 %@ 上：无账号，无云端。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一切都留在你的手環和 %@ 上：沒有帳號，沒有雲端。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一切都留在你的手環和 %@ 上：沒有帳號，沒有雲端。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystko pozostaje na Twoim pasku i %@: bez konta, bez chmury."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystko pozostaje na Twoim pasku i %@: bez konta, bez chmury."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account, it all stays on your strap and %@."
           }
         }
       }
@@ -92151,59 +92194,65 @@
       }
     },
     "Lab Book is a private notebook, not a medical service. NOOP stores and lines up the numbers you enter. It doesn't test, read, diagnose, or advise. Your records never leave %@; there's no account or cloud, so it isn't \"HIPAA-covered.\" Always rely on your doctor or pharmacist to interpret results.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Laborbuch ist ein privates Notizbuch, kein medizinischer Dienst. NOOP speichert die Zahlen, die du eingibst, und stellt sie nebeneinander. Es testet, liest, diagnostiziert und berät nicht. Deine Aufzeichnungen verlassen %@ nie; es gibt kein Konto und keine Cloud, es ist also nicht „HIPAA-abgedeckt“. Verlass dich bei der Interpretation von Ergebnissen immer auf Arzt oder Apotheke."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Laborbuch ist ein privates Notizbuch, kein medizinischer Dienst. NOOP speichert die Zahlen, die du eingibst, und stellt sie nebeneinander. Es testet, liest, diagnostiziert und berät nicht. Deine Aufzeichnungen verlassen %@ nie; es gibt kein Konto und keine Cloud, es ist also nicht „HIPAA-abgedeckt“. Verlass dich bei der Interpretation von Ergebnissen immer auf Arzt oder Apotheke."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El Cuaderno de laboratorio es un cuaderno privado, no un servicio médico. NOOP almacena y alinea los números que introduces. No analiza, interpreta, diagnostica ni aconseja. Tus registros nunca salen de %@; no hay cuenta ni nube, así que no está \"cubierto por HIPAA\". Confía siempre en tu médico o farmacéutico para interpretar los resultados."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El Cuaderno de laboratorio es un cuaderno privado, no un servicio médico. NOOP almacena y alinea los números que introduces. No analiza, interpreta, diagnostica ni aconseja. Tus registros nunca salen de %@; no hay cuenta ni nube, así que no está \"cubierto por HIPAA\". Confía siempre en tu médico o farmacéutico para interpretar los resultados."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le Carnet de laboratoire est un carnet privé, pas un service médical. NOOP stocke et aligne les chiffres que vous saisissez. Il ne les analyse, ne les lit, ne les diagnostique ni ne les conseille. Vos enregistrements ne quittent jamais %@ ; il n'y a ni compte ni cloud, ce n'est donc pas « couvert par la loi HIPAA ». Fiez-vous toujours à votre médecin ou pharmacien pour interpréter les résultats."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Carnet de laboratoire est un carnet privé, pas un service médical. NOOP stocke et aligne les chiffres que vous saisissez. Il ne les analyse pas, ne pose pas de diagnostic et ne donne pas de conseil. Sans compte, vos enregistrements ne quittent jamais %@. Il n'est pas « couvert par la loi HIPAA ». Fiez-vous toujours à votre médecin ou à votre pharmacien pour interpréter les résultats."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il Quaderno di laboratorio è un taccuino privato, non un servizio medico. NOOP memorizza e allinea i numeri che inserisci, non li analizza, legge, diagnostica o consiglia. I tuoi record non lasciano mai %@; non c'è account né cloud, quindi non è \"coperto da HIPAA\". Affidati sempre al tuo medico o farmacista per interpretare i risultati."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Quaderno di laboratorio è un taccuino privato, non un servizio medico. NOOP memorizza e allinea i numeri che inserisci, non li analizza, legge, diagnostica o consiglia. I tuoi record non lasciano mai %@; non c'è account né cloud, quindi non è \"coperto da HIPAA\". Affidati sempre al tuo medico o farmacista per interpretare i risultati."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Lab Book é um caderno privado, não um serviço médico. O NOOP armazena e alinha os números introduzidos. Não testa, lê, diagnostica ou aconselha. Os teus registos nunca saem de %@; não há conta ou cloud, pelo que não é \"coberto pela HIPAA\". Confie sempre no teu médico ou farmacêutico para interpretar os resultados."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Lab Book é um caderno privado, não um serviço médico. O NOOP armazena e alinha os números introduzidos. Não testa, lê, diagnostica ou aconselha. Os teus registos nunca saem de %@; não há conta ou cloud, pelo que não é \"coberto pela HIPAA\". Confie sempre no teu médico ou farmacêutico para interpretar os resultados."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«Лабораторный журнал» — это личный блокнот, а не медицинский сервис. NOOP сохраняет и сопоставляет числа, которые вы вводите. Он их не анализирует, не считывает, не диагностирует и не даёт рекомендаций. Ваши записи никогда не покидают %@; нет ни аккаунта, ни облака, поэтому это не «подпадает под HIPAA». Всегда полагайтесь на врача или фармацевта для интерпретации результатов."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Лабораторный журнал» — это личный блокнот, а не медицинский сервис. NOOP сохраняет и сопоставляет числа, которые вы вводите. Он их не анализирует, не считывает, не диагностирует и не даёт рекомендаций. Ваши записи никогда не покидают %@; нет ни аккаунта, ни облака, поэтому это не «подпадает под HIPAA». Всегда полагайтесь на врача или фармацевта для интерпретации результатов."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "实验手记是一个私密的笔记本，而非医疗服务。NOOP 存储并排列对齐你录入的数字，它不检测、不解读、不诊断、也不建议。你的记录绝不会离开 %@；没有账户或云端，因此它不受「HIPAA 保护」。请始终依靠你的医生或药剂师来解读结果。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实验手记是一个私密的笔记本，而非医疗服务。NOOP 存储并排列对齐你录入的数字，它不检测、不解读、不诊断、也不建议。你的记录绝不会离开 %@；没有账户或云端，因此它不受「HIPAA 保护」。请始终依靠你的医生或药剂师来解读结果。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "實驗手記是一個私密的筆記本，而非醫療服務。NOOP 儲存並排列對齊你錄入的數字，它不檢測、不解讀、不診斷、也不建議。你的記錄絕不會離開 %@；沒有帳戶或雲端，因此它不受「HIPAA 保護」。請始終依靠你的醫生或藥劑師來解讀結果。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實驗手記是一個私密的筆記本，而非醫療服務。NOOP 儲存並排列對齊你錄入的數字，它不檢測、不解讀、不診斷、也不建議。你的記錄絕不會離開 %@；沒有帳戶或雲端，因此它不受「HIPAA 保護」。請始終依靠你的醫生或藥劑師來解讀結果。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lab Book to prywatny notatnik, a nie usługa medyczna. NOOP przechowuje i ustawia w linii wprowadzone liczby. Nie testuje, nie czyta, nie diagnozuje ani nie doradza. Twoje dane nigdy nie opuszczają %@; nie ma konta ani chmury, więc nie jest „objęte ustawą HIPAA”. Zawsze należy polegać na interpretacji wyników przez lekarza lub farmaceutę."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lab Book to prywatny notatnik, a nie usługa medyczna. NOOP przechowuje i ustawia w linii wprowadzone liczby. Nie testuje, nie czyta, nie diagnozuje ani nie doradza. Twoje dane nigdy nie opuszczają %@; nie ma konta ani chmury, więc nie jest „objęte ustawą HIPAA”. Zawsze należy polegać na interpretacji wyników przez lekarza lub farmaceutę."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lab Book is a private notebook, not a medical service. NOOP stores and lines up the numbers you enter. It doesn't test, read, diagnose, or advise. Without an account, your records never leave %@. It isn't \"HIPAA-covered.\" Always rely on your doctor or pharmacist to interpret results."
           }
         }
       }
@@ -107295,59 +107344,65 @@
       }
     },
     "NOOP reads your Apple Watch data through Apple Health, on your phone, nothing leaves the device. You choose exactly what to share.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP liest deine Apple-Watch-Daten über Apple Health, auf deinem Telefon, nichts verlässt das Gerät. Du wählst genau, was du teilst."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP liest deine Apple-Watch-Daten über Apple Health, auf deinem Telefon, nichts verlässt das Gerät. Du wählst genau, was du teilst."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP lee los datos de tu Apple Watch a través de Apple Health, en tu teléfono; nada sale del dispositivo. Tú eliges exactamente qué compartir."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP lee los datos de tu Apple Watch a través de Apple Health, en tu teléfono; nada sale del dispositivo. Tú eliges exactamente qué compartir."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP lit les données de votre Apple Watch via Apple Santé, sur votre téléphone ; rien ne quitte l'appareil. Vous choisissez exactement quoi partager."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP lit les données de votre Apple Watch via Apple Santé, sur votre téléphone. Sans compte, rien ne quitte l'appareil. Vous choisissez exactement quoi partager."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP legge i dati del tuo Apple Watch tramite Apple Health, sul tuo telefono, niente lascia il dispositivo. Scegli tu esattamente cosa condividere."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP legge i dati del tuo Apple Watch tramite Apple Health, sul tuo telefono, niente lascia il dispositivo. Scegli tu esattamente cosa condividere."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O NOOP lê os dados do teu Apple Watch através do Apple Health, no teu telemóvel. Nada sai do dispositivo. Escolhes exatamente o que partilhar."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O NOOP lê os dados do teu Apple Watch através do Apple Health, no teu telemóvel. Nada sai do dispositivo. Escolhes exatamente o que partilhar."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP считывает данные Apple Watch через Apple Health прямо на вашем телефоне — ничего не покидает устройство. Вы сами решаете, чем поделиться."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP считывает данные Apple Watch через Apple Health прямо на вашем телефоне — ничего не покидает устройство. Вы сами решаете, чем поделиться."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP 通过 Apple 健康在你的手机上读取你的 Apple Watch 数据，没有任何内容离开设备。你可以确切地选择要分享什么。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP 通过 Apple 健康在你的手机上读取你的 Apple Watch 数据，没有任何内容离开设备。你可以确切地选择要分享什么。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP 透過 Apple 健康在你的手機上讀取你的 Apple Watch 資料，沒有任何內容離開裝置。你可以確切地選擇要分享什麼。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP 透過 Apple 健康在你的手機上讀取你的 Apple Watch 資料，沒有任何內容離開裝置。你可以確切地選擇要分享什麼。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP odczytuje dane Apple Watch poprzez Apple Health, na Twoim telefonie nic nie opuszcza urządzenia. Ty wybierasz dokładnie, czym chcesz się podzielić."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP odczytuje dane Apple Watch poprzez Apple Health, na Twoim telefonie nic nie opuszcza urządzenia. Ty wybierasz dokładnie, czym chcesz się podzielić."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP reads your Apple Watch data through Apple Health, on your phone. Without an account, nothing leaves the device. You choose exactly what to share."
           }
         }
       }
@@ -108303,59 +108358,65 @@
       }
     },
     "NOOP: all your data, none of the cloud.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP: all deine Daten, nichts in der Cloud."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP: all deine Daten, nichts in der Cloud."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP: todos tus datos, nada en la nube."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP: todos tus datos, nada en la nube."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP : toutes vos données, aucun cloud."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP : vos données, d'abord sur votre téléphone."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP, tutti i tuoi dati, niente cloud."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP, tutti i tuoi dati, niente cloud."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP: todos os teus dados, nada da cloud."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP: todos os teus dados, nada da cloud."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP: все ваши данные, никакого облака."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP: все ваши данные, никакого облака."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP，你的全部数据，不上云端。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP，你的全部数据，不上云端。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP，你的全部資料，不上雲端。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP，你的全部資料，不上雲端。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "NOOP: wszystkie Twoje dane, bez chmury."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP: wszystkie Twoje dane, bez chmury."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOOP: your data, on your phone first."
           }
         }
       }
@@ -110467,59 +110528,65 @@
       }
     },
     "No account, no cloud, no sync. NOOP talks only to your strap and keeps everything local. Your data is yours alone.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Konto, keine Cloud, kein Sync. NOOP spricht nur mit deinem Strap und behält alles lokal. Deine Daten gehören dir allein."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Konto, keine Cloud, kein Sync. NOOP spricht nur mit deinem Strap und behält alles lokal. Deine Daten gehören dir allein."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin cuenta, sin nube, sin sincronización. NOOP solo se comunica con tu pulsera y mantiene todo en local. Tus datos son solo tuyos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cuenta, sin nube, sin sincronización. NOOP solo se comunica con tu pulsera y mantiene todo en local. Tus datos son solo tuyos."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas de compte, pas de cloud, pas de synchronisation. NOOP ne communique qu'avec votre bracelet et garde tout en local. Vos données n'appartiennent qu'à vous."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte, NOOP ne communique qu'avec votre bracelet et garde tout en local."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun account, nessun cloud, nessuna sincronizzazione. NOOP parla solo con la tua fascia e tiene tutto in locale. I tuoi dati sono solo tuoi."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun account, nessun cloud, nessuna sincronizzazione. NOOP parla solo con la tua fascia e tiene tutto in locale. I tuoi dati sono solo tuoi."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem conta, sem cloud, sem sincronização. O NOOP fala apenas com a tua bracelete e mantém tudo local. Os teus dados são somente seus."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem conta, sem cloud, sem sincronização. O NOOP fala apenas com a tua bracelete e mantém tudo local. Os teus dados são somente seus."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ни аккаунта, ни облака, ни синхронизации. NOOP общается только с вашим браслетом и хранит всё локально. Ваши данные принадлежат только вам."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ни аккаунта, ни облака, ни синхронизации. NOOP общается только с вашим браслетом и хранит всё локально. Ваши данные принадлежат только вам."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有账号，没有云端，没有同步。NOOP 只与你的手环通信，一切都留在本地。你的数据只属于你。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有账号，没有云端，没有同步。NOOP 只与你的手环通信，一切都留在本地。你的数据只属于你。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "沒有帳號、沒有雲端、沒有同步。NOOP 只與你的手環通信，一切都留在本機。你的資料只屬於你。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有帳號、沒有雲端、沒有同步。NOOP 只與你的手環通信，一切都留在本機。你的資料只屬於你。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bez konta, bez chmury, bez synchronizacji. NOOP komunikuje się tylko z Twoim paskiem i utrzymuje wszystko lokalnie. Twoje dane są wyłącznie Twoje."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez konta, bez chmury, bez synchronizacji. NOOP komunikuje się tylko z Twoim paskiem i utrzymuje wszystko lokalnie. Twoje dane są wyłącznie Twoje."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account, NOOP talks only to your strap and keeps everything local."
           }
         }
       }
@@ -116894,59 +116961,65 @@
       }
     },
     "Nothing leaves your %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nichts verlässt dein %@"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts verlässt dein %@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nada sale de tu %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada sale de tu %@"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rien ne quitte votre %@"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte, rien ne quitte votre %@"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niente lascia il tuo %@"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niente lascia il tuo %@"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nada sai do teu %@"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada sai do teu %@"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ничего не покидает ваш %@"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не покидает ваш %@"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "任何数据都不会离开你的 %@"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任何数据都不会离开你的 %@"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "任何資料都不會離開你的 %@"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任何資料都不會離開你的 %@"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nic nie opuszcza Twojego %@"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nic nie opuszcza Twojego %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account, nothing leaves your %@"
           }
         }
       }
@@ -122897,59 +122970,65 @@
       }
     },
     "Own your data, offline": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Besitze deine Daten, offline"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besitze deine Daten, offline"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus datos son tuyos, sin conexión"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus datos son tuyos, sin conexión"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos données vous appartiennent, hors ligne"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos données vous appartiennent"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I tuoi dati sono tuoi, offline"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi dati sono tuoi, offline"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seja proprietário dos teus dados, offline"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seja proprietário dos teus dados, offline"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваши данные принадлежат вам, офлайн"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши данные принадлежат вам, офлайн"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "离线掌控你的数据"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "离线掌控你的数据"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "離線擁有你的資料"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "離線擁有你的資料"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Posiadaj swoje dane w trybie offline"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posiadaj swoje dane w trybie offline"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Own your data"
           }
         }
       }
@@ -187714,59 +187793,65 @@
       }
     },
     "Your records never leave %@. There's no account, no cloud, no NOOP server. Because NOOP is an independent app you run yourself (not a healthcare provider), it isn't \"HIPAA-covered,\" and that protection doesn't apply here; the safety comes from the data being local-only and yours.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Aufzeichnungen verlassen %@ nie. Es gibt kein Konto, keine Cloud, keinen NOOP-Server. Weil NOOP eine unabhängige App ist, die du selbst betreibst (kein Gesundheitsdienstleister), ist es nicht „HIPAA-abgedeckt“, und dieser Schutz greift hier nicht; die Sicherheit kommt daher, dass die Daten nur lokal und deine sind."
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Aufzeichnungen verlassen %@ nie. Es gibt kein Konto, keine Cloud, keinen NOOP-Server. Weil NOOP eine unabhängige App ist, die du selbst betreibst (kein Gesundheitsdienstleister), ist es nicht „HIPAA-abgedeckt“, und dieser Schutz greift hier nicht; die Sicherheit kommt daher, dass die Daten nur lokal und deine sind."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus registros nunca salen de %@. No hay cuenta, ni nube, ni servidor de NOOP. Como NOOP es una app independiente que ejecutas tú mismo (no un proveedor de salud), no está \"cubierta por HIPAA\" y esa protección no aplica aquí; la seguridad viene de que los datos son solo locales y tuyos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus registros nunca salen de %@. No hay cuenta, ni nube, ni servidor de NOOP. Como NOOP es una app independiente que ejecutas tú mismo (no un proveedor de salud), no está \"cubierta por HIPAA\" y esa protección no aplica aquí; la seguridad viene de que los datos son solo locales y tuyos."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos données ne quittent jamais %@. Il n'y a pas de compte, pas de cloud, pas de serveur NOOP. Comme NOOP est une application indépendante que vous exécutez vous-même (pas un prestataire de santé), elle n'est pas « couverte par la HIPAA », et cette protection ne s'applique pas ici ; la sécurité vient du fait que les données sont uniquement locales et à vous."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte, vos données ne quittent jamais %@. NOOP est une application indépendante que vous exécutez vous-même (pas un prestataire de santé) : elle n'est pas « couverte par la HIPAA », et cette protection ne s'applique pas ici."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I tuoi dati non lasciano mai %@. Non c'è nessun account, nessun cloud, nessun server NOOP. Poiché NOOP è un'app indipendente che gestisci tu (non un fornitore sanitario), non è \"coperta da HIPAA\" e quella protezione non si applica qui; la sicurezza deriva dal fatto che i dati sono solo locali e tuoi."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi dati non lasciano mai %@. Non c'è nessun account, nessun cloud, nessun server NOOP. Poiché NOOP è un'app indipendente che gestisci tu (non un fornitore sanitario), non è \"coperta da HIPAA\" e quella protezione non si applica qui; la sicurezza deriva dal fatto che i dati sono solo locali e tuoi."
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os teus registos nunca saem de %@. Não há conta, nem cloud, nem servidor NOOP. Como o NOOP é uma aplicação independente que gere por si (não um prestador de cuidados de saúde), não é “coberta pela HIPAA” e esta proteção não se aplica aqui; a segurança advém do facto de os dados serem apenas locais e seus."
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os teus registos nunca saem de %@. Não há conta, nem cloud, nem servidor NOOP. Como o NOOP é uma aplicação independente que gere por si (não um prestador de cuidados de saúde), não é “coberta pela HIPAA” e esta proteção não se aplica aqui; a segurança advém do facto de os dados serem apenas locais e seus."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваши данные никогда не покидают %@. Нет ни аккаунта, ни облака, ни сервера NOOP. Поскольку NOOP — независимое приложение, которое вы запускаете сами (а не поставщик медицинских услуг), оно не подпадает под действие HIPAA, и эта защита здесь не применяется; безопасность обеспечивается тем, что данные хранятся только локально и принадлежат только вам."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши данные никогда не покидают %@. Нет ни аккаунта, ни облака, ни сервера NOOP. Поскольку NOOP — независимое приложение, которое вы запускаете сами (а не поставщик медицинских услуг), оно не подпадает под действие HIPAA, и эта защита здесь не применяется; безопасность обеспечивается тем, что данные хранятся только локально и принадлежат только вам."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的记录绝不会离开 %@。没有账户、没有云端、没有 NOOP 服务器。由于 NOOP 是你自己运行的独立应用（并非医疗服务提供方），它不属于「HIPAA 覆盖范围」，该保护在此不适用；安全性来自数据仅存本地且完全属于你。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的记录绝不会离开 %@。没有账户、没有云端、没有 NOOP 服务器。由于 NOOP 是你自己运行的独立应用（并非医疗服务提供方），它不属于「HIPAA 覆盖范围」，该保护在此不适用；安全性来自数据仅存本地且完全属于你。"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的記錄永遠不會離開 %@。沒有帳號、沒有雲端、沒有 NOOP 伺服器。因為 NOOP 是你自己運行的獨立應用程式（不是醫療服務提供者），它不屬於「HIPAA 涵蓋範圍」，該保護在此並不適用；安全來自資料僅存於本機且完全屬於你。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的記錄永遠不會離開 %@。沒有帳號、沒有雲端、沒有 NOOP 伺服器。因為 NOOP 是你自己運行的獨立應用程式（不是醫療服務提供者），它不屬於「HIPAA 涵蓋範圍」，該保護在此並不適用；安全來自資料僅存於本機且完全屬於你。"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Twoje dane nigdy nie opuszczają %@. Nie ma konta, nie ma chmury, nie ma serwera NOOP. Ponieważ NOOP to niezależna aplikacja, którą sam uruchamiasz (a nie podmiot świadczący opiekę zdrowotną), nie jest ona „objęta ustawą HIPAA” i ta ochrona nie ma w tym przypadku zastosowania; bezpieczeństwo wynika z faktu, że dane są dostępne wyłącznie lokalnie i należą do Ciebie."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoje dane nigdy nie opuszczają %@. Nie ma konta, nie ma chmury, nie ma serwera NOOP. Ponieważ NOOP to niezależna aplikacja, którą sam uruchamiasz (a nie podmiot świadczący opiekę zdrowotną), nie jest ona „objęta ustawą HIPAA” i ta ochrona nie ma w tym przypadku zastosowania; bezpieczeństwo wynika z faktu, że dane są dostępne wyłącznie lokalnie i należą do Ciebie."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account, your records never leave %@. NOOP is an independent app you run yourself (not a healthcare provider): it isn't \"HIPAA-covered,\" and that protection doesn't apply here."
           }
         }
       }
@@ -190188,65 +190273,65 @@
       }
     },
     "all your data, none of the cloud": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "all deine Daten, nichts in der Cloud"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "all deine Daten, nichts in der Cloud"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "all your data, none of the cloud"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "your data, on your phone first"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todos tus datos, nada en la nube"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "todos tus datos, nada en la nube"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "toutes vos données, sans le cloud"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vos données, d'abord sur votre téléphone"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tutti i tuoi dati, niente cloud"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tutti i tuoi dati, niente cloud"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "todos os teus dados, nada da cloud"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "todos os teus dados, nada da cloud"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "все ваши данные, никаких облачных сервисов"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "все ваши данные, никаких облачных сервисов"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的全部数据，不上云端"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的全部数据，不上云端"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的全部資料，不上雲端"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的全部資料，不上雲端"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "wszystkie Twoje dane, bez chmury"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wszystkie Twoje dane, bez chmury"
           }
         }
       }

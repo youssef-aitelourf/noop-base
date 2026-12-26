@@ -1,0 +1,25 @@
+appId: com.youssefaitelourf.essai.noop
+name: Un serveur injoignable est dit clairement, et l'app s'ouvre sans compte
+---
+- launchApp:
+    clearState: true
+    arguments: { "-noop.onboarded": "YES", "-noop.acceptedTermsVersion": "2.0", "-noop.lastSeenChangelogVersion": "12.0.0", "-noop.account.testServer": "none" }
+- extendedWaitUntil: { visible: "Continuer sans compte", timeout: 60000 }
+- tapOn: "Se connecter"
+- tapOn: { id: "Adresse du serveur" }
+- inputText: "http://127.0.0.1:1"
+- tapOn: { id: "E-mail" }
+- inputText: "alex@example.com"
+- tapOn: { id: "Mot de passe" }
+- inputText: "un-mot-de-passe"
+- tapOn: { text: "Se connecter", index: 0 }
+- waitForAnimationToEnd
+- tapOn: { text: "Se connecter", index: 1 }
+- extendedWaitUntil: { visible: "Serveur injoignable.*", timeout: 20000 }
+- takeScreenshot: 13-injoignable
+- tapOn: { id: "BackButton" }
+# iOS offers to save the password that was typed.
+- tapOn: { text: "Plus tard", optional: true }
+- tapOn: "Continuer sans compte"
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 30000 }
+- assertNotVisible: "Se connecter"

@@ -1,0 +1,10 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- swipe: { start: "50%,80%", end: "50%,20%" }
+- runFlow:
+    when: { notVisible: "Mon compte" }
+    commands:
+      - scrollUntilVisible: { element: "App|APP" }
+      - tapOn: "App|APP"
+- scrollUntilVisible: { element: "Mon compte", centerElement: true }
+- tapOn: "Mon compte"

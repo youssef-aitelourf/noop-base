@@ -1,0 +1,48 @@
+appId: com.youssefaitelourf.essai.noop
+name: La personne qui gère le serveur invite, coupe un accès, et chacun peut supprimer son compte
+---
+- launchApp
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
+- tapOn: "Plus"
+- runFlow: ouvrir-compte.yml
+- scrollUntilVisible: { element: "Se déconnecter" }
+- tapOn: "Se déconnecter"
+- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
+- tapOn: "Se connecter ou utiliser un code"
+- tapOn: "Se connecter"
+- tapOn: { id: "E-mail" }
+- inputText: "test@example.com"
+- tapOn: { id: "Mot de passe" }
+- inputText: "un-mauvais-mot-de-passe"
+- tapOn: { text: "Se connecter", index: 0 }
+- waitForAnimationToEnd
+- tapOn: { text: "Se connecter", index: 1 }
+- extendedWaitUntil: { visible: "E-mail ou mot de passe incorrect.*", timeout: 15000 }
+- tapOn: { id: "Mot de passe" }
+- eraseText: 30
+- inputText: "mot-de-passe-de-test"
+- tapOn: { text: "Se connecter", index: 0 }
+- waitForAnimationToEnd
+- tapOn: { text: "Se connecter", index: 1 }
+- extendedWaitUntil: { visible: "Cet appareil", timeout: 15000 }
+- assertVisible: "iPhone 13"
+- waitForAnimationToEnd
+- takeScreenshot: 5-mon-compte
+- tapOn: "Déconnecter"
+- extendedWaitUntil: { notVisible: "iPhone 13", timeout: 15000 }
+- scrollUntilVisible: { element: "Inviter quelqu'un.*" }
+- tapOn: "Inviter quelqu'un.*"
+- extendedWaitUntil: { visible: "alex@example.com.*", timeout: 15000 }
+- tapOn: "Créer un code"
+- extendedWaitUntil: { visible: "Partager le code", timeout: 15000 }
+- waitForAnimationToEnd
+- takeScreenshot: 6-invitations
+- tapOn: "Annuler"
+- extendedWaitUntil: { visible: "Aucune invitation en cours.*", timeout: 15000 }
+- tapOn: "Gérer"
+- tapOn: "Couper l'accès"
+- extendedWaitUntil: { visible: "Accès coupé", timeout: 15000 }
+- takeScreenshot: 7-acces-coupe
+- tapOn: "Gérer"
+- tapOn: "Rendre l'accès"
+- extendedWaitUntil: { visible: "Depuis le.*", timeout: 15000 }

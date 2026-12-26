@@ -20,6 +20,10 @@ struct HealthSeedApp: App {
         do {
             try await store.requestAuthorization(
                 toShare: [steps, weight, resting, heart, sleep, .workoutType()], read: [])
+            // What an earlier run wrote would add up. An app can only delete its own samples.
+            for type in [steps, weight, resting, heart, sleep, .workoutType()] as [HKSampleType] {
+                _ = try? await store.deleteObjects(of: type, predicate: HKQuery.predicateForObjects(from: .default()))
+            }
             let calendar = Calendar.current
             let today = calendar.startOfDay(for: Date())
             var samples: [HKSample] = []

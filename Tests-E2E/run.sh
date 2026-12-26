@@ -18,6 +18,7 @@ fresh() {
     xcrun simctl install "$device" "build/DD/Build/Products/Debug-iphonesimulator/NOOP Staging.app"
     # The first screens are for the real owner to read and accept; tests start after them.
     xcrun simctl spawn "$device" defaults write $app noop.onboarded -bool YES
+    xcrun simctl spawn "$device" defaults write $app noop.account.asked -bool YES
     xcrun simctl spawn "$device" defaults write $app noop.acceptedTermsVersion 2.0
     xcrun simctl spawn "$device" defaults write $app noop.lastSeenChangelogVersion 12.0.0
 }
