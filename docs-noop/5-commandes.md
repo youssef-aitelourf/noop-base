@@ -4,7 +4,7 @@
 
 ## Ce que chaque machine sait faire
 
-| Travail | Linux | Mac avec Xcode 26 |
+| Travail | Linux | Mac avec Xcode 26 ou plus |
 | --- | --- | --- |
 | Serveur : code, tests, déploiement | Oui | Oui |
 | Écrire du Swift | Oui, sans pouvoir le construire | Oui |
@@ -12,7 +12,7 @@
 | Simulateur, captures, Maestro | Non | Oui |
 | Autorisation Apple Santé | Non | Oui, avec le compte Apple de SideStore |
 
-**Une machine Linux ne peut donc pas valider un écran.** Pour les étapes 2, 3 et 6, il faut un Mac distant, ou garder ce Mac pour les constructions et les captures.
+Les machines de Grok sont sous Linux par défaut. **Choisir macOS**, comme expliqué dans [4-transmettre.md](4-transmettre.md) : l'app, le simulateur et Maestro y sont annoncés comme possibles, mais ce n'est pas encore essayé avec ce projet. Le déploiement et Apple Santé restent sur le Mac de Youssef.
 
 ## App (`noop-base`, sur Mac)
 

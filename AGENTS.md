@@ -53,6 +53,8 @@ licence. The licence is PolyForm Noncommercial: personal use only, keep `LICENSE
 
 ## Machine limits
 
+- Work runs on Grok's cloud machines, which are Linux unless the environment's platform is macOS. Check with `sw_vers`
+  first, and stop if the task needs a screen and this is Linux. The machine is temporary: push your branch at each step.
 - iPhone builds, simulator and Maestro need a Mac with Xcode 26 (iOS 26 SDK). Linux can do the server and the pure
   Swift packages only. On Linux, never claim that a screen works: say it was not built.
 - One Xcode build at a time, never during Maestro. Turn the simulator off after the tests.
