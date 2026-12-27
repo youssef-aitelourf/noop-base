@@ -791,7 +791,7 @@ struct LiquidTodayView: View {
             // TodayView's `enabledDashboardCards` and Android's `it != HYDRATION || hydrationEnabled`.
             #if os(iOS)
             if let nutritionState {
-                NutritionHomeCardsDeferred(nutritionState: nutritionState)
+                NutritionHomeCardsDeferred(nutritionState: nutritionState, day: selectedDayKey)
                     .padding(.bottom, 4)
             }
             #endif
@@ -3231,12 +3231,13 @@ private extension View {
 /// touches that environment key at the root (avoids a first-mount trap when the account gate dismisses).
 private struct NutritionHomeCardsDeferred: View {
     let nutritionState: NoopNutritionAppState
+    let day: String
     @State private var ready = false
 
     var body: some View {
         Group {
             if ready {
-                NutritionHomeCards(nutritionState: nutritionState)
+                NutritionHomeCards(nutritionState: nutritionState, day: day)
             }
         }
         .onAppear { ready = true }
@@ -3245,12 +3246,13 @@ private struct NutritionHomeCardsDeferred: View {
 
 private struct NutritionHomeCards: View {
     let nutritionState: NoopNutritionAppState
+    let day: String
 
     var body: some View {
         if nutritionState.nutrition.isConnected || nutritionState.nutrition.needsPassword {
             HStack(alignment: .top, spacing: NoopTheme.Space.s) {
-                MealsCard()
-                MacrosCard()
+                MealsCard(day: day)
+                MacrosCard(day: day)
             }
             .environment(nutritionState)
         }

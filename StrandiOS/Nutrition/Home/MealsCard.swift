@@ -6,13 +6,15 @@ struct MealsCard: View {
     var size = HomeCardSize.small
     /// The calories of the week, under the macros.
     var showsHistory = true
+    /// Wake day shown on Today — not the day open in the Nutrition tab.
+    var day = LocalDay.today
 
     @Environment(NoopNutritionAppState.self) private var appState
 
     private var nutrition: NutritionStore { appState.nutrition }
 
     var body: some View {
-        let date = nutrition.selectedDate
+        let date = day
         let content = HomeCardContent(.meals, size, date, appState)
         let eaten = nutrition.eaten(on: date)
         let showsWeek = size == .large && showsHistory && content.hasDays
@@ -71,8 +73,8 @@ struct MealsCard: View {
         // From the figures as written, so that eaten and left add up to the goal.
         let left = NutritionFigure.tenths(goal.rounded() - NutritionFigure.tenths(totals.kcal))
         return left < 0
-            ? String(localized: "\(NutritionFigure.text(-left)) kcal au-dessus")
-            : String(localized: "\(NutritionFigure.text(left)) kcal restantes")
+            ? nutritionText( "\(NutritionFigure.text(-left)) kcal au-dessus")
+            : nutritionText( "\(NutritionFigure.text(left)) kcal restantes")
     }
 
     private func spoken(_ content: HomeCardContent, eaten: Nutrients?, showsWeek: Bool, average: String?) -> String {
