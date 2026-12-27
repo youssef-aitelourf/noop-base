@@ -153,6 +153,17 @@ final class NoopNutritionAppState {
         Task { await activity.mergeWeightsFromRepository(); touchActivity() }
     }
 
+    /// After the iPhone is unlocked, reload workouts and weights that were unreadable.
+    func refreshActivityAfterUnlock() {
+        activity.reloadPersisted()
+        touchActivity()
+    }
+
+    var activityIsUnreadable: Bool {
+        _ = activityGeneration
+        return activity.activityIsUnreadable
+    }
+
     private func startRepoObservation() {
         repoTask?.cancel()
         repoTask = Task { @MainActor [weak self] in
@@ -211,8 +222,12 @@ final class NoopNutritionAppState {
     }
 
     func saveSession(_ session: ManualSession) {
-        activity.saveSession(session)
+        let saved = activity.saveSession(session)
         touchActivity()
+        guard saved else {
+            showError(nutritionText("Impossible d'enregistrer la séance. Déverrouille ton iPhone et réessaie."))
+            return
+        }
         showStatus(nutritionText( "Séance enregistrée"))
     }
 

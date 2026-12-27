@@ -66,7 +66,7 @@ struct SessionEditorView: View {
                     .noopActionBar()
             }
             .background(NoopTheme.background.ignoresSafeArea())
-            .navigationTitle(session == nil ? Text("Nouvelle séance") : Text("Modifier la séance"))
+            .navigationTitle(session == nil ? nutritionLabel("Nouvelle séance") : nutritionLabel("Modifier la séance"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -94,7 +94,7 @@ struct SessionEditorView: View {
                 } label: {
                     FieldMenuLabel(text: WhoopSports.meta(for: sportId).localizedName)
                 }
-                .accessibilityLabel(Text("Sport"))
+                .accessibilityLabel(nutritionLabel("Sport"))
                 .accessibilityValue(Text(verbatim: WhoopSports.meta(for: sportId).localizedName))
             }
 
@@ -151,7 +151,7 @@ struct SessionEditorView: View {
             if let minutes, let end {
                 if let kilograms = WeightLog.value(on: date, in: appState.weights) ?? appState.weights.first?.kilograms {
                     let burned = EnergyExpenditure.kilocalories(of: draft(minutes: minutes, steps: 0), kilograms: kilograms)
-                    Text("Environ \(burned.wholeKcalText) en plus du repos")
+                    nutritionLabel("Environ \(burned.wholeKcalText) en plus du repos")
                         .font(.headline)
                         .monospacedDigit()
                         .foregroundStyle(NoopTheme.textPrimary)

@@ -7,7 +7,7 @@ Le but : NOOP 12 pour le corps et le bracelet, notre nutrition et notre coach, e
 | 0 | Essai de la base NOOP | Faite, sans l'essai sur iPhone |
 | 1 | Comptes sur invitation | Codée et testée, pas en ligne |
 | **2** | **Nutrition** | Terminée sur `feat/comptes` |
-| **3** | **Coach** | **Revue PR #2 en cours** — lots A–B codés sur `cursor/feat-coach-m1-2782` ; lot C (sommeil, i18n, compte, tests E2E) à suivre ; **pas de merge / pas d'étape 4** |
+| **3** | **Coach** | **Revue PR #2 en cours** — lots A–C codés sur `cursor/feat-coach-m1-2782` ; lot D (tests E2E coach à risque) à suivre ; **pas de merge / pas d'étape 4** |
 | — | **Arrêt : on fait le point avec Youssef** | Obligatoire avant étape 4 |
 | 4 | Synchronisation | À faire |
 | 5 | Bracelet | Dès qu'il arrive, même si 2 à 4 ne sont pas finies |

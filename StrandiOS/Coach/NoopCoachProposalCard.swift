@@ -62,7 +62,7 @@ struct NoopCoachProposalCard: View {
         switch proposal.status {
         case .pending:
             if needsReconnect {
-                Text("Reconnecte-toi pour accepter.")
+                coachLabel("Reconnecte-toi pour accepter.")
                     .font(StrandFont.footnote)
                     .foregroundStyle(StrandPalette.textSecondary)
                 refuseOnly
@@ -83,7 +83,7 @@ struct NoopCoachProposalCard: View {
                 }
             }
             if proposal.status == .pending {
-                Text("Rien ne change tant que tu n'as pas accepté.")
+                coachLabel("Rien ne change tant que tu n'as pas accepté.")
                     .font(StrandFont.footnote)
                     .foregroundStyle(StrandPalette.textSecondary)
             }

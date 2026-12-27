@@ -8,7 +8,6 @@ struct NoopConnectedAccount: View {
     @Environment(NoopNutritionAppState.self) private var appState
     @State private var showSetup = false
     @State private var confirmsLogout = false
-    @State private var isExporting = false
     @State private var message: String?
     @State private var errorText: String?
 
@@ -49,7 +48,7 @@ struct NoopConnectedAccount: View {
         }
         .confirmationDialog("Se déconnecter ?", isPresented: $confirmsLogout, titleVisibility: .visible) {
             Button("Se déconnecter", role: .destructive) {
-                appState.nutrition.logout()
+                Task { await AccountStore.shared.logout() }
             }
             Button("Annuler", role: .cancel) {}
         } message: {
@@ -61,8 +60,6 @@ struct NoopConnectedAccount: View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
             SettingsButton(title: "Copier maintenant", isBusy: appState.backup.isSyncing, action: sync)
                 .disabled(appState.backup.isSyncing || appState.backup.needsChoice || needsPassword)
-            SettingsButton(title: "Enregistrer une copie dans Fichiers", isBusy: isExporting, action: export)
-                .disabled(isExporting || needsPassword)
             if let message {
                 SettingsNote("\(message)")
             }
@@ -92,20 +89,4 @@ struct NoopConnectedAccount: View {
         }
     }
 
-    private func export() {
-        guard !isExporting else { return }
-        isExporting = true
-        message = nil
-        errorText = nil
-        Task {
-            defer { isExporting = false }
-            do {
-                try await appState.backup.export()
-                message = nutritionText( "Copie enregistrée dans Fichiers > Sur mon iPhone > Noop.")
-            } catch is CancellationError {
-            } catch {
-                errorText = error.localizedDescription
-            }
-        }
-    }
 }

@@ -34,7 +34,7 @@ struct NutritionSkeleton: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if !options.leftHanded { button }
                     }
-                    Text("Rien pour l'instant")
+                    nutritionLabel("Rien pour l'instant")
                         .font(.subheadline)
                 }
                 .padding(.horizontal, NoopTheme.Space.m)

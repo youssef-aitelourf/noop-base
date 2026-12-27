@@ -166,7 +166,7 @@ struct NoopCoachFoodFields: View {
                     .noopField()
             }
             Picker("Repas", selection: $meal) {
-                Text("Inchangé").tag(Meal?.none)
+                coachLabel("Inchangé").tag(Meal?.none)
                 ForEach(Meal.allCases) { Text(verbatim: $0.title).tag(Meal?.some($0)) }
             }
         }

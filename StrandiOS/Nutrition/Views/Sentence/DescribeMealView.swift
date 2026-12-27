@@ -29,7 +29,7 @@ struct DescribeMealView: View {
                     field
                     VStack(spacing: NoopTheme.Space.xs) {
                         VoiceButton(dictation: dictation, size: .large, action: dictate)
-                        Text("Touche pour parler, ou écris")
+                        nutritionLabel("Touche pour parler, ou écris")
                             .font(.footnote)
                             .foregroundStyle(NoopTheme.textSecondary)
                             .multilineTextAlignment(.center)
@@ -82,7 +82,7 @@ struct DescribeMealView: View {
             TextField(
                 "Dis ce que tu as mangé",
                 text: $text,
-                prompt: Text("Dis ce que tu as mangé").foregroundStyle(NoopTheme.textMuted),
+                prompt: nutritionLabel("Dis ce que tu as mangé").foregroundStyle(NoopTheme.textMuted),
                 axis: .vertical
             )
                 .lineLimit(3...6)

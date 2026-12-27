@@ -36,7 +36,7 @@ struct UndoDeleteBar: View {
     }
 
     private var message: some View {
-        Text("Supprimé : \(deleted.name)")
+        nutritionLabel("Supprimé : \(deleted.name)")
             .font(.subheadline)
             .foregroundStyle(NoopTheme.textPrimary)
     }
@@ -58,7 +58,7 @@ struct UndoDeleteBar: View {
                 if deleted.isRestoring {
                     ProgressView()
                 }
-                Text("Annuler")
+                nutritionLabel("Annuler")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(NoopTheme.accent)
             }

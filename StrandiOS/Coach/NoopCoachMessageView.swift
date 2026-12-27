@@ -32,7 +32,7 @@ struct NoopCoachMessageView: View {
         case .assistant:
             VStack(alignment: .leading, spacing: 10) {
                 Label {
-                    Text("Coach IA")
+                    coachLabel("Coach IA")
                 } icon: {
                     Image(systemName: "sparkles")
                         .foregroundStyle(StrandPalette.accent)

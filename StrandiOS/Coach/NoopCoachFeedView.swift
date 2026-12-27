@@ -17,7 +17,7 @@ struct NoopCoachFeedView: View {
                     if !feed.olderDays.isEmpty {
                         ForEach(feed.olderDays) { day in
                             if runtime.expandedOlderDays.contains(day.date) {
-                                Text("Messages du \(day.date)")
+                                coachLabel("Messages du \(day.date)")
                                     .font(StrandFont.footnote.weight(.semibold))
                                     .foregroundStyle(StrandPalette.textSecondary)
                             } else {
@@ -51,7 +51,7 @@ struct NoopCoachFeedView: View {
     private var typingIndicator: some View {
         HStack(spacing: 6) {
             ProgressView()
-            Text("Coach réfléchit…")
+            coachLabel("Coach réfléchit…")
                 .font(StrandFont.footnote)
                 .foregroundStyle(StrandPalette.textSecondary)
         }

@@ -34,9 +34,9 @@ struct NutritionTrendChart: View {
 
     private var label: Text {
         switch grouping {
-        case .day: Text("\(series.title), \(points.count) jours")
-        case .week: Text("\(series.title), \(points.count) semaines")
-        case .month: Text("\(series.title), \(points.count) mois")
+        case .day: nutritionLabel("\(series.title), \(points.count) jours")
+        case .week: nutritionLabel("\(series.title), \(points.count) semaines")
+        case .month: nutritionLabel("\(series.title), \(points.count) mois")
         }
     }
 

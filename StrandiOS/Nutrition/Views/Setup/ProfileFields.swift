@@ -94,7 +94,7 @@ struct ProfileFields: View {
                     draft.activity = option
                 }
             }
-            Text("La marche et le sport sont comptés à part : ne les inclus pas.")
+            nutritionLabel("La marche et le sport sont comptés à part : ne les inclus pas.")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
                 .padding(.top, NoopTheme.Space.xxs)

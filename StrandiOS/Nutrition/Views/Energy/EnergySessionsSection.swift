@@ -67,7 +67,7 @@ private struct SessionDeletionDialog: ViewModifier {
             Button("Supprimer", role: .destructive) { appState.deleteSession(id: session.id) }
             Button("Annuler", role: .cancel) {}
         } message: { session in
-            Text("\(WhoopSports.meta(for: session.sportId).localizedName), \(SessionTime.text(session.start))")
+            nutritionLabel("\(WhoopSports.meta(for: session.sportId).localizedName), \(SessionTime.text(session.start))")
         }
     }
 }

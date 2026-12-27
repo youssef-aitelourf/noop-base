@@ -24,7 +24,7 @@ struct MealMenu: View {
             .foregroundStyle(meal.tint.ink)
             .noopField(fill: meal.tint.fill)
         }
-        .accessibilityLabel(Text("Repas"))
+        .accessibilityLabel(nutritionLabel("Repas"))
         .accessibilityValue(Text(verbatim: meal.title))
     }
 }

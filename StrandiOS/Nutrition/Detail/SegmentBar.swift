@@ -33,7 +33,7 @@ struct LegendItem: View {
             Circle()
                 .fill(color)
                 .frame(width: 8, height: 8)
-            Text("\(name) : \(value)")
+            nutritionLabel("\(name) : \(value)")
                 .font(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(NoopTheme.textPrimary)

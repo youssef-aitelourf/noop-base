@@ -1,4 +1,5 @@
 import NoopCloud
+import NoopCore
 import SwiftUI
 import UIKit
 
@@ -129,11 +130,18 @@ final class AccountStore {
         do {
             return try await call(client)
         } catch CloudError.unauthorized {
-            if credentials?.session.token == token {
-                sessionEnded = true
-                NotificationCenter.default.post(name: .noopAccountSessionChanged, object: nil)
-            }
+            markSessionEndedIfCurrent(token: token)
             throw CloudError.unauthorized(nil)
+        } catch let error as NoopServerError {
+            if case .unauthorized = error { markSessionEndedIfCurrent(token: token) }
+            throw error
+        }
+    }
+
+    private func markSessionEndedIfCurrent(token: String?) {
+        if credentials?.session.token == token {
+            sessionEnded = true
+            NotificationCenter.default.post(name: .noopAccountSessionChanged, object: nil)
         }
     }
 }

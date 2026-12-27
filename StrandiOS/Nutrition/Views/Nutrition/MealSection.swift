@@ -31,7 +31,7 @@ struct MealSection: View {
             VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
                 header
                 if entries.isEmpty {
-                    Text("Rien pour l'instant")
+                    nutritionLabel("Rien pour l'instant")
                         .font(.subheadline)
                         .foregroundStyle(NoopTheme.textSecondary)
                 } else {

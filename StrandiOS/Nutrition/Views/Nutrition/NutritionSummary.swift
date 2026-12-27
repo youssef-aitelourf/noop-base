@@ -148,13 +148,13 @@ struct NutritionSummary: View {
                             burnedText(burned)
                             if burned.isEstimated {
                                 Text(verbatim: "·").accessibilityHidden(true)
-                                Text("estimées")
+                                nutritionLabel("estimées")
                             }
                         }
                         VStack(alignment: .leading, spacing: 0) {
                             burnedText(burned)
                             if burned.isEstimated {
-                                Text("estimées")
+                                nutritionLabel("estimées")
                             }
                         }
                     }
@@ -175,7 +175,7 @@ struct NutritionSummary: View {
     }
 
     private func burnedText(_ burned: EnergyBurned) -> Text {
-        Text("\(rounded(burned.total)) dépensées")
+        nutritionLabel("\(rounded(burned.total)) dépensées")
     }
 
     private func rounded(_ value: Double) -> String {

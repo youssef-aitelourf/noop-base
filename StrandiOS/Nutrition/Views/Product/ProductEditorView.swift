@@ -55,7 +55,7 @@ struct ProductEditorView: View {
                         input("Nom", $draft.name, .name)
                         input("Marque (facultatif)", $draft.brand, .brand)
                         if let barcode {
-                            Text("Code-barres : \(barcode)")
+                            nutritionLabel("Code-barres : \(barcode)")
                                 .font(.footnote)
                                 .monospacedDigit()
                                 .foregroundStyle(NoopTheme.textSecondary)
@@ -102,15 +102,15 @@ struct ProductEditorView: View {
         card {
             heading("Valeurs nutritionnelles")
             Picker("Valeurs pour", selection: $draft.unit) {
-                Text("Pour 100 g").tag(Food.Unit.grams)
-                Text("Pour 100 ml").tag(Food.Unit.milliliters)
+                nutritionLabel("Pour 100 g").tag(Food.Unit.grams)
+                nutritionLabel("Pour 100 ml").tag(Food.Unit.milliliters)
             }
             .pickerStyle(.segmented)
             input("Calories (kcal)", $draft.kcal, .kcal, isDecimal: true)
             input("Protéines (g)", $draft.protein, .protein, isDecimal: true)
             input("Glucides nets (g)", $draft.netCarbs, .netCarbs, isDecimal: true)
             input("Lipides (g)", $draft.fat, .fat, isDecimal: true)
-            Text("Sur une étiquette européenne, « Glucides » exclut déjà les fibres.")
+            nutritionLabel("Sur une étiquette européenne, « Glucides » exclut déjà les fibres.")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -129,7 +129,7 @@ struct ProductEditorView: View {
             FormMessage(text: nutritionText( "Les calories ne correspondent pas aux macros. Vérifie les valeurs."))
         }
         if product == nil, draft.problems.isEmpty, focus == nil {
-            Text("Le nom, les calories et les trois macros sont nécessaires.")
+            nutritionLabel("Le nom, les calories et les trois macros sont nécessaires.")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

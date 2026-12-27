@@ -127,7 +127,7 @@ struct EnergyCalibrationView: View {
             CalibrationFigure.rounded($0.kilocaloriesPerDay) == CalibrationFigure.rounded(proposal.correction)
         } ?? false
         return VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
-            Text("Ta dépense réelle : environ \(measured) par jour, à \(margin) près")
+            nutritionLabel("Ta dépense réelle : environ \(measured) par jour, à \(margin) près")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(NoopTheme.textPrimary)
                 .monospacedDigit()

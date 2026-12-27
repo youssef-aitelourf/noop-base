@@ -62,7 +62,7 @@ struct LabelPhotoSection: View {
             if isReading {
                 ProgressView()
             }
-            Text("Lire l'étiquette")
+            nutritionLabel("Lire l'étiquette")
         }
     }
 

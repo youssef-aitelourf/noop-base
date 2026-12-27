@@ -7,13 +7,13 @@ struct QuantityCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
-            Text("Quantité")
+            nutritionLabel("Quantité")
                 .font(.headline)
                 .foregroundStyle(NoopTheme.textPrimary)
                 .accessibilityAddTraits(.isHeader)
 
             HStack(spacing: NoopTheme.Space.s) {
-                stepButton("minus", label: Text("Diminuer la quantité"), isEnabled: choice.canDecrease) {
+                stepButton("minus", label: nutritionLabel("Diminuer la quantité"), isEnabled: choice.canDecrease) {
                     choice.decrease()
                 }
                 TextField("Quantité", text: $choice.text)
@@ -24,7 +24,7 @@ struct QuantityCard: View {
                     .monospacedDigit()
                     .foregroundStyle(NoopTheme.textPrimary)
                     .noopField(isFocused: isEditing.wrappedValue)
-                stepButton("plus", label: Text("Augmenter la quantité"), isEnabled: choice.canIncrease) {
+                stepButton("plus", label: nutritionLabel("Augmenter la quantité"), isEnabled: choice.canIncrease) {
                     choice.increase()
                 }
             }
@@ -39,7 +39,7 @@ struct QuantityCard: View {
                 FieldMenuLabel(text: ServingChoice.name(of: choice.portion))
             }
             .frame(maxWidth: .infinity)
-            .accessibilityLabel(Text("Portion"))
+            .accessibilityLabel(nutritionLabel("Portion"))
             .accessibilityValue(Text(verbatim: ServingChoice.name(of: choice.portion)))
 
             if let problem = choice.problem {

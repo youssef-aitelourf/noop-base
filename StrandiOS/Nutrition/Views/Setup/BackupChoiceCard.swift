@@ -19,9 +19,9 @@ struct BackupChoiceCard: View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
             Group {
                 if appState.backup.accountHasCopy {
-                    Text("Cet iPhone et ton compte ont tous les deux des données.")
+                    nutritionLabel("Cet iPhone et ton compte ont tous les deux des données.")
                 } else {
-                    Text("Cet iPhone a des données. Ce compte n'en a pas encore.")
+                    nutritionLabel("Cet iPhone a des données. Ce compte n'en a pas encore.")
                 }
             }
             .font(.headline)
@@ -56,9 +56,9 @@ struct BackupChoiceCard: View {
         } message: { side in
             switch side {
             case .iPhone:
-                Text("Les poids, les séances, le journal et la mémoire du coach de ton compte sont remplacés par ceux de cet iPhone.")
+                nutritionLabel("Les poids, les séances, le journal et la mémoire du coach de ton compte sont remplacés par ceux de cet iPhone.")
             case .account:
-                Text("Les poids, les séances, le journal et la mémoire du coach de cet iPhone sont remplacés par ceux de ton compte.")
+                nutritionLabel("Les poids, les séances, le journal et la mémoire du coach de cet iPhone sont remplacés par ceux de ton compte.")
             }
         }
     }

@@ -69,7 +69,7 @@ struct SetupView: View {
         if appState.backup.needsChoice {
             BackupChoiceCard(confirms: true) { choiceFailed = true }
         } else if isComparing {
-            Text("Récupération de tes données…")
+            nutritionLabel("Récupération de tes données…")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
             VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
@@ -97,7 +97,7 @@ struct SetupView: View {
     private func header(_ step: NutritionStore.SetupStep) -> some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.xxs) {
             if !nutrition.needsPassword, passed + remaining > 1 {
-                Text("Étape \(passed + 1) sur \(max(passed + remaining, passed + 1))")
+                nutritionLabel("Étape \(passed + 1) sur \(max(passed + remaining, passed + 1))")
                     .font(.footnote)
                     .monospacedDigit()
                     .foregroundStyle(NoopTheme.textSecondary)
@@ -111,10 +111,10 @@ struct SetupView: View {
 
     private func title(_ step: NutritionStore.SetupStep) -> Text {
         switch step {
-        case .login: Text("Connexion")
-        case .profile: Text("Ton profil")
-        case .goals: Text("Tes objectifs")
-        case .steps: Text("Tes pas")
+        case .login: nutritionLabel("Connexion")
+        case .profile: nutritionLabel("Ton profil")
+        case .goals: nutritionLabel("Tes objectifs")
+        case .steps: nutritionLabel("Tes pas")
         }
     }
 

@@ -50,10 +50,16 @@ enum NutritionActivityPersistence {
         }
     }
 
-    static func save(_ saved: Saved, accountKey: String?) {
+    @discardableResult
+    static func save(_ saved: Saved, accountKey: String?) -> Bool {
         let url = fileURL(accountKey: accountKey)
-        guard let data = try? JSONEncoder().encode(saved) else { return }
-        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        guard let data = try? JSONEncoder().encode(saved) else { return false }
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            return true
+        } catch {
+            return false
+        }
     }
 }

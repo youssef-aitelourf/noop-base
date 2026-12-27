@@ -64,33 +64,51 @@ final class RepositoryNutritionHost: NoopNutritionHost {
         mergeStepsAndMetersFromRepo()
     }
 
-    private var activityMayWrite = true
+    private(set) var activityMayWrite = true
+    private(set) var activityIsUnreadable = false
 
     func reloadPersisted() {
         switch NutritionActivityPersistence.load(accountKey: accountKey) {
         case .loaded(let saved):
             activityMayWrite = true
+            activityIsUnreadable = false
             sessions = saved.sessions ?? []
             energyCorrection = saved.energyCorrection
             dayActivity = saved.dayActivity
             weights = saved.weights ?? []
         case .absent:
             activityMayWrite = true
+            activityIsUnreadable = false
             sessions = []
             energyCorrection = nil
             dayActivity = nil
             weights = []
-        case .unreadable, .corrupt:
+        case .unreadable:
+            clearActivityMemory()
             activityMayWrite = false
+            activityIsUnreadable = true
+        case .corrupt:
+            clearActivityMemory()
+            activityMayWrite = false
+            activityIsUnreadable = false
         }
     }
 
-    func persist() {
-        guard activityMayWrite else { return }
+    /// Drops in-memory activity without writing. Used when the on-disk file cannot be read yet.
+    private func clearActivityMemory() {
+        sessions = []
+        energyCorrection = nil
+        dayActivity = nil
+        weights = []
+    }
+
+    @discardableResult
+    func persist() -> Bool {
+        guard activityMayWrite else { return false }
         let saved = NutritionActivityPersistence.Saved(
             sessions: sessions, energyCorrection: energyCorrection, dayActivity: dayActivity, weights: weights
         )
-        NutritionActivityPersistence.save(saved, accountKey: accountKey)
+        return NutritionActivityPersistence.save(saved, accountKey: accountKey)
     }
 
     func mergeStepsAndMetersFromRepo() {
@@ -159,9 +177,10 @@ final class RepositoryNutritionHost: NoopNutritionHost {
         persist()
     }
 
-    func saveSession(_ session: ManualSession) {
+    @discardableResult
+    func saveSession(_ session: ManualSession) -> Bool {
         sessions = (sessions.filter { $0.id != session.id } + [session]).sorted { $0.start < $1.start }
-        persist()
+        return persist()
     }
 
     func deleteSession(id: UUID) {

@@ -92,7 +92,7 @@ struct FoodForm: View {
         .noopKeyboard()
         .background(NoopTheme.background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) { bottomBar }
-        .navigationTitle(entry == nil ? Text("Ajouter") : Text("Modifier"))
+        .navigationTitle(entry == nil ? nutritionLabel("Ajouter") : nutritionLabel("Modifier"))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(isBusy)
         .interactiveDismissDisabled(isBusy)
@@ -107,7 +107,7 @@ struct FoodForm: View {
             Button("Supprimer", role: .destructive) { deleteProduct() }
             Button("Annuler", role: .cancel) {}
         } message: {
-            Text("Les repas déjà enregistrés gardent leurs valeurs.")
+            nutritionLabel("Les repas déjà enregistrés gardent leurs valeurs.")
         }
         .task { await loadFood() }
     }
@@ -124,12 +124,12 @@ struct FoodForm: View {
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             if let origin = entry?.source ?? food?.source {
-                Text("Source : \(origin.title)")
+                nutritionLabel("Source : \(origin.title)")
                     .font(.footnote)
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             if let logged = entry?.createdAt {
-                Text("Enregistré le \(DayKey.inSentence(LocalDay.key(for: logged))) à \(logged.formatted(date: .omitted, time: .shortened))")
+                nutritionLabel("Enregistré le \(DayKey.inSentence(LocalDay.key(for: logged))) à \(logged.formatted(date: .omitted, time: .shortened))")
                     .font(.footnote)
                     .foregroundStyle(NoopTheme.textSecondary)
                     .monospacedDigit()
@@ -150,9 +150,9 @@ struct FoodForm: View {
                         ProgressView()
                     }
                     if entry == nil {
-                        Text("Ajouter")
+                        nutritionLabel("Ajouter")
                     } else {
-                        Text("Enregistrer")
+                        nutritionLabel("Enregistrer")
                     }
                 }
             }
@@ -179,7 +179,7 @@ struct FoodForm: View {
                     Image(systemName: isFavorite ? "star.fill" : "star")
                         .frame(minWidth: 44, minHeight: 44)
                 }
-                .accessibilityLabel(isFavorite ? Text("Retirer des favoris") : Text("Ajouter aux favoris"))
+                .accessibilityLabel(isFavorite ? nutritionLabel("Retirer des favoris") : nutritionLabel("Ajouter aux favoris"))
                 .disabled(isStarring || accountMessage != nil)
             }
         }
@@ -192,7 +192,7 @@ struct FoodForm: View {
                         .frame(minWidth: 44, minHeight: 44)
                         .accessibilityHidden(true)
                 }
-                .accessibilityLabel(Text("Autres actions"))
+                .accessibilityLabel(nutritionLabel("Autres actions"))
                 .disabled(isBusy || accountMessage != nil)
             }
         }

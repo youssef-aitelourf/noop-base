@@ -49,7 +49,7 @@ struct SentenceFoodDetailSheet: View {
                         onChoose()
                         dismiss()
                     } label: {
-                        Text("Choisir cet aliment")
+                        nutritionLabel("Choisir cet aliment")
                     }
                     .buttonStyle(.nutritionPrimary)
                     .noopActionBar()
@@ -71,10 +71,10 @@ struct SentenceFoodDetailSheet: View {
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             HStack(spacing: NoopTheme.Space.xs) {
-                Text("Source : \(food.source.title)")
-                Text("·")
+                nutritionLabel("Source : \(food.source.title)")
+                nutritionLabel("·")
                     .accessibilityHidden(true)
-                Text("Quantité : \(displayAmount)")
+                nutritionLabel("Quantité : \(displayAmount)")
             }
             .font(.footnote)
             .foregroundStyle(NoopTheme.textSecondary)

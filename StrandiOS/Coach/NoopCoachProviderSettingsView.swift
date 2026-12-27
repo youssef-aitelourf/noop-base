@@ -17,7 +17,7 @@ struct NoopCoachProviderSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Source du coach")
+            coachLabel("Source du coach")
                 .font(StrandFont.headline)
             if nutrition.nutrition.isConnected, !nutrition.nutrition.needsPassword {
                 Toggle("Utiliser ma propre clé API", isOn: usesOwnKeyBinding)
@@ -28,7 +28,7 @@ struct NoopCoachProviderSettingsView: View {
                     byokCard
                 }
             } else {
-                Text("Connecte un compte Noop pour le coach du serveur, ou utilise ta propre clé ci-dessous.")
+                coachLabel("Connecte un compte Noop pour le coach du serveur, ou utilise ta propre clé ci-dessous.")
                     .font(StrandFont.footnote)
                     .foregroundStyle(StrandPalette.textSecondary)
                 byokCard
@@ -53,13 +53,13 @@ struct NoopCoachProviderSettingsView: View {
                 if loadingServer {
                     ProgressView()
                 } else if let serverState, serverState.available {
-                    Text("Modèle : \(serverState.model)")
+                    coachLabel("Modèle : \(serverState.model)")
                         .font(StrandFont.footnote)
-                    Text("Une limite quotidienne s'applique par compte. Si tu atteins la limite, le coach l'indiquera clairement.")
+                    coachLabel("Une limite quotidienne s'applique par compte. Si tu atteins la limite, le coach l'indiquera clairement.")
                         .font(StrandFont.footnote)
                         .foregroundStyle(StrandPalette.textSecondary)
                 } else {
-                    Text("Le coach serveur n'est pas disponible sur ce compte.")
+                    coachLabel("Le coach serveur n'est pas disponible sur ce compte.")
                         .font(StrandFont.footnote)
                         .foregroundStyle(StrandPalette.textSecondary)
                 }
@@ -71,7 +71,7 @@ struct NoopCoachProviderSettingsView: View {
     private var byokCard: some View {
         StrandCard(padding: 12) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Clé personnelle")
+                coachLabel("Clé personnelle")
                     .font(StrandFont.subhead.weight(.semibold))
                 Picker("Fournisseur", selection: $coach.provider) {
                     ForEach(AIProvider.allCases) { p in

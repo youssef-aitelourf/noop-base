@@ -61,7 +61,7 @@ struct BarcodeScannerView: View {
             }
         case let .unknown(barcode):
             page {
-                Text("Produit inconnu")
+                nutritionLabel("Produit inconnu")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(NoopTheme.textPrimary)
                     .accessibilityAddTraits(.isHeader)
@@ -106,7 +106,7 @@ struct BarcodeScannerView: View {
         }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: NoopTheme.Space.xs) {
-                Text("Place le code-barres dans le cadre.")
+                nutritionLabel("Place le code-barres dans le cadre.")
                     .font(.footnote)
                     .foregroundStyle(NoopTheme.textPrimary)
                     .multilineTextAlignment(.center)

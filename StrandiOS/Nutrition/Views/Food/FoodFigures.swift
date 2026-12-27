@@ -66,7 +66,7 @@ private struct AlcoholLine: View {
                 .fill(NoopTheme.textSecondary)
                 .frame(width: 8, height: 8)
                 .accessibilityHidden(true)
-            Text("Alcool")
+            nutritionLabel("Alcool")
                 .font(.subheadline)
                 .foregroundStyle(NoopTheme.textPrimary)
         }

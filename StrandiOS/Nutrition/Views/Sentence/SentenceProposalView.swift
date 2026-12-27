@@ -28,7 +28,7 @@ struct SentenceProposalView: View {
                         if model.hasProposal {
                             proposal
                         } else if model.isLoading {
-                            Text("Je cherche les aliments…")
+                            nutritionLabel("Je cherche les aliments…")
                                 .font(.subheadline)
                                 .foregroundStyle(NoopTheme.textSecondary)
                             SentenceRowsSkeleton()
@@ -88,7 +88,7 @@ struct SentenceProposalView: View {
     @ViewBuilder
     private var proposal: some View {
         if model.rows.isEmpty {
-            Text("Aucun aliment reconnu.")
+            nutritionLabel("Aucun aliment reconnu.")
                 .foregroundStyle(NoopTheme.textPrimary)
             searchButton
         } else {
@@ -148,7 +148,7 @@ struct SentenceProposalView: View {
     }
 
     private var mealTitle: some View {
-        (model.keepsOwnMeals ? Text("Repas des autres aliments") : Text("Repas"))
+        (model.keepsOwnMeals ? nutritionLabel("Repas des autres aliments") : nutritionLabel("Repas"))
             .foregroundStyle(NoopTheme.textPrimary)
             .accessibilityHidden(true)
     }
@@ -160,7 +160,7 @@ struct SentenceProposalView: View {
 
     private var totals: some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.xs) {
-            Text("Total : \(model.totals.kcal.kcalText)")
+            nutritionLabel("Total : \(model.totals.kcal.kcalText)")
                 .font(.headline)
                 .foregroundStyle(NoopTheme.textPrimary)
             MacroBoxes(nutrients: model.totals)
@@ -204,7 +204,7 @@ struct SentenceProposalView: View {
                 ProgressView()
                     .accessibilityLabel("Je corrige…")
             } else {
-                Text("Corriger")
+                nutritionLabel("Corriger")
             }
         }
         .buttonStyle(.nutritionPrimary)
@@ -224,9 +224,9 @@ struct SentenceProposalView: View {
                     ProgressView()
                         .accessibilityLabel("Ajout en cours")
                 } else if model.pendingCount == 1 {
-                    Text("Ajouter 1 aliment")
+                    nutritionLabel("Ajouter 1 aliment")
                 } else {
-                    Text("Ajouter \(model.pendingCount) aliments")
+                    nutritionLabel("Ajouter \(model.pendingCount) aliments")
                 }
             }
         }

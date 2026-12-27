@@ -56,7 +56,7 @@ struct MacroRows: View {
                 }
             }
             if let surplus {
-                Text("\(surplus) g au-dessus")
+                nutritionLabel("\(surplus) g au-dessus")
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(NoopTheme.textSecondary)
             }

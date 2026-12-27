@@ -64,6 +64,43 @@ final class AppleHealthSleepTests: XCTestCase {
         ]).first
         XCTAssertNotNil(session)
         XCTAssertGreaterThan(session!.asleepMin, 0)
-        XCTAssertTrue(session!.stagesJSON.contains("\"light\""))
+        XCTAssertTrue(session!.stagesJSON?.contains("\"light\"") == true)
+    }
+
+    /// A long awake gap splits one in-bed span into two sessions with distinct start keys and split in-bed minutes.
+    func testSplitNightKeepsBothHalvesAndSplitsInBed() {
+        let inBedStart = Fixtures.utc(2024, 3, 11, 22, 50, 0)
+        let inBedEnd = Fixtures.utc(2024, 3, 12, 7, 10, 0)
+        let firstAsleepStart = Fixtures.utc(2024, 3, 11, 23, 0, 0)
+        let firstAsleepEnd = Fixtures.utc(2024, 3, 12, 2, 0, 0)
+        let secondAsleepStart = Fixtures.utc(2024, 3, 12, 4, 0, 0)
+        let secondAsleepEnd = Fixtures.utc(2024, 3, 12, 7, 0, 0)
+        let intervals = [
+            sleep(.inBed, from: inBedStart, to: inBedEnd),
+            sleep(.asleepCore, from: firstAsleepStart, to: firstAsleepEnd),
+            sleep(.asleepCore, from: secondAsleepStart, to: secondAsleepEnd),
+        ]
+        let sessions = AppleHealthSleep.sleepSessions(from: intervals)
+        XCTAssertEqual(sessions.count, 2)
+        XCTAssertEqual(sessions[0].start, firstAsleepStart)
+        XCTAssertEqual(sessions[1].start, secondAsleepStart)
+        XCTAssertNotEqual(sessions[0].start, sessions[1].start)
+        let inBedTotal = sessions.reduce(0.0) { $0 + $1.inBedMin }
+        XCTAssertEqual(inBedTotal, 380, accuracy: 2) // 22:50–02:00 and 04:00–07:10, not counted twice
+        let daily = AppleHealthSleep.sleepDaily(intervals)
+        let row = try! XCTUnwrap(daily["2024-03-12"])
+        XCTAssertEqual(row.asleep, 360, accuracy: 1e-6)
+        XCTAssertEqual(row.inBed, 380, accuracy: 2)
+    }
+
+    func testUnspecifiedSleepOmitsStagesJSON() {
+        let start = Fixtures.utc(2024, 3, 12, 23, 0, 0)
+        let end = Fixtures.utc(2024, 3, 13, 7, 0, 0)
+        let session = AppleHealthSleep.sleepSessions(from: [
+            sleep(.asleepUnspecified, from: start, to: end),
+        ]).first
+        XCTAssertNotNil(session)
+        XCTAssertEqual(session?.asleepMin ?? 0, 480, accuracy: 1e-6)
+        XCTAssertNil(session?.stagesJSON)
     }
 }

@@ -79,6 +79,8 @@ struct NutritionView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
+            if nutrition.isUnreadable { nutrition.reload() }
+            appState.refreshActivityAfterUnlock()
             Task { await load() }
         }
         .fullScreenCover(isPresented: $showSetup) {
@@ -206,7 +208,7 @@ struct NutritionView: View {
         Button {
             showSetup = true
         } label: {
-            Text("Terminer la configuration")
+            nutritionLabel("Terminer la configuration")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(NoopTheme.accent)
                 .frame(maxWidth: .infinity, minHeight: 44)

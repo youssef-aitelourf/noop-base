@@ -4,3 +4,7 @@ import SwiftUI
 func nutritionText(_ key: String.LocalizationValue) -> String {
     String(localized: key, table: "Nutrition")
 }
+
+func nutritionLabel(_ key: LocalizedStringKey) -> Text {
+    Text(key, tableName: "Nutrition")
+}
