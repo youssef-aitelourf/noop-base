@@ -23,10 +23,18 @@ name: Isolation des repas entre deux comptes
 - tapOn: { id: "square.grid.2x2" }
 - tapOn: { id: "ellipsis" }
 - runFlow: ../accounts/ouvrir-compte.yml
-- scrollUntilVisible: { element: "Se déconnecter" }
-- tapOn: "Se déconnecter"
-- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
-- tapOn: { id: "fork.knife" }
+- scrollUntilVisible: { element: { text: "Delete my account|Supprimer mon compte" } }
+- tapOn:
+    text: "^Sign out$|^Se déconnecter$"
+    above: "Delete my account|Supprimer mon compte"
+- waitForAnimationToEnd
+- tapOn:
+    text: "^Sign out$|^Se déconnecter$"
+    below: "What is on this phone stays on it.|Ce qui est sur ce téléphone y reste."
+- extendedWaitUntil: { visible: "Sign in or use a code|Se connecter ou utiliser un code", timeout: 20000 }
+- tapOn: "Today|Aujourd'hui"
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
+- tapOn: "Nutrition"
 - runFlow:
     file: connect.yml
     env:
@@ -36,10 +44,18 @@ name: Isolation des repas entre deux comptes
 - tapOn: { id: "square.grid.2x2" }
 - tapOn: { id: "ellipsis" }
 - runFlow: ../accounts/ouvrir-compte.yml
-- scrollUntilVisible: { element: "Se déconnecter" }
-- tapOn: "Se déconnecter"
-- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
-- tapOn: { id: "fork.knife" }
+- scrollUntilVisible: { element: { text: "Delete my account|Supprimer mon compte" } }
+- tapOn:
+    text: "^Sign out$|^Se déconnecter$"
+    above: "Delete my account|Supprimer mon compte"
+- waitForAnimationToEnd
+- tapOn:
+    text: "^Sign out$|^Se déconnecter$"
+    below: "What is on this phone stays on it.|Ce qui est sur ce téléphone y reste."
+- extendedWaitUntil: { visible: "Sign in or use a code|Se connecter ou utiliser un code", timeout: 20000 }
+- tapOn: "Today|Aujourd'hui"
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
+- tapOn: "Nutrition"
 - runFlow:
     file: connect.yml
     env:
