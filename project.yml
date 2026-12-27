@@ -314,8 +314,8 @@ targets:
         # the mic button is disabled where the locale doesn't support that, never falls back to
         # server transcription. Only the resulting TEXT reaches the provider, via the same channel
         # a typed question already uses.
-        NSSpeechRecognitionUsageDescription: "NOOP transcribes your coach questions and meal descriptions on-device when you dictate instead of typing. Audio never leaves your iPhone."
-        NSMicrophoneUsageDescription: "NOOP uses the microphone for coach questions and to describe meals by voice. Audio is transcribed on-device and never leaves your iPhone."
+        NSSpeechRecognitionUsageDescription: "NOOP may transcribe coach questions on-device. Meal dictation can also send audio to your Noop server for transcription when you are signed in."
+        NSMicrophoneUsageDescription: "NOOP uses the microphone for coach questions and meal dictation. On-device transcription is used when available; signed-in meal dictation may send audio to your Noop server."
         NSCameraUsageDescription: "NOOP uses the camera to scan food barcodes for your meal log. Photos are not stored on the device."
         # #187: the opt-in AI Coach's "Custom (OpenAI-compatible)" provider can point at a LOCAL LLM on
         # the LAN (Ollama / LM Studio at http://192.168.x.x:11434). ATS blocks cleartext by default;
