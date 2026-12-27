@@ -52,7 +52,7 @@ xcrun simctl spawn "$device" defaults write $app noop.account.testServer "http:/
 xcrun simctl spawn "$device" defaults write $app more.expandedSections 'Insights,Body,Data,App'
 # Six primary tabs overflow on iPhone: the ellipses tab becomes a tab list (Coach, …) instead of the
 # More index. Match a typical phone tab bar so `ouvrir-compte.yml` reaches Mon compte.
-xcrun simctl spawn "$device" defaults write $app noop.coachEnabled -bool NO
+xcrun simctl spawn "$device" defaults write $app noop.coachEnabled -bool YES
 [ -z "${DARK:-}" ] || xcrun simctl ui "$device" appearance dark
 for flow in Tests-E2E/accounts/*.yaml; do
     name=$(basename "$flow" .yaml)
