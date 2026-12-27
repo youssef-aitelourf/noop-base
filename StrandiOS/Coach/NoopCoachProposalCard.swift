@@ -18,7 +18,7 @@ struct NoopCoachProposalCard: View {
     var body: some View {
         StrandCard(padding: 14) {
             VStack(alignment: .leading, spacing: 10) {
-                Text(title)
+                titleText
                     .font(StrandFont.headline)
                     .foregroundStyle(StrandPalette.textPrimary)
                 Text(proposal.action.summary)
@@ -39,21 +39,22 @@ struct NoopCoachProposalCard: View {
         }
     }
 
-    private var title: LocalizedStringKey {
+    @ViewBuilder
+    private var titleText: some View {
         switch proposal.action {
-        case .goals: "Nouvel objectif"
-        case .weight: "Nouveau poids"
-        case .food: "Aliments à noter"
-        case .editFoods: "Modifier les aliments"
-        case .deleteFoods: "Supprimer des aliments"
-        case .deleteWeight: "Supprimer une pesée"
-        case .addSession, .editSession: "Séance"
-        case .deleteSession: "Supprimer la séance"
-        case .journal: "Journal"
-        case .logWater: "Eau"
-        case .logCaffeine: "Caféine"
-        case .remember: "À retenir"
-        case .forget: "Oublier"
+        case .goals: coachLabel("Nouvel objectif")
+        case .weight: coachLabel("Nouveau poids")
+        case .food: coachLabel("Aliments à noter")
+        case .editFoods: coachLabel("Modifier les aliments")
+        case .deleteFoods: coachLabel("Supprimer des aliments")
+        case .deleteWeight: coachLabel("Supprimer une pesée")
+        case .addSession, .editSession: coachLabel("Séance")
+        case .deleteSession: coachLabel("Supprimer la séance")
+        case .journal: coachLabel("Journal")
+        case .logWater: coachLabel("Eau")
+        case .logCaffeine: coachLabel("Caféine")
+        case .remember: coachLabel("À retenir")
+        case .forget: coachLabel("Oublier")
         }
     }
 
@@ -68,13 +69,13 @@ struct NoopCoachProposalCard: View {
                 refuseOnly
             } else {
                 Button(action: accept) {
-                    Text(acceptTitle)
+                    Text(verbatim: acceptTitle)
                 }
                 .buttonStyle(NoopButtonStyle(proposal.action.isDeletion ? .destructive : .primary))
                 .disabled(isSaving)
                 if proposal.action.isEditable {
                     HStack {
-                        Button("Modifier") { showEditor = true }
+                        Button { showEditor = true } label: { coachLabel("Modifier") }
                             .buttonStyle(NoopButtonStyle(.secondary))
                         refuseOnly
                     }
@@ -88,24 +89,32 @@ struct NoopCoachProposalCard: View {
                     .foregroundStyle(StrandPalette.textSecondary)
             }
         case .accepted:
-            Label("Accepté", systemImage: "checkmark.circle.fill")
-                .foregroundStyle(StrandPalette.statusPositive)
+            Label {
+                coachLabel("Accepté")
+            } icon: {
+                Image(systemName: "checkmark.circle.fill")
+            }
+            .foregroundStyle(StrandPalette.statusPositive)
         case .refused:
-            Label("Refusé", systemImage: "xmark.circle")
-                .foregroundStyle(StrandPalette.textSecondary)
+            Label {
+                coachLabel("Refusé")
+            } icon: {
+                Image(systemName: "xmark.circle")
+            }
+            .foregroundStyle(StrandPalette.textSecondary)
         }
     }
 
     private var refuseOnly: some View {
-        Button("Refuser") { runtime.refuse(proposal, in: message) }
+        Button { runtime.refuse(proposal, in: message) } label: { coachLabel("Refuser") }
             .buttonStyle(NoopButtonStyle(.secondary))
     }
 
     private var acceptTitle: String {
-        if proposal.action.isFoodToNote { return String(localized: "Vérifier") }
+        if proposal.action.isFoodToNote { return coachText("Vérifier") }
         return proposal.action.isDeletion
-            ? String(localized: "Supprimer")
-            : String(localized: "Accepter")
+            ? coachText("Supprimer")
+            : coachText("Accepter")
     }
 
     private var needsReconnect: Bool {

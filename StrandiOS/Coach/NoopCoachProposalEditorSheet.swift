@@ -57,13 +57,13 @@ private struct NoopCoachValuesEditor: View {
                     Text(error).foregroundStyle(StrandPalette.statusWarning)
                 }
             }
-            .navigationTitle("Modifier")
+            .navigationTitle(coachText("Modifier"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuler") { dismiss() }
+                    Button { dismiss() } label: { coachLabel("Annuler") }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Accepter") { save() }
+                    Button { save() } label: { coachLabel("Accepter") }
                         .disabled(edited == nil || isSaving)
                 }
             }

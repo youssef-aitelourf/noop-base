@@ -13,3 +13,7 @@ func coachFormatted(_ key: String.LocalizationValue, _ arguments: CVarArg...) ->
     let pattern = coachText(key)
     return Text(String(format: pattern, locale: AppLocale.current, arguments: arguments))
 }
+
+func coachFormatString(_ key: String.LocalizationValue, _ arguments: CVarArg...) -> String {
+    String(format: coachText(key), locale: AppLocale.current, arguments: arguments)
+}

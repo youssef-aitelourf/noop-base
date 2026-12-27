@@ -17,7 +17,7 @@ final class NutritionCoachLocalizationTests: XCTestCase {
     func testNutritionAndCoachAvoidBareTextLiterals() throws {
         let allowedPrefixes = [
             "nutritionLabel(", "nutritionText(", "nutritionFormatted(", "nutritionFormatString(",
-            "coachLabel(", "coachText(", "coachFormatted(", "accountText(",
+            "coachLabel(", "coachText(", "coachFormatted(", "coachFormatString(", "accountText(",
         ]
         var violations: [String] = []
         for folder in ["StrandiOS/Nutrition", "StrandiOS/Coach"] {
@@ -29,6 +29,7 @@ final class NutritionCoachLocalizationTests: XCTestCase {
                     if allowedPrefixes.contains(where: { line.contains($0) }) { continue }
                     if line.contains("Text(verbatim:") { continue }
                     if line.contains("Text(\"http") { continue }
+                    if line.contains("Text(p.displayName)") { continue }
                     if let range = line.range(of: #"Text\(\s*""#, options: .regularExpression) {
                         let rel = url.path.replacingOccurrences(of: repoRoot.path + "/", with: "")
                         violations.append("\(rel): \(line[range.lowerBound...].prefix(60))")
@@ -73,13 +74,75 @@ final class NutritionCoachLocalizationTests: XCTestCase {
                     problems.append("\(name): missing English for “\(key)”")
                     continue
                 }
-                guard en == key else { continue }
-                if Self.looksFrench(key) {
-                    problems.append("\(name): English copy equals French key for “\(key)”")
-                }
+                problems += Self.englishProblems(catalog: name, frenchKey: key, english: en)
             }
         }
         XCTAssertEqual(problems, [], problems.joined(separator: "\n"))
+    }
+
+    private static func placeholders(_ value: String) -> [String] {
+        let pattern = #/%[@lld]+%/#
+        var result: [String] = []
+        var index = value.startIndex
+        while index < value.endIndex {
+            guard value[index] == "%" else {
+                index = value.index(after: index)
+                continue
+            }
+            var end = value.index(after: index)
+            if end < value.endIndex, value[end] == "@" {
+                end = value.index(after: end)
+            } else {
+                while end < value.endIndex, value[end].isNumber || value[end].isLetter {
+                    end = value.index(after: end)
+                }
+            }
+            result.append(String(value[index ..< end]))
+            index = end
+        }
+        return result
+    }
+
+    private static func englishProblems(catalog: String, frenchKey: String, english: String) -> [String] {
+        var problems: [String] = []
+        if english.contains("\r") || english.contains("\n") {
+            problems.append("\(catalog): control character in English for “\(frenchKey)”")
+        }
+        if placeholders(frenchKey) != placeholders(english) {
+            problems.append(
+                "\(catalog): placeholder mismatch for “\(frenchKey)” → “\(english)” " +
+                "(\(placeholders(frenchKey)) vs \(placeholders(english)))"
+            )
+        }
+        if english == frenchKey, looksFrench(frenchKey) {
+            problems.append("\(catalog): English equals French key for “\(frenchKey)”")
+        }
+        if englishResidualFrench(english) {
+            problems.append("\(catalog): English still contains French for “\(frenchKey)” → “\(english)”")
+        }
+        if looksTruncated(frenchKey: frenchKey, english: english) {
+            problems.append("\(catalog): English looks truncated for “\(frenchKey)” → “\(english)”")
+        }
+        return problems
+    }
+
+    private static func englishResidualFrench(_ value: String) -> Bool {
+        if value.rangeOfCharacter(from: CharacterSet(charactersIn: "àâäéèêëïîôùûüçœ")) != nil {
+            return true
+        }
+        let lower = value.lowercased()
+        let tokens = [
+            " de ", " des ", " du ", " la ", " le ", " les ", " un ", " une ", " aux ",
+            "lipides", "glucides", "protéines", " jours", "nuits", "moyenne des", "annuler la",
+            "aliments", "séance", "réglages", "ajouter ", " mon ", " ta ", " ton ", " tes ", " tu ",
+        ]
+        return tokens.contains { lower.contains($0) }
+    }
+
+    private static func looksTruncated(frenchKey: String, english: String) -> Bool {
+        let frPH = placeholders(frenchKey)
+        guard !frPH.isEmpty else { return false }
+        return frPH.contains { !english.contains($0) }
     }
 
     private static func looksFrench(_ value: String) -> Bool {
@@ -87,7 +150,7 @@ final class NutritionCoachLocalizationTests: XCTestCase {
             return true
         }
         let hints = [
-            "Ajouter", "Connecte", "réglages", "séance", "repas", "jours", "Impossible", "Tu ", "ton ", "ta ",
+            "Ajouter", "Connecte", "réglages", "séance", "repas", "jours", "Impossible", "Tu ", " ton ", " ta ", " tes ",
             "dépensées", "au-dessus", "restantes", "aliments", "Pèse", "Enregistré", "Étape", "Moyenne",
         ]
         return hints.contains { value.localizedCaseInsensitiveContains($0) }

@@ -41,14 +41,15 @@ def entry(fr: str, en: str) -> dict:
 
 def collect_swift_literal_keys_from(relative: str) -> set[str]:
     prefix = "coach" if "Coach" in relative else "nutrition"
+    table = "Coach" if "Coach" in relative else "Nutrition"
     keys: set[str] = set()
+    helper = re.compile(rf'{prefix}(?:Label|Text|Formatted|FormatString)\(\s*"([^"]+)"')
+    localized = re.compile(rf'String\(localized:\s*"([^"]+)",\s*table:\s*"{table}"')
     for path in (ROOT / relative).rglob("*.swift"):
         text = path.read_text(encoding="utf-8")
-        for match in re.finditer(
-            rf'{prefix}(?:Label|Text|Formatted|FormatString)\(\s*"([^"]+)"',
-            text,
-        ):
-            keys.add(swift_interp_to_fmt(match.group(1)))
+        for pattern in (helper, localized):
+            for match in pattern.finditer(text):
+                keys.add(swift_interp_to_fmt(match.group(1)))
     return keys
 
 

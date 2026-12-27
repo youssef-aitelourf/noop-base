@@ -51,23 +51,23 @@ struct TrendWindow {
 extension TrendPeriod {
     var shortName: String {
         switch self {
-        case .week: nutritionFormatString("%@ j", 7)
-        case .fortnight: nutritionFormatString("%@ j", 14)
-        case .month: nutritionFormatString("%@ j", 30)
-        case .quarter: nutritionFormatString("%@ m", 3)
-        case .halfYear: nutritionFormatString("%@ m", 6)
+        case .week: nutritionFormatString("%lld j", 7)
+        case .fortnight: nutritionFormatString("%lld j", 14)
+        case .month: nutritionFormatString("%lld j", 30)
+        case .quarter: nutritionFormatString("%lld m", 3)
+        case .halfYear: nutritionFormatString("%lld m", 6)
         case .year: nutritionText( "1 an")
         }
     }
 
     var spokenName: String {
         switch self {
-        case .week: nutritionFormatString("%@ jours", 7)
-        case .fortnight: nutritionFormatString("%@ jours", 14)
-        case .month: nutritionFormatString("%@ jours", 30)
-        case .quarter: nutritionFormatString("%@ mois", 3)
-        case .halfYear: nutritionFormatString("%@ mois", 6)
-        case .year: nutritionFormatString("%@ an", 1)
+        case .week: nutritionFormatString("%lld jours", 7)
+        case .fortnight: nutritionFormatString("%lld jours", 14)
+        case .month: nutritionFormatString("%lld jours", 30)
+        case .quarter: nutritionFormatString("%lld mois", 3)
+        case .halfYear: nutritionFormatString("%lld mois", 6)
+        case .year: nutritionFormatString("%lld an", 1)
         }
     }
 }

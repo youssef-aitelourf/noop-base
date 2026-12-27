@@ -12,39 +12,23 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ : %@"
+            "value": "%@: %@"
           }
         }
       }
     },
-    "%@ : %@ sur %@": {
+    "%@ : %lld sur %lld": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ : %@ sur %@"
+            "value": "%@ : %lld sur %lld"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: %@ of %@"
-          }
-        }
-      }
-    },
-    "%@ an": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ an"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ year"
+            "value": "%@: %lld of %lld"
           }
         }
       }
@@ -97,38 +81,6 @@
         }
       }
     },
-    "%@ j": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ j"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "J"
-          }
-        }
-      }
-    },
-    "%@ jours": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ jours"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ days"
-          }
-        }
-      }
-    },
     "%@ kcal": {
       "localizations": {
         "fr": {
@@ -172,39 +124,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kcal remaining"
-          }
-        }
-      }
-    },
-    "%@ m": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ m"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ m"
-          }
-        }
-      }
-    },
-    "%@ mois": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ mois"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ months"
+            "value": "%@ kcal left"
           }
         }
       }
@@ -236,7 +156,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ out of %@ g"
+            "value": "%@ of %@ g"
           }
         }
       }
@@ -268,7 +188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, %@ : %@, %@."
+            "value": "%@, %@: %@, %@."
           }
         }
       }
@@ -284,7 +204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, %@ : %@."
+            "value": "%@, %@: %@."
           }
         }
       }
@@ -364,7 +284,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estimated\r"
+            "value": "%@, estimated"
           }
         }
       }
@@ -385,6 +305,22 @@
         }
       }
     },
+    "%lld an": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yr"
+          }
+        }
+      }
+    },
     "%lld derniers jours : %@": {
       "localizations": {
         "fr": {
@@ -396,7 +332,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld last days: %@"
+            "value": "%lld recent days: %@"
           }
         }
       }
@@ -412,7 +348,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld last nights: %@"
+            "value": "%lld recent nights: %@"
           }
         }
       }
@@ -429,6 +365,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld g over"
+          }
+        }
+      }
+    },
+    "%lld j": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld j"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld d"
+          }
+        }
+      }
+    },
+    "%lld jours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        }
+      }
+    },
+    "%lld m": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mo"
+          }
+        }
+      }
+    },
+    "%lld mois": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld mois"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld months"
           }
         }
       }
@@ -476,7 +476,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 food item added"
+            "value": "1 food added"
           }
         }
       }
@@ -556,7 +556,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add 1 aliment"
+            "value": "Add 1 food"
           }
         }
       }
@@ -572,7 +572,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add 5 g de glucides nets"
+            "value": "Add 5 g net carbs"
           }
         }
       }
@@ -588,7 +588,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add 5 g de lipides"
+            "value": "Add 5 g fat"
           }
         }
       }
@@ -604,7 +604,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add 5 g of protein"
+            "value": "Add 5 g protein"
           }
         }
       }
@@ -620,7 +620,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add : %@"
+            "value": "Add: %@"
           }
         }
       }
@@ -636,7 +636,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add aux favoris"
+            "value": "Add to favorites"
           }
         }
       }
@@ -652,7 +652,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add mon poids"
+            "value": "Add my weight"
           }
         }
       }
@@ -668,7 +668,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add un aliment"
+            "value": "Add a food"
           }
         }
       }
@@ -684,7 +684,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Be added"
+            "value": "Added"
           }
         }
       }
@@ -796,7 +796,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Food deleted."
+            "value": "Food removed"
           }
         }
       }
@@ -828,7 +828,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancel la transcription"
+            "value": "Cancel transcription"
           }
         }
       }
@@ -860,7 +860,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Above"
+            "value": "Over target"
           }
         }
       }
@@ -876,7 +876,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No food items recognized."
+            "value": "No food recognized."
           }
         }
       }
@@ -892,7 +892,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No microphone available. You can write your sentence."
+            "value": "No microphone available. You can type your sentence."
           }
         }
       }
@@ -908,7 +908,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No steps received for this day: the total does not include them."
+            "value": "No steps received for this day; the total does not include them."
           }
         }
       }
@@ -924,7 +924,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No data for this time period."
+            "value": "No data for this period."
           }
         }
       }
@@ -956,7 +956,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No measurement on %lld days."
+            "value": "No measurement over %lld days."
           }
         }
       }
@@ -988,7 +988,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other actions"
+            "value": "More actions"
           }
         }
       }
@@ -1020,7 +1020,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Research office,"
+            "value": "Desk work, studying"
           }
         }
       }
@@ -1052,7 +1052,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculated with %@, %@, %lld years old, %@. To be corrected in Settings, Profile."
+            "value": "Calculated from %@, %@, age %lld, %@. Update in Settings, Profile."
           }
         }
       }
@@ -1068,7 +1068,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calculated by Noop based on your weight, and the usual duration and intensity of your exercise."
+            "value": "Calculated by Noop from your weight, duration, and usual sport intensity."
           }
         }
       }
@@ -1084,7 +1084,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "DASHBOARD= Calories"
+            "value": "Calories"
           }
         }
       }
@@ -1132,7 +1132,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This code is not valid. Check the numbers."
+            "value": "This code is not valid. Check the digits."
           }
         }
       }
@@ -1148,7 +1148,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This iPhone has data. This account doesn't have any yet."
+            "value": "This iPhone has data. This account does not yet."
           }
         }
       }
@@ -1180,7 +1180,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Construction site, handling"
+            "value": "Construction, manual labor"
           }
         }
       }
@@ -1196,7 +1196,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recent charge"
+            "value": "Recent load"
           }
         }
       }
@@ -1228,7 +1228,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose at least a few grams."
+            "value": "Enter at least a few grams."
           }
         }
       }
@@ -1292,7 +1292,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log in to your Noop account in the settings."
+            "value": "Sign in to your Noop account in Settings."
           }
         }
       }
@@ -1308,7 +1308,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log in to your account"
+            "value": "Sign in to your Noop account."
           }
         }
       }
@@ -1324,7 +1324,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Log in"
+            "value": "Sign in"
           }
         }
       }
@@ -1356,7 +1356,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fix applied"
+            "value": "Adjustment applied"
           }
         }
       }
@@ -1372,7 +1372,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Correction du calibrage comprise : %@ per day."
+            "value": "Calibration adjustment included: %@ per day."
           }
         }
       }
@@ -1388,7 +1388,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Correction withdrawn"
+            "value": "Adjustment removed"
           }
         }
       }
@@ -1404,7 +1404,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Correct"
+            "value": "Fix"
           }
         }
       }
@@ -1420,7 +1420,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Short"
+            "value": "Low"
           }
         }
       }
@@ -1436,7 +1436,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "in the target."
+            "value": "On target"
           }
         }
       }
@@ -1452,7 +1452,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Latest copy"
+            "value": "Last backup"
           }
         }
       }
@@ -1468,7 +1468,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tell"
+            "value": "Dictate"
           }
         }
       }
@@ -1484,7 +1484,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Digestion, standing, and small movements that steps don't show: %@ of rest."
+            "value": "Digestion, standing, and small movements steps miss: %@ of rest."
           }
         }
       }
@@ -1532,7 +1532,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estimated distance based on your number of steps and your height, excluding steps taken during workouts."
+            "value": "Estimated distance from your steps and height, excluding steps during workouts."
           }
         }
       }
@@ -1548,7 +1548,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Distance measured by the iPhone, excluding steps taken during sessions."
+            "value": "Distance measured by iPhone, excluding steps during workouts."
           }
         }
       }
@@ -1612,7 +1612,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear Search"
+            "value": "Clear search"
           }
         }
       }
@@ -1628,7 +1628,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Increased effort"
+            "value": "Rising effort"
           }
         }
       }
@@ -1724,7 +1724,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Environ %@ en plus du repos"
+            "value": "About %@ above rest"
           }
         }
       }
@@ -1740,7 +1740,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to send. Check your connection and try again."
+            "value": "Could not send. Check your connection and try again."
           }
         }
       }
@@ -1772,7 +1772,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "My Favourite Function"
+            "value": "Favorites"
           }
         }
       }
@@ -1804,7 +1804,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mifflin–St Jeor equation, using your age, height, sex, and weight."
+            "value": "Mifflin–St Jeor formula using your age, height, sex, and weight."
           }
         }
       }
@@ -1820,7 +1820,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Max Heart Rate"
+            "value": "Max heart rate"
           }
         }
       }
@@ -1836,7 +1836,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average Heart Rate"
+            "value": "Average heart rate"
           }
         }
       }
@@ -1884,7 +1884,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sudden increase in force"
+            "value": "Sharp effort spike"
           }
         }
       }
@@ -1932,7 +1932,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "OFFLINE"
+            "value": "Offline"
           }
         }
       }
@@ -1964,7 +1964,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your profile is missing: age, height, and gender. It is saved in your Noop account."
+            "value": "Your profile is missing: age, height, and sex. It is saved on your Noop account."
           }
         }
       }
@@ -1980,7 +1980,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There are %lld foods left to add."
+            "value": "%lld foods left to add."
           }
         }
       }
@@ -1996,7 +1996,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1 food item remains to be added."
+            "value": "1 food left to add."
           }
         }
       }
@@ -2012,7 +2012,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to save the session. Unlock your iPhone and try again."
+            "value": "Could not save the workout. Unlock your iPhone and try again."
           }
         }
       }
@@ -2028,7 +2028,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to open this photo."
+            "value": "Could not open this photo."
           }
         }
       }
@@ -2044,7 +2044,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to read this photo. Try again, or enter the values."
+            "value": "Could not read this photo. Try again or enter the values."
           }
         }
       }
@@ -2060,7 +2060,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unable to read the steps. Try again, or skip this step."
+            "value": "Could not read steps. Try again or skip this step."
           }
         }
       }
@@ -2108,7 +2108,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Indicates a quantity greater than zero."
+            "value": "Enter a quantity greater than zero."
           }
         }
       }
@@ -2140,7 +2140,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not found in database: “%@”"
+            "value": "Not in the database: “%@”"
           }
         }
       }
@@ -2156,7 +2156,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "J"
+            "value": "Listening…"
           }
         }
       }
@@ -2188,7 +2188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I'm looking for food…"
+            "value": "Looking for foods…"
           }
         }
       }
@@ -2204,7 +2204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I didn't hear anything. Tap the microphone to try again."
+            "value": "I did not hear anything. Tap the mic to try again."
           }
         }
       }
@@ -2236,7 +2236,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Days with a session"
+            "value": "Days with a workout"
           }
         }
       }
@@ -2252,7 +2252,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Days with meals noted"
+            "value": "Days with meals logged"
           }
         }
       }
@@ -2300,7 +2300,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Days without measurements: %@."
+            "value": "Days without a reading: %@."
           }
         }
       }
@@ -2316,7 +2316,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "L"
+            "value": "C"
           }
         }
       }
@@ -2332,7 +2332,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The copy could not be made. Check your connection, then try again."
+            "value": "Backup failed. Check your connection and try again."
           }
         }
       }
@@ -2348,7 +2348,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The calibration correction has been removed."
+            "value": "The calibration adjustment was removed."
           }
         }
       }
@@ -2364,7 +2364,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dictation has been interrupted. Tap the microphone to resume."
+            "value": "Dictation stopped. Tap the mic to resume."
           }
         }
       }
@@ -2380,7 +2380,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dictation is not available at the moment. You can write your sentence."
+            "value": "Dictation is unavailable. You can type your sentence."
           }
         }
       }
@@ -2396,7 +2396,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dictation has stopped. Please try again."
+            "value": "Dictation stopped. Try again."
           }
         }
       }
@@ -2412,7 +2412,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Walking and sports are counted separately: do not include them."
+            "value": "Walking and workouts are counted separately; do not include them here."
           }
         }
       }
@@ -2428,7 +2428,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The proportion of workouts in the total for the wristband or WHOOP."
+            "value": "Workouts’ share of the band or WHOOP total."
           }
         }
       }
@@ -2444,7 +2444,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The quantity cannot exceed 10,000."
+            "value": "Quantity cannot exceed 10,000."
           }
         }
       }
@@ -2460,7 +2460,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The transcription didn't work. Please try again."
+            "value": "Transcription failed. Try again."
           }
         }
       }
@@ -2476,7 +2476,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voice is not enabled on your server. Tap the microphone: Apple Dictation takes over."
+            "value": "Voice is off on your server. Tap the mic; Apple dictation will be used."
           }
         }
       }
@@ -2492,7 +2492,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The name, calories, and three macros are required."
+            "value": "Name, calories, and all three macros are required."
           }
         }
       }
@@ -2508,7 +2508,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The weight of a serving ranges from 0 to 5,000 g, zero excluded."
+            "value": "Serving weight is 1–5,000 g."
           }
         }
       }
@@ -2524,7 +2524,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The result is not credible: %@ per day based on your meals and your weight, compared to %@ calculated. Some meals are probably missing, or your profile is not accurate."
+            "value": "Result not credible: %@ per day from meals and weight vs %@ estimated. Meals may be missing or your profile may be wrong."
           }
         }
       }
@@ -2540,7 +2540,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The total for the wristband or WHOOP already includes everything: it's this total, minus the sport."
+            "value": "Band or WHOOP total already includes everything; that total minus workouts."
           }
         }
       }
@@ -2556,7 +2556,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The calories don't match the macros. Check the values."
+            "value": "Calories do not match macros. Check the values."
           }
         }
       }
@@ -2572,7 +2572,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calories range from 0 to 1,000."
+            "value": "Calories must be 0–1,000."
           }
         }
       }
@@ -2588,7 +2588,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The macros exceed 100 g per 100 g. Check the values."
+            "value": "Macros exceed 100 g per 100 g. Check the values."
           }
         }
       }
@@ -2604,7 +2604,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The weights, workouts, log, and coach memory on this iPhone are replaced with those from your account."
+            "value": "Weights, workouts, journal, and coach memory on this iPhone are replaced by your account’s."
           }
         }
       }
@@ -2620,7 +2620,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The weights, workouts, log, and coach memory from your account are replaced by those from this iPhone."
+            "value": "Weights, workouts, journal, and coach memory on your account are replaced by this iPhone’s."
           }
         }
       }
@@ -2636,7 +2636,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meals that have already been logged retain their values."
+            "value": "Already logged meals keep their values."
           }
         }
       }
@@ -2652,7 +2652,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voice limit reached for today. You can write your sentence."
+            "value": "Today’s voice limit reached. You can type your sentence."
           }
         }
       }
@@ -2668,7 +2668,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lipids"
+            "value": "Fat"
           }
         }
       }
@@ -2684,7 +2684,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read Label"
+            "value": "Read label"
           }
         }
       }
@@ -2748,7 +2748,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meals cached on this iPhone for offline reading are erased. Weights, workouts, yeard activity data for this account are erased here too. Your server copy is unchanged."
+            "value": "Meals cached on this iPhone for offline reading are erased. Weights, workouts, and activity data for this account are erased here too. Your server copy is unchanged."
           }
         }
       }
@@ -2780,7 +2780,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Unit"
+            "value": "Edit workout"
           }
         }
       }
@@ -2796,7 +2796,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Months"
+            "value": "Month"
           }
         }
       }
@@ -2812,7 +2812,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Month without measurement: %@."
+            "value": "Months without a reading: %@."
           }
         }
       }
@@ -2844,7 +2844,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average score"
+            "value": "Average"
           }
         }
       }
@@ -2860,7 +2860,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moyenne des %lld days : %@"
+            "value": "Average over %lld days: %@"
           }
         }
       }
@@ -2876,7 +2876,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average of %lld days measured: %@"
+            "value": "Average over %lld measured days: %@"
           }
         }
       }
@@ -2892,7 +2892,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average for completed days: %@"
+            "value": "Average over completed days: %@"
           }
         }
       }
@@ -2908,7 +2908,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moyenne per day"
+            "value": "Daily average"
           }
         }
       }
@@ -2940,7 +2940,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average over %lld days rated"
+            "value": "Average over %lld days logged"
           }
         }
       }
@@ -2956,7 +2956,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Average over %lld days rated: %@"
+            "value": "Average over %lld days logged: %@"
           }
         }
       }
@@ -2988,7 +2988,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Do not specify"
+            "value": "Prefer not to say"
           }
         }
       }
@@ -3020,7 +3020,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noop does not have access to the camera. Allow it in the settings, or choose a photo."
+            "value": "Noop cannot access the camera. Allow it in Settings or choose a photo."
           }
         }
       }
@@ -3036,7 +3036,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Track what you eat and stay on target."
+            "value": "Log what you eat and track your goals."
           }
         }
       }
@@ -3052,7 +3052,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add New Unit"
+            "value": "New workout"
           }
         }
       }
@@ -3116,7 +3116,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per day, since %@. It does not change the days measured by the wristband or WHOOP."
+            "value": "Per day since %@. Does not change band- or WHOOP-measured days."
           }
         }
       }
@@ -3132,7 +3132,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per month, from %@ to %@."
+            "value": "By month, from %@ to %@."
           }
         }
       }
@@ -3148,7 +3148,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per week, from %@ to %@."
+            "value": "By week, from %@ to %@."
           }
         }
       }
@@ -3164,7 +3164,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I"
+            "value": "Steps"
           }
         }
       }
@@ -3196,7 +3196,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not enough measurements"
+            "value": "Not enough readings"
           }
         }
       }
@@ -3212,7 +3212,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "no data"
+            "value": "No data"
           }
         }
       }
@@ -3228,7 +3228,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Measuring"
+            "value": "No reading"
           }
         }
       }
@@ -3244,7 +3244,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No measurements taken that day"
+            "value": "No readings that day"
           }
         }
       }
@@ -3260,7 +3260,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No more than 5,000 g at a time."
+            "value": "No more than 5,000 g at once."
           }
         }
       }
@@ -3276,7 +3276,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weighing deleted"
+            "value": "Weigh-in removed"
           }
         }
       }
@@ -3292,7 +3292,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "WEIGHINGS"
+            "value": "Weigh-ins"
           }
         }
       }
@@ -3324,7 +3324,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Place the barcode within the frame."
+            "value": "Place the barcode in the frame."
           }
         }
       }
@@ -3420,7 +3420,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Per 100g"
+            "value": "Per 100 g"
           }
         }
       }
@@ -3436,7 +3436,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For 100 ml"
+            "value": "Per 100 ml"
           }
         }
       }
@@ -3452,7 +3452,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To dictate, enable the microphone in the iPhone settings."
+            "value": "To dictate, allow the microphone in iPhone Settings."
           }
         }
       }
@@ -3468,7 +3468,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To dictate, enable the microphone and voice recognition in the iPhone settings."
+            "value": "To dictate, allow the microphone and speech recognition in iPhone Settings."
           }
         }
       }
@@ -3484,7 +3484,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unknown Product"
+            "value": "Unknown product"
           }
         }
       }
@@ -3500,7 +3500,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Profile has been saved"
+            "value": "Profile saved"
           }
         }
       }
@@ -3516,7 +3516,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Profile saved. The calibration correction has been removed."
+            "value": "Profile saved. Calibration adjustment removed."
           }
         }
       }
@@ -3548,7 +3548,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proteins, carbohydrates and fats range from 0 to 100 g."
+            "value": "Protein, carbs, and fat must be 0–100 g."
           }
         }
       }
@@ -3580,7 +3580,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quantity:"
+            "value": "Quantity: %@"
           }
         }
       }
@@ -3612,7 +3612,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meals consisting of other foods"
+            "value": "Other foods’ meal"
           }
         }
       }
@@ -3628,7 +3628,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compensatory"
+            "value": "Rest"
           }
         }
       }
@@ -3644,7 +3644,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Breathing"
+            "value": "Respiration"
           }
         }
       }
@@ -3660,7 +3660,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "rest of the day"
+            "value": "Rest of the day"
           }
         }
       }
@@ -3676,7 +3676,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Subtract 5 g of net carbohydrates"
+            "value": "Remove 5 g net carbs"
           }
         }
       }
@@ -3692,7 +3692,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove 5 g of fat"
+            "value": "Remove 5 g fat"
           }
         }
       }
@@ -3708,7 +3708,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove 5 g of protein"
+            "value": "Remove 5 g protein"
           }
         }
       }
@@ -3724,7 +3724,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unsave Post"
+            "value": "Remove from favorites"
           }
         }
       }
@@ -3756,7 +3756,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing unusual."
+            "value": "Nothing unusual"
           }
         }
       }
@@ -3772,7 +3772,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing could be read. Try again with a clear photo, or enter the values."
+            "value": "Nothing could be read. Try a sharp photo or enter values."
           }
         }
       }
@@ -3788,7 +3788,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing for the time being"
+            "value": "Nothing yet"
           }
         }
       }
@@ -3804,7 +3804,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recents"
+            "value": "Recent"
           }
         }
       }
@@ -3836,7 +3836,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data Recovery"
+            "value": "Restoring your data…"
           }
         }
       }
@@ -3852,7 +3852,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consistency of heart rate variability"
+            "value": "HRV consistency"
           }
         }
       }
@@ -3916,7 +3916,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weeks without measurements: %@."
+            "value": "Weeks without a reading: %@."
           }
         }
       }
@@ -3964,7 +3964,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snack"
+            "value": "Snacks"
           }
         }
       }
@@ -3980,7 +3980,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sleeping difficulties"
+            "value": "Sleep"
           }
         }
       }
@@ -4012,7 +4012,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "TARGET"
+            "value": "Under target"
           }
         }
       }
@@ -4044,7 +4044,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sports"
+            "value": "Workout"
           }
         }
       }
@@ -4092,7 +4092,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adequate"
+            "value": "Enough"
           }
         }
       }
@@ -4108,7 +4108,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ deleted"
+            "value": "Deleted: %@"
           }
         }
       }
@@ -4124,7 +4124,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur %@ : average %@."
+            "value": "On %@: average %@."
           }
         }
       }
@@ -4156,7 +4156,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Over %lld days, only one measurement: %@."
+            "value": "Over %lld days, only one reading: %@."
           }
         }
       }
@@ -4188,7 +4188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostly sitting"
+            "value": "Mostly seated"
           }
         }
       }
@@ -4204,7 +4204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recorded Session"
+            "value": "Workout saved"
           }
         }
       }
@@ -4236,7 +4236,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your session has expired. Please log in again."
+            "value": "Your session expired. Sign in again."
           }
         }
       }
@@ -4252,7 +4252,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Session is being terminated."
+            "value": "Your session ended."
           }
         }
       }
@@ -4268,7 +4268,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your session has ended. Enter your password in the settings."
+            "value": "Your session ended. Enter your password in Settings."
           }
         }
       }
@@ -4284,7 +4284,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your voice is sent to Apple to be transcribed."
+            "value": "Your voice is sent to Apple for transcription."
           }
         }
       }
@@ -4300,7 +4300,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your voice is sent to your server, then to Gemini (Google) via OpenRouter, without being stored."
+            "value": "Your voice goes to your server, then to Gemini (Google) via OpenRouter; it is not stored."
           }
         }
       }
@@ -4332,7 +4332,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Temperature, breathing, and heart rate compared to your normal levels. Oxygen reported as below 95%."
+            "value": "Temperature, breathing, and heart vs your norm. Oxygen flagged below 95%."
           }
         }
       }
@@ -4348,7 +4348,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Finish set up"
+            "value": "Finish setup"
           }
         }
       }
@@ -4380,7 +4380,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your footsteps"
+            "value": "Your steps"
           }
         }
       }
@@ -4396,7 +4396,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your average effort over the last 7 days compared to that of the last 28 days. 1 means as usual. Technical name: ACWR."
+            "value": "Your 7-day vs 28-day average effort. 1 means usual. Technical name: ACWR."
           }
         }
       }
@@ -4412,7 +4412,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your weight varies too much to draw a conclusion: the result would be within %@. Weigh yourself in the morning, under the same conditions, and come back in a few days."
+            "value": "Weight varies too much: result would be within %@. Weigh in the morning under the same conditions and retry in a few days."
           }
         }
       }
@@ -4444,7 +4444,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your server doesn't know how to listen yet. Tap the microphone: Apple's dictation feature takes over."
+            "value": "Your server cannot transcribe yet. Tap the mic; Apple dictation will be used."
           }
         }
       }
@@ -4508,7 +4508,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to search for a food item"
+            "value": "Tap to search for a food"
           }
         }
       }
@@ -4540,7 +4540,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transcript"
+            "value": "Transcribing…"
           }
         }
       }
@@ -4556,7 +4556,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Physical Job"
+            "value": "Physical work"
           }
         }
       }
@@ -4572,7 +4572,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The International Festival of Very Shorts"
+            "value": "Very low"
           }
         }
       }
@@ -4588,7 +4588,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "An index calculated from your HRV over the last 7 days. Less than 8% is stable. Technical name: coefficient of variation."
+            "value": "Index from your 7-day HRV. Under 8% is stable. Technical name: coefficient of variation."
           }
         }
       }
@@ -4604,7 +4604,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "An unusual signal"
+            "value": "One unusual signal"
           }
         }
       }
@@ -4620,7 +4620,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A serving needs a name and a weight."
+            "value": "A serving needs a name and weight."
           }
         }
       }
@@ -4684,7 +4684,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sales, education"
+            "value": "Retail, teaching"
           }
         }
       }
@@ -4716,7 +4716,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the values before saving."
+            "value": "Check values before saving."
           }
         }
       }
@@ -4780,7 +4780,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "protein %."
+            "value": "protein"
           }
         }
       }
@@ -4860,7 +4860,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "kcal per day, on average"
+            "value": "kcal per day on average"
           }
         }
       }
@@ -4908,7 +4908,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "kcal, estimated. Rest is counted up to now."
+            "value": "kcal, estimated. Rest counted through now."
           }
         }
       }
@@ -4956,7 +4956,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Incomplete measurement"
+            "value": "kcal. Incomplete reading"
           }
         }
       }
@@ -4972,7 +4972,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Female"
+            "value": "sex not specified"
           }
         }
       }
@@ -4988,7 +4988,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "out of %@ g of protein"
+            "value": "of %@ g protein"
           }
         }
       }
@@ -5020,7 +5020,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spent Energy = "
+            "value": "Energy burned"
           }
         }
       }

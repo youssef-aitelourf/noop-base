@@ -20,7 +20,9 @@ struct NoopCoachProviderSettingsView: View {
             coachLabel("Source du coach")
                 .font(StrandFont.headline)
             if nutrition.nutrition.isConnected, !nutrition.nutrition.needsPassword {
-                Toggle("Utiliser ma propre clé API", isOn: usesOwnKeyBinding)
+                Toggle(isOn: usesOwnKeyBinding) {
+                    coachLabel("Utiliser ma propre clé API")
+                }
                     .tint(StrandPalette.accent)
                 if runtime?.canUseServerCoach == true {
                     serverCard
@@ -48,8 +50,12 @@ struct NoopCoachProviderSettingsView: View {
     private var serverCard: some View {
         StrandCard(padding: 12) {
             VStack(alignment: .leading, spacing: 8) {
-                Label("Coach du serveur", systemImage: "cloud")
-                    .font(StrandFont.subhead.weight(.semibold))
+                Label {
+                    coachLabel("Coach du serveur")
+                } icon: {
+                    Image(systemName: "cloud")
+                }
+                .font(StrandFont.subhead.weight(.semibold))
                 if loadingServer {
                     ProgressView()
                 } else if let serverState, serverState.available {
@@ -73,18 +79,25 @@ struct NoopCoachProviderSettingsView: View {
             VStack(alignment: .leading, spacing: 10) {
                 coachLabel("Clé personnelle")
                     .font(StrandFont.subhead.weight(.semibold))
-                Picker("Fournisseur", selection: $coach.provider) {
+                Picker(coachText("Fournisseur"), selection: $coach.provider) {
                     ForEach(AIProvider.allCases) { p in
                         Text(p.displayName).tag(p)
                     }
                 }
                 .pickerStyle(.segmented)
-                SecureField("Colle ta clé API", text: $keyDraft)
+                SecureField(coachText("Colle ta clé API"), text: $keyDraft)
                     .textFieldStyle(.roundedBorder)
-                NoopButton("Enregistrer la clé", systemImage: "key.fill", kind: .primary) {
+                Button {
                     coach.setKey(keyDraft)
                     keyDraft = ""
+                } label: {
+                    HStack(spacing: NoopButtonMetrics.iconSpacing) {
+                        Image(systemName: "key.fill")
+                            .imageScale(.medium)
+                        coachLabel("Enregistrer la clé")
+                    }
                 }
+                .buttonStyle(NoopButtonStyle(.primary))
                 .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
         }

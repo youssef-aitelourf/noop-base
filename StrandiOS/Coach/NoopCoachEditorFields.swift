@@ -33,10 +33,10 @@ struct NoopCoachWeightFields: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.m) {
-            TextField("Poids (kg)", text: $text)
+            TextField(coachText("Poids (kg)"), text: $text)
                 .keyboardType(.decimalPad)
                 .noopField()
-            DatePicker("Jour", selection: $day, displayedComponents: .date)
+            DatePicker(coachText("Jour"), selection: $day, displayedComponents: .date)
         }
         .onChange(of: text) { update() }
         .onChange(of: day) { update() }
@@ -59,7 +59,7 @@ struct NoopCoachHydrationFields: View {
     }
 
     var body: some View {
-        TextField("Millilitres", text: $text)
+        TextField(coachText("Millilitres"), text: $text)
             .keyboardType(.numberPad)
             .noopField()
             .onChange(of: text) { update() }
@@ -86,7 +86,7 @@ struct NoopCoachCaffeineFields: View {
     }
 
     var body: some View {
-        TextField("Milligrammes", text: $text)
+        TextField(coachText("Milligrammes"), text: $text)
             .keyboardType(.numberPad)
             .noopField()
             .onChange(of: text) { update() }
@@ -123,7 +123,7 @@ struct NoopCoachJournalFields: View {
                     Text(verbatim: key.label)
                 }
             }
-            TextField("Notes", text: $notes, axis: .vertical)
+            TextField(coachText("Notes"), text: $notes, axis: .vertical)
                 .lineLimit(2 ... 5)
                 .noopField()
         }
@@ -161,11 +161,11 @@ struct NoopCoachFoodFields: View {
             Text(verbatim: entries.map(\.foodName).joined(separator: ", "))
                 .font(.subheadline)
             if entries.count == 1 {
-                TextField("Quantité (g)", text: $gramsText)
+                TextField(coachText("Quantité (g)"), text: $gramsText)
                     .keyboardType(.decimalPad)
                     .noopField()
             }
-            Picker("Repas", selection: $meal) {
+            Picker(coachText("Repas"), selection: $meal) {
                 coachLabel("Inchangé").tag(Meal?.none)
                 ForEach(Meal.allCases) { Text(verbatim: $0.title).tag(Meal?.some($0)) }
             }
@@ -201,10 +201,10 @@ struct NoopCoachMemoryFields: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
-            Picker("Catégorie", selection: $category) {
+            Picker(coachText("Catégorie"), selection: $category) {
                 ForEach(CoachMemoryCategory.allCases) { Text(verbatim: $0.label).tag($0) }
             }
-            TextField("Fait durable…", text: $content, axis: .vertical)
+            TextField(coachText("Fait durable…"), text: $content, axis: .vertical)
                 .lineLimit(2 ... 5)
                 .noopField()
         }

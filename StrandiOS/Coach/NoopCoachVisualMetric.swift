@@ -15,8 +15,8 @@ extension CoachMetric {
         case .steps: VitalsTile.steps.title
         case .weight: VitalsTile.weight.title
         case .skinTemperature: VitalsTile.skinTemp.title
-        case .burned: String(localized: "Calories dépensées")
-        case .eaten: String(localized: "Calories notées")
+        case .burned: coachText("Calories dépensées")
+        case .eaten: coachText("Calories notées")
         case .protein: Macro.protein.title
         case .fat: Macro.fat.title
         case .netCarbs: Macro.netCarbs.title
