@@ -16,7 +16,7 @@ extension NoopCoachRuntime {
         do {
             var attempted = attemptedDeletions
             try await NoopCoachApply.apply(
-                action, of: proposal, message: message, nutrition: nutrition, repo: repo,
+                action, of: proposal, message: message, nutrition: nutrition, repo: repo, runtime: self,
                 attemptedDeletions: &attempted
             )
             attemptedDeletions = attempted

@@ -12,8 +12,10 @@ final class NoopCoachBridgeTests: XCTestCase {
         let snapshot = NoopRepositoryCoachBridge.buildSnapshot(input)
         let day = snapshot.days.first { $0.date == "2026-12-27" }
         XCTAssertEqual(day?.cycle?.score?.strain, 61.2)
-        let lines = NoopRepositoryCoachBridge.supplementalLines(for: input, day: "2026-12-27")
-        XCTAssertTrue(lines.joined().contains("non mesurée"))
+        let lines = NoopRepositoryCoachBridge.supplementalLines(
+            for: NoopCoachBridgeInput(rows: input.rows, stressIndex: 42), day: "2026-12-27"
+        )
+        XCTAssertTrue(lines.joined().contains("Stress (SI) : 42"))
     }
 
     func testSparseSleepRowDoesNotInventRestingHrOrSleepScores() throws {

@@ -8,7 +8,14 @@ struct NoopCoachMessageView: View {
     let runtime: NoopCoachRuntime
     let nutrition: NoopNutritionAppState
 
-    @State private var foodVerify: SentenceProposalModel?
+    private struct FoodVerifyContext: Identifiable {
+        let id = UUID()
+        let model: SentenceProposalModel
+        let proposal: CoachProposal
+        let message: CoachMessage
+    }
+
+    @State private var foodVerify: FoodVerifyContext?
 
     var body: some View {
         switch message.role {
@@ -38,14 +45,18 @@ struct NoopCoachMessageView: View {
                 ForEach(message.proposals ?? []) { proposal in
                     NoopCoachProposalCard(
                         proposal: proposal, message: message, runtime: runtime, nutrition: nutrition
-                    ) { food in
-                        foodVerify = food
+                    ) { model in
+                        foodVerify = FoodVerifyContext(model: model, proposal: proposal, message: message)
                     }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .sheet(item: $foodVerify) { model in
-                SentenceProposalView(model: model) {}
+            .sheet(item: $foodVerify) { context in
+                SentenceProposalView(model: context.model) {
+                    Task {
+                        try? await runtime.accept(context.proposal, in: context.message)
+                    }
+                }
             }
         }
     }

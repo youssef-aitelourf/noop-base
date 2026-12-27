@@ -77,8 +77,9 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 - Cartes proposition **Accepter / Modifier / Refuser** (8 types) ; historique par compte + reset journalier.
 - Sur iPhone, **six onglets ne tiennent pas dans la barre** : le Coach est dans **Plus → Coach** (onglet dédié conservé quand la barre a la place).
 - Maestro `Tests-E2E/coach.sh` : **3/3** ; nutrition **6/6** ; comptes **3/4** (échec intermittent `1-inscription` à rejouer).
-- Unités : `NoopCore` **214** (revue PR #2, lot A : consentement données, BYOK, comptes/nutrition, valeurs manquantes) ; `NoopCloud` **6**.
+- Unités : `NoopCore` **220+** (revue PR #2, lots A–B : pont journal, caféine, charge/stress, dette) ; `NoopCloud` **6**.
 - **Revue PR #2 (lot A, fait sur la branche)** : consentement coach avant envoi ; clé Custom sans fuite OpenAI ; poids/séances conservés à la déconnexion (effacés seulement à la suppression du compte) ; transcript coach supprimé avec le compte ; pas de 0 inventés côté coach ; swipe d’onglets sans page vide.
+- **Revue PR #2 (lot B, fait sur la branche)** : carte repas acceptée après ajout ; mémoire coach persistée ; anciens messages affichés sans entrer dans l’historique live ; dette/séances/entraînements/charge dans le prompt ; éditeur de cartes (séances, aliments, journal) ; journal NOOP ↔ habitudes ; caféine à l’heure du message ; brief matinal via serveur dans le fil ; tendances en graphiques.
 - Captures : `/opt/cursor/artifacts/noop-step3-screenshots/coach-*.png`.
 
 **Point d'arrêt** : pas d'étape 4 (sync), pas de merge, pas SideStore/VPS.

@@ -790,6 +790,13 @@ final class AICoachEngine: ObservableObject {
     /// mid-conversation tap still shows the fresh brief.
     func appendGeneratedBrief(_ text: String) {
         retireStaleConversationIfNeeded()
+        #if os(iOS)
+        if let runtime = noopCoachRuntime, runtime.isActive {
+            runtime.appendBrief(text)
+            conversationDay = Self.localEpochDay()
+            return
+        }
+        #endif
         appendMessage(ChatMessage(role: .assistant, text: "Today's brief\n\n" + text))
         conversationDay = Self.localEpochDay()
         persistMessages()
@@ -1001,7 +1008,13 @@ final class AICoachEngine: ObservableObject {
         // calls, and a caller that skipped the scheduler's own gate would otherwise reach a provider with
         // the AI switched off.
         guard CoachBriefScheduler.coachMasterEnabled else { return nil }
-        guard isConfigured, dataConsent, let key = resolvedKey else { return nil }
+        guard dataConsent else { return nil }
+        #if os(iOS)
+        if let runtime = noopCoachRuntime, runtime.isActive, isConfigured {
+            if let brief = await runtime.generateBrief(using: self) { return brief }
+        }
+        #endif
+        guard isConfigured, let key = resolvedKey else { return nil }
         let context = await buildFullContext()
         let wire: [(role: ChatMessage.Role, content: String)] =
             [(.user, context + "\n\n---\n\n" + Self.briefInstruction)]

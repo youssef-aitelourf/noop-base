@@ -89,6 +89,7 @@ final class NoopNutritionAppState {
             guard let key = notification.userInfo?[AccountStore.accountKeyUserInfoKey] as? String else { return }
             NutritionStore.purgeAccountFiles(forKey: key)
             CoachTranscriptPersistence.delete(accountKey: key)
+            CoachMemoryPersistence.delete(accountKey: key)
         }
         NotificationCenter.default.addObserver(
             forName: .noopAccountSessionChanged,

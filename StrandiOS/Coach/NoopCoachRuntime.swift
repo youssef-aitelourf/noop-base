@@ -17,6 +17,7 @@ final class NoopCoachRuntime {
     weak var nutrition: NoopNutritionAppState?
 
     private(set) var accountConversationKey: String?
+    private(set) var coachMemory: [CoachMemoryItem] = []
     var transcript: [CoachMessage] = []
     var archived: [CoachMessage] = []
     var expandedOlderDays: Set<String> = []
@@ -62,6 +63,7 @@ final class NoopCoachRuntime {
         let file = CoachTranscriptPersistence.load(accountKey: key)
         transcript = file.messages
         archived = file.archived
+        coachMemory = CoachMemoryPersistence.load(accountKey: key)
         expandedOlderDays = []
         applyingProposals = []
         proposalFailures = [:]
@@ -102,12 +104,16 @@ final class NoopCoachRuntime {
     }
 
     func loadOlderDay(_ date: String) {
-        guard let day = feed.olderDays.first(where: { $0.date == date }) else { return }
-        transcript = day.messages + transcript
-        archived.removeAll { msg in day.messages.contains { $0.id == msg.id } }
+        guard feed.olderDays.contains(where: { $0.date == date }) else { return }
         expandedOlderDays.insert(date)
-        persistTranscript()
         bumpUI()
+    }
+
+    func messagesForDisplay(feed: CoachFeed) -> [CoachMessage] {
+        let expanded = feed.olderDays
+            .filter { expandedOlderDays.contains($0.date) }
+            .flatMap(\.messages)
+        return expanded + feed.recent
     }
 
     func send(_ userText: String) async {
@@ -144,8 +150,10 @@ final class NoopCoachRuntime {
         let shareHealth = engine.dataConsent
         let stress: Double?
         let snapshot: DashboardSnapshot
+        let bridgeInput: NoopCoachBridgeInput
         let nutritionContext: CoachNutritionContext?
         let phone: CoachPhoneData
+        let visualData: CoachVisualData
         let actions: CoachActionContext
         if shareHealth {
             let stressLine = await engine.stressIndexLine()
@@ -153,22 +161,26 @@ final class NoopCoachRuntime {
                 let digits = line.filter { $0.isNumber || $0 == "." }
                 return Double(digits)
             }
-            let bridge = await NoopCoachHost.bridgeInput(
+            bridgeInput = await NoopCoachHost.bridgeInput(
                 repo: repo, nutrition: nutrition, selectedDay: selectedDay, stressIndex: stress
             )
-            snapshot = NoopRepositoryCoachBridge.buildSnapshot(bridge)
+            snapshot = NoopRepositoryCoachBridge.buildSnapshot(bridgeInput)
             nutritionContext = await NoopCoachHost.nutritionContext(from: nutrition, day: selectedDay)
             phone = NoopCoachHost.phoneData(from: nutrition)
+            visualData = NoopCoachHost.coachVisualData(
+                bridge: bridgeInput, phone: phone, selectedDay: selectedDay, nutrition: nutritionContext
+            )
             actions = await actionContext(nutrition: nutrition)
         } else {
             stress = nil
-            let bare = NoopCoachBridgeInput(rows: [NoopCoachDailyRow(day: selectedDay)])
-            snapshot = NoopRepositoryCoachBridge.buildSnapshot(bare)
+            bridgeInput = NoopCoachBridgeInput(rows: [NoopCoachDailyRow(day: selectedDay)])
+            snapshot = NoopRepositoryCoachBridge.buildSnapshot(bridgeInput)
             nutritionContext = nil
             phone = CoachPhoneData()
+            visualData = CoachVisualData()
             actions = CoachActionContext()
         }
-        let history: [CoachMessage] = shareHealth ? transcript : []
+        let history: [CoachMessage] = shareHealth ? liveHistoryForModel() : []
 
         let provider = cloud.provider
         let customEndpoint = cloud.customEndpoint
@@ -191,8 +203,11 @@ final class NoopCoachRuntime {
                 nutrition: nutritionContext,
                 server: route,
                 phone: phone,
+                visualData: visualData,
+                athleteMemory: coachMemory,
                 actions: actions,
-                page: .home
+                page: .home,
+                bridgeInput: shareHealth ? bridgeInput : nil
             )
         } else {
             reply = await service.reply(
@@ -207,8 +222,11 @@ final class NoopCoachRuntime {
                 customAuthUsesXAPIKey: customAuthUsesXAPIKey,
                 nutrition: nutritionContext,
                 phone: phone,
+                visualData: visualData,
+                athleteMemory: coachMemory,
                 actions: actions,
-                page: .home
+                page: .home,
+                bridgeInput: shareHealth ? bridgeInput : nil
             )
         }
 
@@ -287,9 +305,120 @@ final class NoopCoachRuntime {
             foods: foods,
             sessions: Array(phone.sessions.sorted { $0.start > $1.start }.prefix(30)),
             weights: Array(phone.weights.sorted { $0.date > $1.date }.prefix(30)),
-            memory: [],
+            memory: coachMemory,
             recentDecisions: []
         )
+    }
+
+    /// Today's live thread only — expanded older-day messages are shown in the UI but not sent as history.
+    private func liveHistoryForModel() -> [CoachMessage] {
+        feed.recent
+    }
+
+    func persistMemory() {
+        CoachMemoryPersistence.save(coachMemory, accountKey: accountConversationKey)
+    }
+
+    func saveMemory(category: CoachMemoryCategory, content: String) throws {
+        let text = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        coachMemory.append(CoachMemoryItem(category: category, content: text))
+        persistMemory()
+    }
+
+    func removeMemory(id: String) throws {
+        guard let index = coachMemory.firstIndex(where: { $0.id == id }) else {
+            throw CoachApplyError.memoryGone
+        }
+        coachMemory.remove(at: index)
+        persistMemory()
+    }
+
+    func appendBrief(_ text: String) {
+        let content = "Today's brief\n\n" + text
+        transcript.append(CoachMessage(role: .assistant, content: content, timestamp: Date()))
+        persistTranscript()
+        bumpUI()
+    }
+
+    func generateBrief(using engine: AICoachEngine) async -> String? {
+        guard let nutrition, CoachBriefScheduler.coachMasterEnabled, engine.dataConsent else { return nil }
+        let selectedDay = repo.today?.day ?? Repository.localDayKey(Date())
+        let usesServer = canUseServerCoach
+        let cloud = engine.noopCoachCloudCredentials()
+        let apiKey = usesServer ? nil : cloud.apiKey
+        if !usesServer {
+            if engine.provider == .custom {
+                if !engine.customConnected { return nil }
+            } else if (apiKey ?? "").isEmpty {
+                return nil
+            }
+        }
+
+        let stressLine = await engine.stressIndexLine()
+        let stress = stressLine.flatMap { line -> Double? in
+            let digits = line.filter { $0.isNumber || $0 == "." }
+            return Double(digits)
+        }
+        let bridgeInput = await NoopCoachHost.bridgeInput(
+            repo: repo, nutrition: nutrition, selectedDay: selectedDay, stressIndex: stress
+        )
+        let snapshot = NoopRepositoryCoachBridge.buildSnapshot(bridgeInput)
+        let nutritionContext = await NoopCoachHost.nutritionContext(from: nutrition, day: selectedDay)
+        let phone = NoopCoachHost.phoneData(from: nutrition)
+        let visualData = NoopCoachHost.coachVisualData(
+            bridge: bridgeInput, phone: phone, selectedDay: selectedDay, nutrition: nutritionContext
+        )
+        let actions = await actionContext(nutrition: nutrition)
+        let briefQuestion = "Based on the data above, give me TODAY'S coaching brief in three short parts."
+
+        let reply: CoachMessage
+        if usesServer {
+            reply = await service.reply(
+                userMessage: briefQuestion,
+                history: liveHistoryForModel(),
+                snapshot: snapshot,
+                selectedDate: selectedDay,
+                apiKey: apiKey,
+                provider: cloud.provider,
+                customModel: engine.model,
+                customChatEndpoint: cloud.customEndpoint,
+                customAuthUsesXAPIKey: cloud.customAuthUsesXAPIKey,
+                nutrition: nutritionContext,
+                server: { instructions, turns in
+                    try await self.serverCoachRoute(instructions: instructions, turns: turns)
+                },
+                phone: phone,
+                visualData: visualData,
+                athleteMemory: coachMemory,
+                actions: actions,
+                page: .home,
+                bridgeInput: bridgeInput
+            )
+        } else {
+            reply = await service.reply(
+                userMessage: briefQuestion,
+                history: liveHistoryForModel(),
+                snapshot: snapshot,
+                selectedDate: selectedDay,
+                apiKey: apiKey,
+                provider: cloud.provider,
+                customModel: engine.model,
+                customChatEndpoint: cloud.customEndpoint,
+                customAuthUsesXAPIKey: cloud.customAuthUsesXAPIKey,
+                nutrition: nutritionContext,
+                phone: phone,
+                visualData: visualData,
+                athleteMemory: coachMemory,
+                actions: actions,
+                page: .home,
+                bridgeInput: bridgeInput
+            )
+        }
+        let clean = reply.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { return nil }
+        appendBrief(clean)
+        return clean
     }
 }
 #endif

@@ -7,7 +7,8 @@ extension NoopCoachService {
         snapshot: DashboardSnapshot,
         selectedDate: String,
         telemetry: CoachTelemetryContext,
-        phone: CoachPhoneData
+        phone: CoachPhoneData,
+        supplemental: [String] = []
     ) -> String {
         let day = CoachTelemetryBuilder.selectedDay(snapshot: snapshot, selectedDate: selectedDate)
         var blocks = [
@@ -35,6 +36,9 @@ extension NoopCoachService {
         append(&blocks, coreText("=== JOURNÉE SÉLECTIONNÉE (\(day.date)) ==="), measures)
 
         append(&blocks, coreText("=== TÉLÉMÉTRIE ==="), telemetryLines(telemetry))
+        if !supplemental.isEmpty {
+            append(&blocks, coreText("=== CHARGE, STRESS ET DETTE ==="), supplemental)
+        }
         append(&blocks, coreText("=== TENDANCES SUR 7 JOURS ==="), trendLines(snapshot: snapshot, date: day.date, phone: phone))
 
         if let entry = day.journal {

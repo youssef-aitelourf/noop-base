@@ -3,14 +3,38 @@ import NoopCore
 import SwiftUI
 import StrandDesign
 
-/// Minimal edit-before-accept for weight, goals, water, caffeine, journal habits.
 struct NoopCoachProposalEditorSheet: View {
     let proposal: CoachProposal
     let message: CoachMessage
     let runtime: NoopCoachRuntime
 
     @Environment(\.dismiss) private var dismiss
-    @State private var edited: CoachAction
+
+    var body: some View {
+        switch proposal.action {
+        case .addSession(let session, _):
+            SessionEditorView(date: session.date, session: session) { edited in
+                try await runtime.accept(proposal, in: message, replacing: .addSession(edited, isEstimated: false))
+            }
+        case .editSession(let before, let after):
+            SessionEditorView(date: after.date, session: after) { edited in
+                try await runtime.accept(
+                    proposal, in: message, replacing: .editSession(before: before, after: edited)
+                )
+            }
+        default:
+            NoopCoachValuesEditor(proposal: proposal, message: message, runtime: runtime)
+        }
+    }
+}
+
+private struct NoopCoachValuesEditor: View {
+    let proposal: CoachProposal
+    let message: CoachMessage
+    let runtime: NoopCoachRuntime
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var edited: CoachAction?
     @State private var isSaving = false
     @State private var error: String?
 
@@ -36,7 +60,7 @@ struct NoopCoachProposalEditorSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Accepter") { save() }
-                        .disabled(isSaving)
+                        .disabled(edited == nil || isSaving)
                 }
             }
         }
@@ -44,47 +68,30 @@ struct NoopCoachProposalEditorSheet: View {
 
     @ViewBuilder
     private var fields: some View {
-        switch edited {
-        case .weight(let kg, let date):
-            TextField("Poids (kg)", value: Binding(
-                get: { kg },
-                set: { edited = .weight($0, date: date) }
-            ), format: .number)
-            TextField("Jour (AAAA-MM-JJ)", text: Binding(
-                get: { date ?? LocalDay.key(for: message.timestamp) },
-                set: { edited = .weight(kg, date: $0) }
-            ))
+        switch proposal.action {
         case .goals(let targets):
-            TextField("Protéines", value: goalBinding(targets, \.protein), format: .number)
-            TextField("Glucides nets", value: goalBinding(targets, \.netCarbs), format: .number)
-            TextField("Lipides", value: goalBinding(targets, \.fat), format: .number)
-        case .logWater(let ml, let date):
-            TextField("Millilitres", value: Binding(
-                get: { Double(ml) },
-                set: { edited = .logWater(milliliters: Int($0), date: date) }
-            ), format: .number)
-        case .logCaffeine(let mg, let date):
-            TextField("Milligrammes", value: Binding(
-                get: { Double(mg) },
-                set: { edited = .logCaffeine(milligrams: Int($0), date: date) }
-            ), format: .number)
+            NoopCoachGoalFields(initial: targets, edited: $edited)
+        case .weight(let kilograms, let date):
+            NoopCoachWeightFields(
+                kilograms: kilograms, date: date ?? LocalDay.key(for: message.timestamp), edited: $edited
+            )
+        case .logWater(let milliliters, let date):
+            NoopCoachHydrationFields(milliliters: milliliters, date: date, edited: $edited)
+        case .logCaffeine(let milligrams, let date):
+            NoopCoachCaffeineFields(milligrams: milligrams, date: date, edited: $edited)
+        case .editFoods(let entries, let change):
+            NoopCoachFoodFields(entries: entries, change: change, edited: $edited)
+        case .journal(let date, let habits, let notes):
+            NoopCoachJournalFields(date: date, habits: habits, notes: notes, edited: $edited)
+        case .remember(let category, let content):
+            NoopCoachMemoryFields(category: category, content: content, edited: $edited)
         default:
             Text(proposal.action.summary)
         }
     }
 
-    private func goalBinding(_ targets: MacroTargets, _ keyPath: WritableKeyPath<MacroTargets, Double>) -> Binding<Double> {
-        Binding(
-            get: { targets[keyPath: keyPath] },
-            set: { new in
-                var t = targets
-                t[keyPath: keyPath] = new
-                edited = .goals(t)
-            }
-        )
-    }
-
     private func save() {
+        guard let edited else { return }
         isSaving = true
         error = nil
         Task {

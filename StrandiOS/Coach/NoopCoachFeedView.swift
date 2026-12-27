@@ -16,7 +16,11 @@ struct NoopCoachFeedView: View {
                 LazyVStack(alignment: .leading, spacing: 12) {
                     if !feed.olderDays.isEmpty {
                         ForEach(feed.olderDays) { day in
-                            if !runtime.expandedOlderDays.contains(day.date) {
+                            if runtime.expandedOlderDays.contains(day.date) {
+                                Text("Messages du \(day.date)")
+                                    .font(StrandFont.footnote.weight(.semibold))
+                                    .foregroundStyle(StrandPalette.textSecondary)
+                            } else {
                                 Button {
                                     runtime.loadOlderDay(day.date)
                                 } label: {
@@ -28,7 +32,7 @@ struct NoopCoachFeedView: View {
                             }
                         }
                     }
-                    ForEach(displayMessages(feed)) { message in
+                    ForEach(runtime.messagesForDisplay(feed: feed)) { message in
                         NoopCoachMessageView(message: message, runtime: runtime, nutrition: nutrition)
                             .id(message.id)
                     }
@@ -44,10 +48,6 @@ struct NoopCoachFeedView: View {
         }
     }
 
-    private func displayMessages(_ feed: CoachFeed) -> [CoachMessage] {
-        feed.recent
-    }
-
     private var typingIndicator: some View {
         HStack(spacing: 6) {
             ProgressView()
@@ -61,7 +61,7 @@ struct NoopCoachFeedView: View {
         withAnimation(.easeOut(duration: 0.2)) {
             if coach.sending {
                 proxy.scrollTo("typing", anchor: .bottom)
-            } else if let last = runtime.feed.recent.last {
+            } else if let last = runtime.messagesForDisplay(feed: runtime.feed).last {
                 proxy.scrollTo(last.id, anchor: .bottom)
             }
         }

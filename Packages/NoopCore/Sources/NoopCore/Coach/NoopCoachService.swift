@@ -168,10 +168,13 @@ public struct NoopCoachService: Sendable {
         snapshot: DashboardSnapshot,
         selectedDate: String,
         telemetry: CoachTelemetryContext,
-        phone: CoachPhoneData
+        phone: CoachPhoneData,
+        supplemental: [String] = []
     ) -> String {
         guard snapshot.mode == .synthetic else {
-            return realDataPrompt(snapshot: snapshot, selectedDate: selectedDate, telemetry: telemetry, phone: phone)
+            return realDataPrompt(
+                snapshot: snapshot, selectedDate: selectedDate, telemetry: telemetry, phone: phone, supplemental: supplemental
+            )
         }
         let day = snapshot.days.first(where: { $0.date == selectedDate }) ?? snapshot.latestDay
         let b = snapshot.baselines
@@ -386,14 +389,16 @@ public struct NoopCoachService: Sendable {
         phone: CoachPhoneData = CoachPhoneData(),
         visualData: CoachVisualData = CoachVisualData(),
         actions: CoachActionContext = CoachActionContext(),
-        page: AppPage? = nil
+        page: AppPage? = nil,
+        bridgeInput: NoopCoachBridgeInput? = nil
     ) async -> CoachMessage {
         // Everything that follows is written in the language of the question, the local answers too.
         await AppLanguage.$override.withValue(CoachLanguage.resolved(question: userMessage, history: history)) {
             await answer(
                 userMessage: userMessage, history: history, snapshot: snapshot, selectedDate: selectedDate, apiKey: apiKey, provider: provider, customModel: customModel,
                 customChatEndpoint: customChatEndpoint, customAuthUsesXAPIKey: customAuthUsesXAPIKey,
-                athleteMemory: athleteMemory, nutrition: nutrition, server: server, phone: phone, visualData: visualData, actions: actions, page: page
+                athleteMemory: athleteMemory, nutrition: nutrition, server: server, phone: phone, visualData: visualData, actions: actions, page: page,
+                bridgeInput: bridgeInput
             )
         }
     }
@@ -414,7 +419,8 @@ public struct NoopCoachService: Sendable {
         phone: CoachPhoneData,
         visualData: CoachVisualData,
         actions: CoachActionContext,
-        page: AppPage?
+        page: AppPage?,
+        bridgeInput: NoopCoachBridgeInput?
     ) async -> CoachMessage {
         let trimmedMessage = userMessage.trimmingCharacters(in: .whitespacesAndNewlines)
         let effectiveQuestion = trimmedMessage.isEmpty ? coreText("Fais-moi un bilan physiologique du jour.") : trimmedMessage
@@ -424,11 +430,15 @@ public struct NoopCoachService: Sendable {
             athleteMemory: athleteMemory,
             phone: phone.days[selectedDate]
         )
+        let supplemental = bridgeInput.map {
+            NoopRepositoryCoachBridge.supplementalLines(for: $0, day: selectedDate)
+        } ?? []
         let physiologyPrompt = buildSystemPrompt(
             snapshot: snapshot,
             selectedDate: selectedDate,
             telemetry: telemetry,
-            phone: phone
+            phone: phone,
+            supplemental: supplemental
         )
         let nutritionPrompt = nutrition.map { "\n\n" + $0.promptBlock } ?? ""
         // After the measurements, so that it has the last word over them.

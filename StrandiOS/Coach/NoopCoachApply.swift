@@ -32,6 +32,7 @@ enum NoopCoachApply {
         message: CoachMessage,
         nutrition: NoopNutritionAppState,
         repo: Repository,
+        runtime: NoopCoachRuntime,
         attemptedDeletions: inout Set<String>
     ) async throws {
         switch action {
@@ -72,7 +73,8 @@ enum NoopCoachApply {
             nutrition.showStatus(String(localized: "Séance supprimée"))
         case .journal(let date, let habits, let notes):
             for (key, value) in habits {
-                await repo.saveJournalAnswer(day: date, question: key.rawValue, answeredYes: value, notes: nil)
+                let question = HabitJournalBridge.journalQuestion(for: key) ?? key.rawValue
+                await repo.saveJournalAnswer(day: date, question: question, answeredYes: value, notes: nil)
             }
             if let notes, !notes.isEmpty {
                 await repo.saveJournalAnswer(day: date, question: "notes", answeredYes: true, notes: notes)
@@ -84,11 +86,15 @@ enum NoopCoachApply {
             nutrition.showStatus(String(localized: "Eau notée"))
         case .logCaffeine(let milligrams, let date):
             let day = date ?? LocalDay.key(for: message.timestamp)
-            let at = (try? Date(day, strategy: .iso8601.year().month().day())) ?? message.timestamp
+            let at = CoachMessageTiming.caffeineLogTime(day: day, messageTime: message.timestamp)
             CaffeineLogStore.shared.log(at: at, mg: Double(milligrams))
             nutrition.showStatus(String(localized: "Caféine notée"))
-        case .remember, .forget:
-            throw CoachApplyError.memoryGone
+        case .remember(let category, let content):
+            try runtime.saveMemory(category: category, content: content)
+            nutrition.showStatus(String(localized: "Mémorisé"))
+        case .forget(let item):
+            try runtime.removeMemory(id: item.id)
+            nutrition.showStatus(String(localized: "Oublié"))
         }
     }
 
