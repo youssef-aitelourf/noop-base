@@ -65,6 +65,8 @@ final class NutritionStore {
             if key == nil {
                 clearLocalState(keepSetupFlags: false)
             } else {
+                // A missing cache for the new account must not keep the previous account's meals.
+                dropAccountMemory()
                 reload()
             }
         }
@@ -89,7 +91,15 @@ final class NutritionStore {
     }
 
     private func clearLocalState(keepSetupFlags: Bool) {
+        dropAccountMemory(keepSetupFlags: keepSetupFlags)
+        save()
+    }
+
+    /// Clears in-memory meals without writing. Used when switching accounts so a missing cache
+    /// cannot keep showing the previous person's day, and so the new account's file is not wiped.
+    private func dropAccountMemory(keepSetupFlags: Bool = false) {
         onAccountClosed()
+        for task in loadingDays.values { task.cancel() }
         let postponed = setupPostponed
         let asked = stepsAsked
         account = nil
@@ -108,7 +118,6 @@ final class NutritionStore {
             setupPostponed = false
             stepsAsked = false
         }
-        save()
     }
 
     /// Also called once an unreadable file can be read.
@@ -415,12 +424,16 @@ final class NutritionStore {
         let emailBefore = accounts.email
         do {
             let answer = try await accounts.perform { cloud in try await request(cloud) }
+            // A reply that arrives after sign-out or an account switch must not land in the new cache.
+            if accounts.email != emailBefore { throw CancellationError() }
             isOffline = false
             return answer
         } catch CloudError.offline {
+            if accounts.email != emailBefore { throw CancellationError() }
             isOffline = true
             throw NoopServerError.offline
         } catch CloudError.unauthorized {
+            if accounts.email != emailBefore { throw CancellationError() }
             needsPassword = true
             throw NoopServerError.unauthorized(String(localized: "Ta session a expiré. Reconnecte-toi."))
         } catch let error as CloudError {

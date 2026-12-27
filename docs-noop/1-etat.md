@@ -88,6 +88,7 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 | Totaux sur 7 jours (fixture partagée) | `NutritionSevenDayTotalsTests` |
 | Maestro comptes (4) | 4/4 sur la branche |
 | Maestro nutrition (`Tests-E2E/nutrition.sh`, base 838k + serveur local) | 6/6 (sans compte, recherche, code-barres, phrase, CRUD/annulation, isolation 2 comptes) |
+| Maestro nutrition après la revue d'isolation | 6/6 (26 déc. 2026, après vidage mémoire et rejet des réponses tardives) |
 | Maestro comptes + nutrition sur la même branche | 4/4 + 6/6 (26 déc. 2026) |
 | Construction iOS staging (`Tests-E2E/build.sh`) | Réussie |
 | Captures simulateur nutrition (FR clair/sombre, grand texte, EN clair) | `/opt/cursor/artifacts/noop-step2-screenshots/nutrition-*.png` |
