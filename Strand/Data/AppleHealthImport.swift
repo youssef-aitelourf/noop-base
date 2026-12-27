@@ -111,14 +111,21 @@ enum AppleHealthImport {
         return result.summary
     }
 
-    static func sleepSessions(from intervals: [SleepStageInterval]) -> [CachedSleepSession] {
-        AppleHealthSleep.sleepSessions(from: intervals).map { night in
-            CachedSleepSession(
+    static func sleepSessions(
+        from intervals: [SleepStageInterval],
+        earliestWakeDay: String? = nil
+    ) -> [CachedSleepSession] {
+        AppleHealthSleep.sleepSessions(from: intervals)
+            .filter { session in
+                guard let earliestWakeDay else { return true }
+                return session.wakeDay >= earliestWakeDay
+            }
+            .map { night in
+            let spanMin = max(night.end.timeIntervalSince(night.start) / 60, night.asleepMin)
+            return CachedSleepSession(
                 startTs: Int(night.start.timeIntervalSince1970),
                 endTs: Int(night.end.timeIntervalSince1970),
-                efficiency: night.asleepMin > 0
-                    ? night.asleepMin / max(night.asleepMin + night.awakeMin + night.inBedMin, night.asleepMin)
-                    : nil,
+                efficiency: night.asleepMin > 0 ? night.asleepMin / spanMin : nil,
                 restingHr: nil, avgHrv: nil, stagesJSON: night.stagesJSON
             )
         }
