@@ -1,5 +1,7 @@
 # Reprise du projet Noop
 
+> **En pause depuis le 27 décembre 2026 au soir.** Le travail en cours est décrit dans `../PLAN.md`, à la racine du dossier `Noop`. Cette liste reprendra après, avec les notes de Youssef.
+
 Vérifié par Claude le 27 décembre 2026 au soir, dans le code et par des tests. Ce fichier dit **où on en est et quoi faire maintenant**. L'état complet est dans [docs-noop/1-etat.md](docs-noop/1-etat.md).
 
 ## En deux lignes

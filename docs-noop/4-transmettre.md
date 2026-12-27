@@ -4,7 +4,9 @@ Depuis le 27 décembre 2026, le développement se fait avec Antigravity, sur le 
 
 ## 1. Ouvrir le projet
 
-1. Ouvrir le dossier `~/Documents/Projets/noop-base` dans Antigravity. `noop-whoop` est juste à côté : le serveur de test s'y trouve.
+**D'abord `../PLAN.md`** : cette page servira quand la PR 2 reprendra.
+
+1. Ouvrir le dossier `~/Documents/Projets/Noop` dans Antigravity. Il contient `noop-base` et `noop-whoop`.
 2. Rester sur la branche `cursor/feat-coach-m1-2782`. **Ne pas jeter les 8 fichiers modifiés.**
 3. Coller le premier message ci-dessous.
 

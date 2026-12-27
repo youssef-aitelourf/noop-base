@@ -2,6 +2,7 @@
 
 `AGENTS.md` is longer than Antigravity's limit for one rules file, so the essential is here. **Then open `AGENTS.md` (Part 1), `HANDOFF.md` and `docs-noop/LISEZ-MOI.md` yourself.**
 
+- **`../PLAN.md` comes first** (27 December 2026): NOOP 12 with raw data on the iPhone, food and workouts on a website. PR 2 (the coach, this branch) is paused: keep it, do not merge it.
 - Talk to Youssef in simple French, with "tu". Short answers. Say plainly what was not tested.
 - **Noop 1 is frozen**: the published app (`../noop-whoop`, `main`) and its server record the raw data of the strap, which exists nowhere else. Never deploy to it, never touch `/opt/noop`, its container or its data. This app gets its own server, Noop 2.
 - Never merge, publish, deploy or change Caddy without Youssef's agreement for that one time.
