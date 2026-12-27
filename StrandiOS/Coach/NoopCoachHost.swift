@@ -13,12 +13,29 @@ enum NoopCoachHost {
         selectedDay: String,
         stressIndex: Double?
     ) async -> NoopCoachBridgeInput {
-        let metrics = repo.days
+        let metrics = repo.days.sorted { $0.day < $1.day }
+        let habitual = await repo.habitualMidsleepSec()
+        let sleepSessions = await repo.allSleepSessions(days: 4000)
+        let navSessions = sleepSessions.isEmpty ? repo.sleeps : sleepSessions
+        let napByDay = SleepModel.napSleepMinutesByDay(
+            navDays: SleepModel.navDays(navSessions: navSessions),
+            habitualMidsleepSec: habitual
+        )
+        let needHours = SleepModel.debtNeedMin(days: metrics) / 60.0
         let credited = metrics.map { metric in
-            (day: metric.day, totalSleepMin: metric.totalSleepMin.flatMap { $0 > 0 ? $0 : nil })
+            (
+                day: metric.day,
+                totalSleepMin: SleepDebt.creditedSleepMin(
+                    mainSleepMin: metric.totalSleepMin,
+                    napSleepMin: napByDay[metric.day] ?? 0
+                )
+            )
         }
+        let importedDebt = repo.importedSleep.compactMapValues(\.debtMin)
         let debtByDay = Dictionary(
-            uniqueKeysWithValues: SleepDebt.debtSeries(series: credited).map { ($0.day, $0.value) }
+            uniqueKeysWithValues: SleepDebt.debtSeries(
+                series: credited, needHours: needHours, importedDebtMin: importedDebt
+            ).map { ($0.day, $0.value) }
         )
 
         var rows: [NoopCoachDailyRow] = metrics.map { metric in
@@ -185,6 +202,25 @@ enum NoopCoachHost {
         return low ... high
     }
 
+    private static func zoneDurations(from row: WorkoutRow) -> WhoopZoneDurations? {
+        let durationMilli = Int((row.durationS ?? Double(row.endTs - row.startTs)) * 1000)
+        guard durationMilli > 0 else { return nil }
+        if let percents = WorkoutZones.percents(row.zonesJSON) {
+            return WhoopZoneDurations(
+                zoneZeroMilli: 0,
+                zoneOneMilli: durationMilli * Int(percents[0]) / 100,
+                zoneTwoMilli: durationMilli * Int(percents[1]) / 100,
+                zoneThreeMilli: durationMilli * Int(percents[2]) / 100,
+                zoneFourMilli: durationMilli * Int(percents[3]) / 100,
+                zoneFiveMilli: durationMilli * Int(percents[4]) / 100
+            )
+        }
+        return WhoopZoneDurations(
+            zoneZeroMilli: durationMilli,
+            zoneOneMilli: 0, zoneTwoMilli: 0, zoneThreeMilli: 0, zoneFourMilli: 0, zoneFiveMilli: 0
+        )
+    }
+
     private static func whoopWorkout(from row: WorkoutRow) -> WhoopWorkout {
         let iso = ISO8601DateFormatter()
         iso.formatOptions = [.withInternetDateTime]
@@ -192,26 +228,21 @@ enum NoopCoachHost {
         let end = Date(timeIntervalSince1970: TimeInterval(row.endTs))
         let startS = iso.string(from: start)
         let endS = iso.string(from: end)
-        let durationMilli = max(0, (row.endTs - row.startTs) * 1000)
-        let score: WhoopWorkoutScore? = if let strain = row.strain, let avg = row.avgHr {
-            WhoopWorkoutScore(
+        let score: WhoopWorkoutScore? = {
+            guard let strain = row.strain,
+                  let averageHeartRate = row.avgHr,
+                  let maxHeartRate = row.maxHr,
+                  let energyKcal = row.energyKcal,
+                  let zoneDurations = zoneDurations(from: row) else { return nil }
+            return WhoopWorkoutScore(
                 strain: strain,
-                averageHeartRate: avg,
-                maxHeartRate: row.maxHr ?? avg,
-                kilojoules: (row.energyKcal ?? 0) * 4.184,
-                percentRecorded: 100,
-                zoneDurations: WhoopZoneDurations(
-                    zoneZeroMilli: 0,
-                    zoneOneMilli: durationMilli,
-                    zoneTwoMilli: 0,
-                    zoneThreeMilli: 0,
-                    zoneFourMilli: 0,
-                    zoneFiveMilli: 0
-                )
+                averageHeartRate: averageHeartRate,
+                maxHeartRate: maxHeartRate,
+                kilojoules: energyKcal * 4.184,
+                percentRecorded: 0,
+                zoneDurations: zoneDurations
             )
-        } else {
-            nil
-        }
+        }()
         return WhoopWorkout(
             id: "noop-w-\(row.startTs)-\(row.sport)",
             userId: 0,

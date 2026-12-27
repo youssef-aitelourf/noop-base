@@ -1009,18 +1009,24 @@ final class AICoachEngine: ObservableObject {
         // the AI switched off.
         guard CoachBriefScheduler.coachMasterEnabled else { return nil }
         guard dataConsent else { return nil }
+        var text: String?
         #if os(iOS)
         if let runtime = noopCoachRuntime, runtime.isActive, isConfigured {
-            if let brief = await runtime.generateBrief(using: self) { return brief }
+            text = await runtime.generateBrief(using: self)
         }
         #endif
-        guard isConfigured, let key = resolvedKey else { return nil }
-        let context = await buildFullContext()
-        let wire: [(role: ChatMessage.Role, content: String)] =
-            [(.user, context + "\n\n---\n\n" + Self.briefInstruction)]
-        guard let reply = try? await callProvider(key: key, messages: wire) else { return nil }
-        let clean = reply.trimmingCharacters(in: .whitespacesAndNewlines)
-        return clean.isEmpty ? nil : clean
+        if text == nil {
+            guard isConfigured, let key = resolvedKey else { return nil }
+            let context = await buildFullContext()
+            let wire: [(role: ChatMessage.Role, content: String)] =
+                [(.user, context + "\n\n---\n\n" + Self.briefInstruction)]
+            guard let reply = try? await callProvider(key: key, messages: wire) else { return nil }
+            let clean = reply.trimmingCharacters(in: .whitespacesAndNewlines)
+            text = clean.isEmpty ? nil : clean
+        }
+        guard let text else { return nil }
+        appendGeneratedBrief(text)
+        return text
     }
 
     /// Full data context = the metrics summary + recent workouts (+ an OPT-IN on-device-signals summary

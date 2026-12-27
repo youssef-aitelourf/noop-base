@@ -200,11 +200,11 @@ final class NoopCoachRuntime {
                 customModel: engine.model,
                 customChatEndpoint: customEndpoint,
                 customAuthUsesXAPIKey: customAuthUsesXAPIKey,
+                athleteMemory: coachMemory,
                 nutrition: nutritionContext,
                 server: route,
                 phone: phone,
                 visualData: visualData,
-                athleteMemory: coachMemory,
                 actions: actions,
                 page: .home,
                 bridgeInput: shareHealth ? bridgeInput : nil
@@ -220,10 +220,10 @@ final class NoopCoachRuntime {
                 customModel: engine.model,
                 customChatEndpoint: customEndpoint,
                 customAuthUsesXAPIKey: customAuthUsesXAPIKey,
+                athleteMemory: coachMemory,
                 nutrition: nutritionContext,
                 phone: phone,
                 visualData: visualData,
-                athleteMemory: coachMemory,
                 actions: actions,
                 page: .home,
                 bridgeInput: shareHealth ? bridgeInput : nil
@@ -384,13 +384,13 @@ final class NoopCoachRuntime {
                 customModel: engine.model,
                 customChatEndpoint: cloud.customEndpoint,
                 customAuthUsesXAPIKey: cloud.customAuthUsesXAPIKey,
+                athleteMemory: coachMemory,
                 nutrition: nutritionContext,
                 server: { instructions, turns in
                     try await self.serverCoachRoute(instructions: instructions, turns: turns)
                 },
                 phone: phone,
                 visualData: visualData,
-                athleteMemory: coachMemory,
                 actions: actions,
                 page: .home,
                 bridgeInput: bridgeInput
@@ -406,10 +406,10 @@ final class NoopCoachRuntime {
                 customModel: engine.model,
                 customChatEndpoint: cloud.customEndpoint,
                 customAuthUsesXAPIKey: cloud.customAuthUsesXAPIKey,
+                athleteMemory: coachMemory,
                 nutrition: nutritionContext,
                 phone: phone,
                 visualData: visualData,
-                athleteMemory: coachMemory,
                 actions: actions,
                 page: .home,
                 bridgeInput: bridgeInput
@@ -417,7 +417,6 @@ final class NoopCoachRuntime {
         }
         let clean = reply.content.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { return nil }
-        appendBrief(clean)
         return clean
     }
 }

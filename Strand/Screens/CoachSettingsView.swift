@@ -339,9 +339,7 @@ struct CoachSettingsView: View {
             briefStatus = nil
             defer { briefGenerating = false }
             let text = await CoachBriefScheduler.generateNow { await coach.generateBrief() }
-            if let text {
-                coach.appendGeneratedBrief(text)
-            } else {
+            if text == nil {
                 briefStatus = "Couldn't generate a brief right now — check your key and data access."
             }
         }

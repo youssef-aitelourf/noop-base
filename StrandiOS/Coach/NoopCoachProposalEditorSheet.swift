@@ -7,24 +7,28 @@ struct NoopCoachProposalEditorSheet: View {
     let proposal: CoachProposal
     let message: CoachMessage
     let runtime: NoopCoachRuntime
+    let nutrition: NoopNutritionAppState
 
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        switch proposal.action {
-        case .addSession(let session, _):
-            SessionEditorView(date: session.date, session: session) { edited in
-                try await runtime.accept(proposal, in: message, replacing: .addSession(edited, isEstimated: false))
+        Group {
+            switch proposal.action {
+            case .addSession(let session, _):
+                SessionEditorView(date: session.date, session: session) { edited in
+                    try await runtime.accept(proposal, in: message, replacing: .addSession(edited, isEstimated: false))
+                }
+            case .editSession(let before, let after):
+                SessionEditorView(date: after.date, session: after) { edited in
+                    try await runtime.accept(
+                        proposal, in: message, replacing: .editSession(before: before, after: edited)
+                    )
+                }
+            default:
+                NoopCoachValuesEditor(proposal: proposal, message: message, runtime: runtime)
             }
-        case .editSession(let before, let after):
-            SessionEditorView(date: after.date, session: after) { edited in
-                try await runtime.accept(
-                    proposal, in: message, replacing: .editSession(before: before, after: edited)
-                )
-            }
-        default:
-            NoopCoachValuesEditor(proposal: proposal, message: message, runtime: runtime)
         }
+        .environment(nutrition)
     }
 }
 

@@ -33,7 +33,9 @@ struct NoopCoachProposalCard: View {
             }
         }
         .sheet(isPresented: $showEditor) {
-            NoopCoachProposalEditorSheet(proposal: proposal, message: message, runtime: runtime)
+            NoopCoachProposalEditorSheet(
+                proposal: proposal, message: message, runtime: runtime, nutrition: nutrition
+            )
         }
     }
 
