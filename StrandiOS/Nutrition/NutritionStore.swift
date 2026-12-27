@@ -68,10 +68,12 @@ final class NutritionStore {
                 reload()
             }
         }
-        if let credentials, !sessionEnded {
+        // `key == nil` means the first-run account gate is still up: ignore live credentials so home
+        // cards and the Nutrition tab do not flip to "connected" before the main shell is mounted.
+        if let key, let credentials, !sessionEnded {
             account = Account(serverURL: credentials.server, email: credentials.session.email)
             needsPassword = false
-        } else if account != nil, sessionEnded {
+        } else if key != nil, account != nil, sessionEnded {
             needsPassword = true
         } else if key == nil {
             account = nil

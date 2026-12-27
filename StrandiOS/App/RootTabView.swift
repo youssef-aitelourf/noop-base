@@ -28,9 +28,10 @@ struct RootTabView: View {
     /// External entry points must wait until the mandatory first-run gates have completed. The root owns
     /// that state; keeping it explicit here prevents this shell's window-level sheet from covering a gate.
     let homeScreenQuickActionsEnabled: Bool
+    /// Passed from the app root so tab content always has nutrition context when the shell first appears.
+    let nutritionState: NoopNutritionAppState
 
     @EnvironmentObject private var repo: Repository
-    @Environment(NoopNutritionAppState.self) private var nutritionState
     /// Cross-screen navigation requests (e.g. Live → "Manage devices"). Devices isn't a tab — it lives
     /// behind the More list — so a request presents it as a sheet, matching the quick-action screens.
     @EnvironmentObject private var router: NavRouter
@@ -72,7 +73,11 @@ struct RootTabView: View {
 
     /// The Today tab root, honouring the liquid/classic preference.
     @ViewBuilder private var todayTabRoot: some View {
-        if liquidTodayEnabled { LiquidTodayView() } else { TodayView() }
+        if liquidTodayEnabled {
+            LiquidTodayView(nutritionState: nutritionState)
+        } else {
+            TodayView()
+        }
     }
 
     /// Native tab selection binding. SwiftUI sends taps on the already-selected item through the
@@ -126,12 +131,20 @@ struct RootTabView: View {
         // The platform tab bar is intentionally left fully native. iOS 26 supplies Liquid Glass and
         // its dynamic interaction with scrolling content automatically; older supported releases use
         // the corresponding system material and safe-area behaviour from the same TabView.
+        tabShell
+            .environment(nutritionState)
+    }
+
+    private var tabShell: some View {
         TabView(selection: nativeTabSelection) {
             tab(todayTabRoot, "Today", "square.grid.2x2", path: $tabPaths[0], scrollSignal: scrollTop[0]).tag(0)
             tab(TrendsView(), "Trends", "chart.line.uptrend.xyaxis", path: $tabPaths[1], scrollSignal: scrollTop[1]).tag(1)
             tab(SleepView(), "Sleep", "bed.double", path: $tabPaths[2], scrollSignal: scrollTop[2]).tag(2)
-            tab(NutritionTabShell(), LocalizedStringKey(stringLiteral: accountText("Nutrition")), "fork.knife",
-                path: $tabPaths[3], scrollSignal: scrollTop[3]).tag(3)
+            tab(
+                NutritionTabShell(nutritionState: nutritionState),
+                LocalizedStringKey(stringLiteral: accountText("Nutrition")), "fork.knife",
+                path: $tabPaths[3], scrollSignal: scrollTop[3]
+            ).tag(3)
             // K3: Coach promoted to a top-level tab (was behind the More list). The sparkles icon
             // matches the More-tab row and the macOS sidebar entry.
             // Conditional on the master switch. The tags stay LITERAL rather than being renumbered when
@@ -338,7 +351,7 @@ struct RootTabView: View {
                 case .activeWorkout: LiveView()
                 // .liveSession routes to the Today tab (handled above — its Start entry owns the cover);
                 // this keeps the switch exhaustive and falls back to Today if it ever reaches the host.
-                case .liveSession: LiquidTodayView()
+                case .liveSession: LiquidTodayView(nutritionState: nutritionState)
                 // .journal opens through the quick-action Journal sheet (handled above); this keeps the
                 // switch exhaustive and falls back to the journal's Insights host if it ever reaches here.
                 case .journal: InsightsView()
@@ -584,6 +597,7 @@ struct RootTabView: View {
             .accessibilityLabel(Text(title))
             .accessibilityValue(Text(isOpen ? String(localized: "Expanded") : String(localized: "Collapsed")))
             .accessibilityHint(Text(isOpen ? String(localized: "Double tap to collapse") : String(localized: "Double tap to expand")))
+            .accessibilityIdentifier("more.section.\(title)")
 
             if isOpen {
                 // Zero internal padding so each MoreRow owns its own comfortable insets + height; the rows
@@ -692,6 +706,7 @@ private struct MoreRow: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(route == .account ? "more.mon-compte" : "more.row.\(String(describing: route))")
     }
 }
 

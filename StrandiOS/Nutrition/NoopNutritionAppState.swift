@@ -19,24 +19,50 @@ final class NoopNutritionAppState {
     /// Set by `RootTabView` so home cards can jump to the Nutrition tab.
     var openNutritionTab: (() -> Void)?
 
-    private(set) var weights: [WeightEntry] = []
-    private(set) var stepsByDay: [String: Int] = [:]
-    private(set) var metersByDay: [String: Double] = [:]
-    private(set) var sessions: [ManualSession] = []
-    private(set) var energyCorrection: EnergyCorrection?
-    private(set) var dayActivity: DayActivity?
-
-    private let repo: Repository
+    private let activity: RepositoryNutritionHost
     private let accounts: AccountStore
     private var accountKey: String?
     private var repoTask: Task<Void, Never>?
+    /// Bumped when `activity` mutates so `@Observable` surfaces fresh host-backed values.
+    private var activityGeneration = 0
 
     var showsExamples: Bool { false }
 
-    init(repo: Repository, accounts: AccountStore = .shared) {
-        self.repo = repo
+    var weights: [WeightEntry] {
+        _ = activityGeneration
+        return activity.weights
+    }
+
+    var stepsByDay: [String: Int] {
+        _ = activityGeneration
+        return activity.stepsByDay
+    }
+
+    var metersByDay: [String: Double] {
+        _ = activityGeneration
+        return activity.metersByDay
+    }
+
+    var sessions: [ManualSession] {
+        _ = activityGeneration
+        return activity.sessions
+    }
+
+    var energyCorrection: EnergyCorrection? {
+        _ = activityGeneration
+        return activity.energyCorrection
+    }
+
+    var dayActivity: DayActivity? {
+        _ = activityGeneration
+        return activity.dayActivity
+    }
+
+    init(repo: Repository, accounts: AccountStore) {
         self.accounts = accounts
-        nutrition = NutritionStore(accounts: accounts)
+        let nutrition = NutritionStore(accounts: accounts)
+        self.nutrition = nutrition
+        activity = RepositoryNutritionHost(repo: repo, accounts: accounts) { nutrition.profile }
         nutrition.onAccountClosed = { [weak self] in self?.clearActivityMemory() }
         nutrition.onEntrySaved = { entry in
             Task { await NutritionHealthWriteController.shared.entrySaved(entry) }
@@ -46,6 +72,12 @@ final class NoopNutritionAppState {
         startRepoObservation()
     }
 
+    convenience init(repo: Repository) {
+        self.init(repo: repo, accounts: .shared)
+    }
+
+    private func touchActivity() { activityGeneration += 1 }
+
     // MARK: - Account
 
     private func bindAccounts() {
@@ -53,18 +85,26 @@ final class NoopNutritionAppState {
             guard let self else { return }
             var lastKey = accountKey
             for await _ in NotificationCenter.default.notifications(named: .noopAccountSessionChanged) {
-                let key = Self.accountKey(credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
+                applyNutritionAccountBinding()
+                let key = accountKey
                 if key != lastKey {
                     lastKey = key
-                    accountKey = key
-                    nutrition.bindAccount(key: key, credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
                     reloadActivity()
-                } else {
-                    nutrition.bindAccount(key: key, credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
                 }
             }
         }
-        let key = Self.accountKey(credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
+        applyNutritionAccountBinding()
+    }
+
+    /// Nutrition UI mounts with the main tab shell. Do not attach server meal state until the first-run
+    /// account gate is dismissed, or SwiftUI builds home cards before the tab environment is ready.
+    private func applyNutritionAccountBinding() {
+        let key: String?
+        if UserDefaults.standard.bool(forKey: "noop.account.asked") {
+            key = Self.accountKey(credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
+        } else {
+            key = nil
+        }
         accountKey = key
         nutrition.bindAccount(key: key, credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
     }
@@ -74,47 +114,26 @@ final class NoopNutritionAppState {
         return "\(credentials.server.absoluteString)|\(credentials.session.email)"
     }
 
-  private func clearActivityMemory() {
-        weights = []
-        stepsByDay = [:]
-        metersByDay = [:]
-        sessions = []
-        energyCorrection = nil
-        dayActivity = nil
+    private func clearActivityMemory() {
+        activity.bindAccount(key: nil)
+        touchActivity()
     }
 
     private func reloadActivity() {
-        let saved = NutritionActivityPersistence.load(accountKey: accountKey)
-        weights = saved.weights
-        sessions = saved.sessions
-        energyCorrection = saved.energyCorrection
-        dayActivity = saved.dayActivity
-        mergeStepsFromRepo()
-    }
-
-    private func persistActivity() {
-        let saved = NutritionActivityPersistence.Saved(
-            sessions: sessions, energyCorrection: energyCorrection, dayActivity: dayActivity, weights: weights
-        )
-        NutritionActivityPersistence.save(saved, accountKey: accountKey)
+        activity.bindAccount(key: accountKey)
+        touchActivity()
+        Task { await activity.mergeWeightsFromRepository(); touchActivity() }
     }
 
     private func startRepoObservation() {
         repoTask?.cancel()
         repoTask = Task { @MainActor [weak self] in
             while !Task.isCancelled {
-                self?.mergeStepsFromRepo()
+                self?.activity.mergeStepsAndMetersFromRepo()
+                self?.touchActivity()
                 try? await Task.sleep(for: .seconds(30))
             }
         }
-    }
-
-    private func mergeStepsFromRepo() {
-        var steps: [String: Int] = [:]
-        for day in repo.days {
-            if let s = day.steps, s > 0 { steps[day.day] = s }
-        }
-        stepsByDay = steps
     }
 
     // MARK: - UI helpers
@@ -134,25 +153,21 @@ final class NoopNutritionAppState {
     }
 
     @discardableResult
-    func setDayActivity(_ activity: DayActivity) -> Bool {
-        guard dayActivity != activity else { return false }
-        dayActivity = activity
-        if energyCorrection != nil { energyCorrection = nil }
-        persistActivity()
-        return true
+    func setDayActivity(_ activityLevel: DayActivity) -> Bool {
+        let changed = activity.setDayActivity(activityLevel)
+        if changed { touchActivity() }
+        return changed
     }
 
     func saveWeight(_ kilograms: Double, on date: String) {
-        let rounded = (kilograms * 10).rounded() / 10
-        weights = (weights.filter { $0.date != date } + [WeightEntry(date: date, kilograms: rounded)])
-            .sorted { $0.date < $1.date }
-        persistActivity()
-        Task { await NutritionHealthWriteController.shared.weightSaved(kilograms: rounded, on: date) }
+        activity.saveWeight(kilograms, on: date)
+        touchActivity()
+        Task { await NutritionHealthWriteController.shared.weightSaved(kilograms: (kilograms * 10).rounded() / 10, on: date) }
     }
 
     func mergeSteps(_ steps: [String: Int], meters: [String: Double]) {
-        for (day, count) in steps where count > 0 { stepsByDay[day] = max(stepsByDay[day] ?? 0, count) }
-        for (day, m) in meters where m > 0 { metersByDay[day] = max(metersByDay[day] ?? 0, m) }
+        activity.mergePhoneSteps(steps, meters: meters)
+        touchActivity()
     }
 
     // MARK: - Sessions
@@ -162,88 +177,71 @@ final class NoopNutritionAppState {
     }
 
     func saveSession(_ session: ManualSession) {
-        sessions = (sessions.filter { $0.id != session.id } + [session]).sorted { $0.start < $1.start }
-        persistActivity()
+        activity.saveSession(session)
+        touchActivity()
         showStatus(String(localized: "Séance enregistrée"))
     }
 
     func deleteSession(id: UUID) {
-        sessions.removeAll { $0.id == id }
-        persistActivity()
+        activity.deleteSession(id: id)
+        touchActivity()
     }
 
     // MARK: - Calibration
 
     func applyCalibration(_ kilocaloriesPerDay: Double) {
-        energyCorrection = EnergyCorrection(kilocaloriesPerDay: kilocaloriesPerDay, appliedOn: LocalDay.today)
-        persistActivity()
+        activity.applyCalibration(kilocaloriesPerDay)
+        touchActivity()
         showStatus(String(localized: "Correction appliquée"))
     }
 
     func removeCalibration() {
-        energyCorrection = nil
-        persistActivity()
+        activity.removeCalibration()
+        touchActivity()
         showStatus(String(localized: "Correction retirée"))
     }
 
     @discardableResult
     func dropCalibration() -> Bool {
-        guard energyCorrection != nil else { return false }
-        energyCorrection = nil
-        persistActivity()
+        guard activity.energyCorrection != nil else { return false }
+        activity.removeCalibration()
+        touchActivity()
         return true
     }
 
     func uncorrectedEstimate(on date: String) -> EnergyCalibration.DayEstimate? {
         guard stepsByDay.isEmpty || stepsByDay[date] != nil,
-              let energy = estimatedEnergy(on: date, sessions: sessions(on: date), now: Date(), correction: 0),
-              case .estimated(let resting, _, _, _) = energy
+              let profile = nutrition.profile, let kilograms = activity.weightForEnergy(on: date)
         else { return nil }
-        return EnergyCalibration.DayEstimate(total: energy.total, resting: resting)
+        let daySessions = sessions(on: date)
+        guard let raw = EnergyExpenditure.estimated(
+            profile: profile, kilograms: kilograms, date: date, now: Date(),
+            steps: stepsByDay[date] ?? 0, meters: metersByDay[date], sessions: daySessions,
+            activity: dayActivity ?? .seated, correction: 0
+        ), case .estimated(let resting, _, _, _) = raw else { return nil }
+        return EnergyCalibration.DayEstimate(total: raw.total, resting: resting)
     }
 
     func weightForEnergy(on date: String) -> Double? {
-        WeightLog.value(on: date, in: weights) ?? weights.last?.kilograms
+        activity.weightForEnergy(on: date)
     }
 
     // MARK: - Energy
 
     func energyBurned(on date: String, now: Date = Date()) -> EnergyBurned? {
-        let metric = repo.days.first { $0.day == date }
-        let daySessions = sessions(on: date)
-        return energyBurned(on: date, metric: metric, sessions: daySessions, now: now)
+        activity.energyBurned(on: date, now: now)
     }
 
     func energyBurned(on date: String, metric: DailyMetric?, sessions: [ManualSession], now: Date) -> EnergyBurned? {
-        EnergyExpenditure.resolve(
-            whoop: measuredEnergy(metric),
-            estimated: estimatedEnergy(on: date, sessions: sessions, now: now, correction: energyCorrection?.kilocaloriesPerDay ?? 0)
-        )
+        _ = metric
+        _ = sessions
+        return activity.energyBurned(on: date, now: now)
     }
 
     func chartEnergy(on date: String) -> EnergyBurned? {
         let energy = energyBurned(on: date)
-        let activity = CalorieChart.firstActivity(steps: stepsByDay, sessionDays: sessions.map(\.date))
-        return CalorieChart.kept(energy, on: date, firstActivity: activity)
-    }
-
-    private func measuredEnergy(_ metric: DailyMetric?) -> EnergyBurned? {
-        guard let kcal = metric?.activeKcalEst, kcal > 0 else { return nil }
-        let sport = sessions(on: metric!.day).reduce(0.0) { partial, session in
-            partial + EnergyExpenditure.kilocalories(of: session, kilograms: weightForEnergy(on: metric!.day) ?? 70)
-        }
-        return .measured(sport: min(kcal, sport), rest: max(0, kcal - min(kcal, sport)))
-    }
-
-    private func estimatedEnergy(on date: String, sessions: [ManualSession], now: Date, correction: Double) -> EnergyBurned? {
-        guard let profile = nutrition.profile, date <= LocalDay.today,
-              let kilograms = weightForEnergy(on: date)
-        else { return nil }
-        return EnergyExpenditure.estimated(
-            profile: profile, kilograms: kilograms, date: date, now: now,
-            steps: stepsByDay[date] ?? 0, meters: metersByDay[date], sessions: sessions,
-            activity: dayActivity ?? .seated, correction: correction
-        )
+        let activityDays = CalorieChart.firstActivity(steps: stepsByDay, sessionDays: sessions.map(\.date))
+        return CalorieChart.kept(energy, on: date, firstActivity: activityDays)
     }
 
     // MARK: - Vitals tiles used by energy charts
@@ -272,7 +270,9 @@ final class NoopNutritionAppState {
     // MARK: - Refresh
 
     func refreshAll(loadsDay: Bool = true, readsSteps: Bool = true) async {
-        mergeStepsFromRepo()
+        activity.mergeStepsAndMetersFromRepo()
+        await activity.mergeWeightsFromRepository()
+        touchActivity()
         if readsSteps, StepCounter.isAuthorized, let week = try? await StepCounter.lastWeek() {
             mergeSteps(week.steps, meters: week.meters)
         }

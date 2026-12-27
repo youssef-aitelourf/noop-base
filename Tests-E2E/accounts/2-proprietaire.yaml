@@ -3,7 +3,8 @@ name: La personne qui gère le serveur invite, coupe un accès, et chacun peut s
 ---
 - launchApp
 - extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
-- tapOn: "Plus"
+- tapOn:
+    id: "ellipsis"
 - runFlow: ouvrir-compte.yml
 - scrollUntilVisible: { element: "Se déconnecter" }
 - tapOn: "Se déconnecter"

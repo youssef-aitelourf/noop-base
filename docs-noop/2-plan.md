@@ -6,7 +6,7 @@ Le but : NOOP 12 pour le corps et le bracelet, notre nutrition et notre coach, e
 | --- | --- | --- |
 | 0 | Essai de la base NOOP | Faite, sans l'essai sur iPhone |
 | 1 | Comptes sur invitation | Codée et testée, pas en ligne |
-| **2** | **Nutrition** | **À faire maintenant** |
+| **2** | **Nutrition** | **Codée sur `feat/nutrition` — revue & captures restantes** |
 | — | **Arrêt : on fait le point avec Youssef** | Obligatoire |
 | 3 | Coach | À faire |
 | 4 | Synchronisation | À faire |

@@ -38,7 +38,8 @@ name: Un code d'invitation ouvre un compte, puis on revient avec le code de seco
 - launchApp
 - extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
 - assertNotVisible: "Continuer sans compte"
-- tapOn: "Plus"
+- tapOn:
+    id: "ellipsis"
 - runFlow: ouvrir-compte.yml
 - assertVisible: "alex@example.com"
 - extendedWaitUntil: { visible: "Cet appareil", timeout: 15000 }

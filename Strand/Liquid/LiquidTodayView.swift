@@ -18,12 +18,12 @@ import StrandAnalytics
 import WhoopProtocol
 
 struct LiquidTodayView: View {
+    #if os(iOS)
+    var nutritionState: NoopNutritionAppState?
+    #endif
     @AppStorage(DayCycleMode.storageKey) private var dayCycleModeRaw = DayCycleMode.sleepOnset.rawValue
     private var dayCycleMode: DayCycleMode { DayCycleMode.persisted(dayCycleModeRaw) }
     @EnvironmentObject var repo: Repository
-    #if os(iOS)
-    @Environment(NoopNutritionAppState.self) private var nutritionState
-    #endif
     @EnvironmentObject var router: NavRouter
     @EnvironmentObject var profile: ProfileStore
     // For the pull-to-sync gesture (#334): a pull kicks a manual strap history offload via ble.syncNow().
@@ -790,12 +790,9 @@ struct LiquidTodayView: View {
             // reorder in Customise reflects on the home screen live. The hydration filter mirrors classic
             // TodayView's `enabledDashboardCards` and Android's `it != HYDRATION || hydrationEnabled`.
             #if os(iOS)
-            if nutritionState.nutrition.isConnected || nutritionState.nutrition.needsPassword {
-                HStack(alignment: .top, spacing: NoopTheme.Space.s) {
-                    MealsCard()
-                    MacrosCard()
-                }
-                .padding(.bottom, 4)
+            if let nutritionState {
+                NutritionHomeCardsDeferred(nutritionState: nutritionState)
+                    .padding(.bottom, 4)
             }
             #endif
             ForEach(DashboardCardPrefs.decodeEnabled(dashboardCardsRaw)
@@ -3228,3 +3225,36 @@ private extension View {
         #endif
     }
 }
+
+#if os(iOS)
+/// Nutrition home cards read `NoopNutritionAppState` only inside this helper so `LiquidTodayView` never
+/// touches that environment key at the root (avoids a first-mount trap when the account gate dismisses).
+private struct NutritionHomeCardsDeferred: View {
+    let nutritionState: NoopNutritionAppState
+    @State private var ready = false
+
+    var body: some View {
+        Group {
+            if ready {
+                NutritionHomeCards(nutritionState: nutritionState)
+            }
+        }
+        .onAppear { ready = true }
+    }
+}
+
+private struct NutritionHomeCards: View {
+    let nutritionState: NoopNutritionAppState
+
+    var body: some View {
+        if nutritionState.nutrition.isConnected || nutritionState.nutrition.needsPassword {
+            HStack(alignment: .top, spacing: NoopTheme.Space.s) {
+                MealsCard()
+                MacrosCard()
+            }
+            .environment(nutritionState)
+        }
+    }
+}
+#endif
+
