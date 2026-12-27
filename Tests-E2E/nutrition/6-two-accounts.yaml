@@ -26,6 +26,7 @@ name: Isolation des repas entre deux comptes
 - scrollUntilVisible: { element: { text: "Delete my account|Supprimer mon compte" } }
 - tapOn:
     text: "^Sign out$|^Se déconnecter$"
+    below: "Export everything|Tout exporter"
     above: "Delete my account|Supprimer mon compte"
 - waitForAnimationToEnd
 - tapOn:
@@ -47,6 +48,7 @@ name: Isolation des repas entre deux comptes
 - scrollUntilVisible: { element: { text: "Delete my account|Supprimer mon compte" } }
 - tapOn:
     text: "^Sign out$|^Se déconnecter$"
+    below: "Export everything|Tout exporter"
     above: "Delete my account|Supprimer mon compte"
 - waitForAnimationToEnd
 - tapOn:
