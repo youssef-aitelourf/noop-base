@@ -24,7 +24,7 @@ name: La personne qui gère le serveur invite, coupe un accès, et chacun peut s
 - waitForAnimationToEnd
 - tapOn: { text: "Sign in|Se connecter", index: 1 }
 - extendedWaitUntil:
-    visible: "E-mail ou mot de passe incorrect.*|Email or password incorrect.*"
+    visible: "E-mail ou mot de passe incorrect.*|Wrong email or password.*"
     timeout: 15000
 - tapOn: { id: "Mot de passe|Password" }
 - eraseText: 30
