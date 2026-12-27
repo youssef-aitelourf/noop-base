@@ -1,4 +1,4 @@
-appId: com.youssefaitelourf.essai.noop
+appId: com.youssefaitelourf.noop12.noop
 name: Les pages, avec les données de démonstration
 ---
 - launchApp: { arguments: { "--demo-seed": "1" } }

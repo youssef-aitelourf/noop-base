@@ -1,4 +1,4 @@
-appId: com.youssefaitelourf.essai.noop
+appId: com.youssefaitelourf.noop12.noop
 name: Le widget affiche les scores de l'app
 ---
 - pressKey: Home

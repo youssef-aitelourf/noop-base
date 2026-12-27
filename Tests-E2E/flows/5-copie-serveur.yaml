@@ -1,0 +1,42 @@
+appId: com.youssefaitelourf.noop12.noop
+name: Réglages, écran Copie sur mon serveur
+---
+- launchApp: { arguments: { "--demo-seed": "1" } }
+- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 30000 }
+- tapOn: "Plus"
+- extendedWaitUntil: { visible: "Tout le reste, à portée d'un tap", timeout: 15000 }
+- scrollUntilVisible: { element: "App", centerElement: true }
+- tapOn: "App"
+- scrollUntilVisible: { element: "Paramètres", centerElement: true }
+- tapOn: "Paramètres"
+- waitForAnimationToEnd
+- repeat:
+    times: 4
+    commands:
+      - swipe: { start: "50%,80%", end: "50%,20%", duration: 200 }
+- scrollUntilVisible: { element: "Avancé", centerElement: true }
+- tapOn: "Avancé"
+- waitForAnimationToEnd
+- repeat:
+    times: 2
+    commands:
+      - swipe: { start: "50%,80%", end: "50%,20%", duration: 200 }
+- repeat:
+    times: 3
+    commands:
+      - swipe: { start: "50%,65%", end: "50%,35%", duration: 700 }
+- waitForAnimationToEnd
+- scrollUntilVisible: { element: "Copie sur mon serveur", centerElement: true }
+- takeScreenshot: reglages-avance
+- tapOn: "Copie sur mon serveur"
+- waitForAnimationToEnd
+- assertVisible: "Copie sur mon serveur"
+- assertVisible: "Les données brutes du bracelet.*"
+- assertVisible: "Compte"
+- assertVisible: "Adresse du serveur"
+- assertVisible: "E-mail"
+- assertVisible: "Mot de passe"
+- assertVisible: "Se connecter"
+- scrollUntilVisible: { element: "Enregistrer le signal complet", centerElement: true }
+- assertVisible: "Enregistrer le signal complet"
+- takeScreenshot: copie-sur-mon-serveur

@@ -5,7 +5,7 @@
 # KEEP=1 leaves the simulator on. Captures go to build/e2e, which is not in Git.
 set -eu
 cd "$(dirname "$0")/.."
-app=com.youssefaitelourf.essai.noop
+app=com.youssefaitelourf.noop12.noop
 export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home}"
 export MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true
 device=$(cat build/e2e-device)
@@ -29,7 +29,7 @@ for flow in Tests-E2E/flows/*.yaml; do
         for word in "$@"; do case "$name" in *"$word"*) wanted=1 ;; esac; done
         [ -n "$wanted" ] || continue
     fi
-    case "$name" in 1-*|3-*) fresh ;; esac
+    case "$name" in 1-*|3-*|5-*) fresh ;; esac
     rm -rf "${out:?}/$name"
     if maestro --device "$device" test --test-output-dir "$out/$name" "$flow" >"$out/$name.log" 2>&1; then
         echo "ok      $name"
