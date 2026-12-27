@@ -17,7 +17,7 @@ name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 - takeScreenshot: 8-changer-mot-de-passe
 - tapOn: { text: "Changer le mot de passe|Change the password", index: 1 }
 - extendedWaitUntil: { visible: "Mot de passe incorrect.*|Wrong password.*", timeout: 15000 }
-- tapOn: { id: "Mot de passe actuel" }
+- tapOn: { id: "Mot de passe actuel|Current password" }
 - eraseText: 30
 - inputText: "mot-de-passe-de-test"
 - tapOn: { text: "Changer le mot de passe|Change the password", index: 0 }
@@ -25,13 +25,13 @@ name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 - tapOn: { text: "Changer le mot de passe|Change the password", index: 1 }
 - extendedWaitUntil: { visible: "Mes données|My data", timeout: 15000 }
 - tapOn: "Nouveau code de secours.*|New recovery code.*"
-- tapOn: { id: "Mot de passe|Password" }
+- extendedWaitUntil: { visible: "The previous code will stop working.*|L'ancien code ne marchera plus.*", timeout: 10000 }
 - inputText: "troisieme-mot-de-passe"
 - waitForAnimationToEnd
 - takeScreenshot: 9-nouveau-code
 # The alert moves up with the keyboard: a tap can miss it.
 - repeat:
-    while: { visible: "L'ancien code ne marchera plus.*|The old code will no longer work.*" }
+    while: { visible: "L'ancien code ne marchera plus.*|The previous code will stop working.*" }
     times: 4
     commands:
       - tapOn: { text: "Créer|Create", optional: true }
@@ -52,7 +52,7 @@ name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 - extendedWaitUntil: { visible: "Inviter quelqu'un.*|Invite someone.*", timeout: 15000 }
 - scrollUntilVisible: { element: "Delete my account|Supprimer mon compte", centerElement: true }
 - tapOn: "Supprimer mon compte|Delete my account"
-- tapOn: { id: "Mot de passe|Password" }
+- extendedWaitUntil: { visible: "Everything kept on the server.*|Tout ce que le serveur garde.*", timeout: 10000 }
 - inputText: "troisieme-mot-de-passe"
 - waitForAnimationToEnd
 - takeScreenshot: 11-supprimer
@@ -86,7 +86,7 @@ name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 - tapOn: { text: "Sign in|Se connecter", index: 1 }
 - extendedWaitUntil: { visible: "Delete my account|Supprimer mon compte", timeout: 15000 }
 - tapOn: "Supprimer mon compte|Delete my account"
-- tapOn: { id: "Mot de passe|Password" }
+- extendedWaitUntil: { visible: "Everything kept on the server.*|Tout ce que le serveur garde.*", timeout: 10000 }
 - inputText: "deuxieme-mot-de-passe"
 - waitForAnimationToEnd
 # The alert moves up with the keyboard: a tap can miss it.
