@@ -21,11 +21,11 @@ struct NoopConnectedAccount: View {
             }
 
             VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
-                DetailRow(name: String(localized: "Serveur"), value: account.serverURL.host() ?? "")
+                DetailRow(name: nutritionText( "Serveur"), value: account.serverURL.host() ?? "")
                 Hairline()
-                DetailRow(name: String(localized: "E-mail"), value: account.email)
+                DetailRow(name: nutritionText( "E-mail"), value: account.email)
                 Hairline()
-                DetailRow(name: String(localized: "Dernière copie"), value: lastCopy)
+                DetailRow(name: nutritionText( "Dernière copie"), value: lastCopy)
             }
             .noopCard()
 
@@ -53,7 +53,7 @@ struct NoopConnectedAccount: View {
             }
             Button("Annuler", role: .cancel) {}
         } message: {
-            Text("Les repas gardés sur cet iPhone pour la lecture et la conversation du coach à l'écran sont effacés. Tout reste sur le serveur, et tes poids et tes séances restent sur cet iPhone.")
+            Text(nutritionText("Meals cached on this iPhone for offline reading are erased. Weights, workouts, and activity data for this account are erased here too. Your server copy is unchanged."))
         }
     }
 
@@ -73,7 +73,7 @@ struct NoopConnectedAccount: View {
     }
 
     private var lastCopy: String {
-        guard let date = appState.backup.lastSyncedAt else { return String(localized: "Jamais") }
+        guard let date = appState.backup.lastSyncedAt else { return nutritionText( "Jamais") }
         return date.formatted(.dateTime.day().month().hour().minute().locale(AppLocale.current))
     }
 
@@ -88,7 +88,7 @@ struct NoopConnectedAccount: View {
             guard appState.backup.lastSyncedAt == before, !appState.backup.needsChoice, !needsPassword,
                   appState.nutrition.isConnected
             else { return }
-            errorText = String(localized: "La copie n'a pas pu se faire. Vérifie ta connexion, puis réessaie.")
+            errorText = nutritionText( "La copie n'a pas pu se faire. Vérifie ta connexion, puis réessaie.")
         }
     }
 
@@ -101,7 +101,7 @@ struct NoopConnectedAccount: View {
             defer { isExporting = false }
             do {
                 try await appState.backup.export()
-                message = String(localized: "Copie enregistrée dans Fichiers > Sur mon iPhone > Noop.")
+                message = nutritionText( "Copie enregistrée dans Fichiers > Sur mon iPhone > Noop.")
             } catch is CancellationError {
             } catch {
                 errorText = error.localizedDescription

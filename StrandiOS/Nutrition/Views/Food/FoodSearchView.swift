@@ -23,10 +23,10 @@ struct FoodSearchView: View {
 
     private static func confirmation(_ meal: Meal) -> String {
         switch meal {
-        case .breakfast: String(localized: "Ajouté au petit-déjeuner")
-        case .lunch: String(localized: "Ajouté au déjeuner")
-        case .dinner: String(localized: "Ajouté au dîner")
-        case .snack: String(localized: "Ajouté aux snacks")
+        case .breakfast: nutritionText( "Ajouté au petit-déjeuner")
+        case .lunch: nutritionText( "Ajouté au déjeuner")
+        case .dinner: nutritionText( "Ajouté au dîner")
+        case .snack: nutritionText( "Ajouté aux snacks")
         }
     }
 }

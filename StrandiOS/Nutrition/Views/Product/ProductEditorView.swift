@@ -38,10 +38,10 @@ struct ProductEditorView: View {
 
     private var accountMessage: String? {
         if !appState.nutrition.isConnected {
-            return String(localized: "Connecte-toi à ton compte Noop dans les réglages.")
+            return nutritionText( "Connecte-toi à ton compte Noop dans les réglages.")
         }
         if appState.nutrition.needsPassword {
-            return String(localized: "Ta session est terminée. Saisis ton mot de passe dans les réglages.")
+            return nutritionText( "Ta session est terminée. Saisis ton mot de passe dans les réglages.")
         }
         return nil
     }
@@ -126,7 +126,7 @@ struct ProductEditorView: View {
         ForEach(problems, id: \.self) { FormMessage(text: $0) }
         // Kept beside the button: under the fields, it could be out of sight.
         if draft.caloriesLookWrong {
-            FormMessage(text: String(localized: "Les calories ne correspondent pas aux macros. Vérifie les valeurs."))
+            FormMessage(text: nutritionText( "Les calories ne correspondent pas aux macros. Vérifie les valeurs."))
         }
         if product == nil, draft.problems.isEmpty, focus == nil {
             Text("Le nom, les calories et les trois macros sont nécessaires.")

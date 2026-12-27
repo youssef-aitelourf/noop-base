@@ -65,7 +65,7 @@ struct NutritionSummary: View {
         let left = NutritionFigure.tenths(goalKcal.rounded() - NutritionFigure.tenths(totals.kcal))
         return (
             NutritionFigure.text(abs(left)),
-            left < 0 ? String(localized: "kcal au-dessus") : String(localized: "kcal restantes")
+            left < 0 ? nutritionText( "kcal au-dessus") : nutritionText( "kcal restantes")
         )
     }
 

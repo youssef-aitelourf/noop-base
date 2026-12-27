@@ -33,7 +33,7 @@ struct TrendSeriesStyle {
     var history: () -> TrendHistory = { TrendHistory() }
 
     func text(_ value: Double?) -> String {
-        value.map(format) ?? emptyText ?? String(localized: "Pas de mesure")
+        value.map(format) ?? emptyText ?? nutritionText( "Pas de mesure")
     }
 
     /// The value of a point, saying what an average is of over several days.
@@ -41,8 +41,8 @@ struct TrendSeriesStyle {
         guard grouping != .day, !summed, let value else { return text(value) }
         let figure = format(value)
         return averagesPerDay
-            ? String(localized: "\(figure) par jour")
-            : String(localized: "\(figure) en moyenne")
+            ? nutritionText( "\(figure) par jour")
+            : nutritionText( "\(figure) en moyenne")
     }
 }
 
@@ -99,8 +99,8 @@ struct TrendSection: View {
             }
         } else if series.showsAverage, let average = window.average {
             Text(verbatim: leavesOutToday
-                ? String(localized: "Moyenne des jours terminés : \(series.format(average))")
-                : String(localized: "Moyenne sur \(browse.period.spokenName) : \(series.format(average))"))
+                ? nutritionText( "Moyenne des jours terminés : \(series.format(average))")
+                : nutritionText( "Moyenne sur \(browse.period.spokenName) : \(series.format(average))"))
                 .font(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(NoopTheme.textSecondary)
@@ -131,23 +131,23 @@ struct TrendSection: View {
         if let point = points.last(where: { $0.date == selected }), let value = point.value {
             let text = series.format(value)
             sentences.append(series.state(point).map {
-                String(localized: "\(series.title), \(day) : \(text), \($0.word).")
-            } ?? String(localized: "\(series.title), \(day) : \(text)."))
+                nutritionText( "\(series.title), \(day) : \(text), \($0.word).")
+            } ?? nutritionText( "\(series.title), \(day) : \(text)."))
         } else {
-            sentences.append(String(localized: "\(series.title), \(day) : pas de mesure."))
+            sentences.append(nutritionText( "\(series.title), \(day) : pas de mesure."))
             if let missing, selected == date { sentences.append("\(missing).") }
         }
         guard let stats else {
-            sentences.append(String(localized: "Aucune mesure sur \(days) jours."))
+            sentences.append(nutritionText( "Aucune mesure sur \(days) jours."))
             return sentences.joined(separator: " ")
         }
         if stats.count == 1 {
-            sentences.append(String(localized: "Sur \(days) jours, une seule mesure : \(series.format(stats.last))."))
+            sentences.append(nutritionText( "Sur \(days) jours, une seule mesure : \(series.format(stats.last))."))
         } else if let finished = PeriodStats(points, unfinished: series.unfinishedDay), finished.count > 1 {
-            sentences.append(String(localized: "Sur \(days) jours : moyenne \(series.format(finished.average)), de \(series.format(finished.minimum)) à \(series.format(finished.maximum))."))
+            sentences.append(nutritionText( "Sur \(days) jours : moyenne \(series.format(finished.average)), de \(series.format(finished.minimum)) à \(series.format(finished.maximum))."))
         }
         if stats.missing > 0 {
-            sentences.append(String(localized: "Jours sans mesure : \(stats.missing)."))
+            sentences.append(nutritionText( "Jours sans mesure : \(stats.missing)."))
         }
         return sentences.joined(separator: " ")
     }
@@ -157,23 +157,23 @@ struct TrendSection: View {
         let name = window.grouping.name(key)
         var sentences = [
             window.bar(key)?.value.map { value in
-                String(localized: "\(series.title), \(name) : \(window.series.barText(of: value)).")
-            } ?? String(localized: "\(series.title), \(name) : pas de mesure."),
+                nutritionText( "\(series.title), \(name) : \(window.series.barText(of: value)).")
+            } ?? nutritionText( "\(series.title), \(name) : pas de mesure."),
         ]
         guard let stats, let average = window.average else {
-            sentences.append(String(localized: "Aucune mesure sur \(browse.period.spokenName)."))
+            sentences.append(nutritionText( "Aucune mesure sur \(browse.period.spokenName)."))
             return sentences.joined(separator: " ")
         }
-        sentences.append(String(localized: "Sur \(browse.period.spokenName) : moyenne \(series.format(average))."))
+        sentences.append(nutritionText( "Sur \(browse.period.spokenName) : moyenne \(series.format(average))."))
         let low = series.format(stats.minimum)
         let high = series.format(stats.maximum)
         sentences.append(window.grouping == .week
-            ? String(localized: "Par semaine, de \(low) à \(high).")
-            : String(localized: "Par mois, de \(low) à \(high)."))
+            ? nutritionText( "Par semaine, de \(low) à \(high).")
+            : nutritionText( "Par mois, de \(low) à \(high)."))
         if stats.missing > 0 {
             sentences.append(window.grouping == .week
-                ? String(localized: "Semaines sans mesure : \(stats.missing).")
-                : String(localized: "Mois sans mesure : \(stats.missing)."))
+                ? nutritionText( "Semaines sans mesure : \(stats.missing).")
+                : nutritionText( "Mois sans mesure : \(stats.missing)."))
         }
         return sentences.joined(separator: " ")
     }
@@ -198,10 +198,10 @@ struct AverageCaption: View {
                     .accessibilityHidden(true)
             }
             Text(leavesOutToday
-                ? String(localized: "Moyenne des jours terminés : \(average)")
+                ? nutritionText( "Moyenne des jours terminés : \(average)")
                 : stats.missing == 0
-                    ? String(localized: "Moyenne des \(days) jours : \(average)")
-                    : String(localized: "Moyenne des \(stats.count) jours mesurés : \(average)"))
+                    ? nutritionText( "Moyenne des \(days) jours : \(average)")
+                    : nutritionText( "Moyenne des \(stats.count) jours mesurés : \(average)"))
                 .font(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(NoopTheme.textSecondary)

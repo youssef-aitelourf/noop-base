@@ -72,7 +72,7 @@ struct LabelPhotoSection: View {
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         if status == .denied || status == .restricted {
             isRefused = true
-            message = String(localized: "Noop n'a pas accès à l'appareil photo. Autorise-le dans les réglages, ou choisis une photo.")
+            message = nutritionText( "Noop n'a pas accès à l'appareil photo. Autorise-le dans les réglages, ou choisis une photo.")
         } else {
             showsCamera = true
         }
@@ -86,18 +86,18 @@ struct LabelPhotoSection: View {
             defer { isReading = false }
             do {
                 guard let image = try await photo() else {
-                    message = String(localized: "Impossible d'ouvrir cette photo.")
+                    message = nutritionText( "Impossible d'ouvrir cette photo.")
                     return
                 }
                 let label = NutritionLabelReader.read(try await LabelTextRecognizer.lines(in: image))
                 if label.isEmpty {
-                    message = String(localized: "Rien n'a pu être lu. Réessaie avec une photo nette, ou saisis les valeurs.")
+                    message = nutritionText( "Rien n'a pu être lu. Réessaie avec une photo nette, ou saisis les valeurs.")
                 } else {
                     onRead(label)
-                    message = String(localized: "Vérifie les valeurs avant d'enregistrer.")
+                    message = nutritionText( "Vérifie les valeurs avant d'enregistrer.")
                 }
             } catch {
-                message = String(localized: "Impossible de lire cette photo. Réessaie, ou saisis les valeurs.")
+                message = nutritionText( "Impossible de lire cette photo. Réessaie, ou saisis les valeurs.")
             }
         }
     }

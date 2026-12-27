@@ -54,7 +54,7 @@ struct ProfileSettingsView: View {
             } catch is CancellationError {
             } catch {
                 errorText = error.localizedDescription
-                if removed { appState.showStatus(String(localized: "La correction du calibrage a été retirée.")) }
+                if removed { appState.showStatus(nutritionText( "La correction du calibrage a été retirée.")) }
             }
         }
     }
@@ -62,8 +62,8 @@ struct ProfileSettingsView: View {
     private func showSaved(removed: Bool) {
         appState.showStatus(
             removed
-                ? String(localized: "Profil enregistré. La correction du calibrage a été retirée.")
-                : String(localized: "Profil enregistré")
+                ? nutritionText( "Profil enregistré. La correction du calibrage a été retirée.")
+                : nutritionText( "Profil enregistré")
         )
     }
 }

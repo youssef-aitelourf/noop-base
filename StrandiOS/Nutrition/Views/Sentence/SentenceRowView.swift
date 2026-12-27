@@ -116,7 +116,7 @@ struct SentenceRowView: View {
                     .fixedSize()
             }
             MacroText(
-                quantity: item.estimated ? String(localized: "\(quantityText), estimé") : quantityText,
+                quantity: item.estimated ? nutritionText( "\(quantityText), estimé") : quantityText,
                 nutrients: nutrients
             )
             if model.keepsOwnMeals {

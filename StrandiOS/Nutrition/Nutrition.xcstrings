@@ -1,0 +1,3956 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "1 aliment ajouté": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 aliment ajouté"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 aliment ajouté"
+          }
+        }
+      }
+    },
+    "1 an": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 an"
+          }
+        }
+      }
+    },
+    "Actif": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Actif"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actif"
+          }
+        }
+      }
+    },
+    "Ajouter 5 g de glucides nets": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter 5 g de glucides nets"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter 5 g de glucides nets"
+          }
+        }
+      }
+    },
+    "Ajouter 5 g de lipides": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter 5 g de lipides"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter 5 g de lipides"
+          }
+        }
+      }
+    },
+    "Ajouter 5 g de protéines": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter 5 g de protéines"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouter 5 g de protéines"
+          }
+        }
+      }
+    },
+    "Ajouté au déjeuner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté au déjeuner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouté au déjeuner"
+          }
+        }
+      }
+    },
+    "Ajouté au dîner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté au dîner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouté au dîner"
+          }
+        }
+      }
+    },
+    "Ajouté au petit-déjeuner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté au petit-déjeuner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouté au petit-déjeuner"
+          }
+        }
+      }
+    },
+    "Ajouté aux snacks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté aux snacks"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouté aux snacks"
+          }
+        }
+      }
+    },
+    "Ajouté par toi": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté par toi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajouté par toi"
+          }
+        }
+      }
+    },
+    "Aliment supprimé": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aliment supprimé"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aliment supprimé"
+          }
+        }
+      }
+    },
+    "Au-dessus": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Au-dessus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus"
+          }
+        }
+      }
+    },
+    "Aucun micro disponible. Tu peux écrire ta phrase.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun micro disponible. Tu peux écrire ta phrase."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun micro disponible. Tu peux écrire ta phrase."
+          }
+        }
+      }
+    },
+    "Aucun pas reçu pour ce jour : le total ne les compte pas.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun pas reçu pour ce jour : le total ne les compte pas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucun pas reçu pour ce jour : le total ne les compte pas."
+          }
+        }
+      }
+    },
+    "Aucune mesure sur \\(browse.period.spokenName).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune mesure sur \\(browse.period.spokenName)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune mesure sur \\(browse.period.spokenName)."
+          }
+        }
+      }
+    },
+    "Aucune mesure sur \\(days) jours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aucune mesure sur \\(days) jours."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune mesure sur \\(days) jours."
+          }
+        }
+      }
+    },
+    "Basse": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Basse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basse"
+          }
+        }
+      }
+    },
+    "Bureau, études": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bureau, études"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bureau, études"
+          }
+        }
+      }
+    },
+    "Calcul de Noop": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calcul de Noop"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calcul de Noop"
+          }
+        }
+      }
+    },
+    "CalculÃ© avec \\(weight), \\(height), \\(age) ans, \\(sex.lowercased()). Ã corriger dans RÃ©glages, Profil.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CalculÃ© avec \\(weight), \\(height), \\(age) ans, \\(sex.lowercased()). Ã corriger dans RÃ©glages, Profil."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "CalculÃ© avec \\(weight), \\(height), \\(age) ans, \\(sex.lowercased()). Ã corriger dans RÃ©glages, Profil."
+          }
+        }
+      }
+    },
+    "Calculé par Noop avec ton poids, la durée et l'intensité habituelle du sport.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculé par Noop avec ton poids, la durée et l'intensité habituelle du sport."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calculé par Noop avec ton poids, la durée et l'intensité habituelle du sport."
+          }
+        }
+      }
+    },
+    "Calories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calories"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories"
+          }
+        }
+      }
+    },
+    "Calories dépensées": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calories dépensées"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Calories dépensées"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Ce code n'est pas valide. Vérifie les chiffres.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce code n'est pas valide. Vérifie les chiffres."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce code n'est pas valide. Vérifie les chiffres."
+          }
+        }
+      }
+    },
+    "Chantier, manutention": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chantier, manutention"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chantier, manutention"
+          }
+        }
+      }
+    },
+    "Charge récente": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charge récente"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Charge récente"
+          }
+        }
+      }
+    },
+    "Choisis au moins quelques grammes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisis au moins quelques grammes."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis au moins quelques grammes."
+          }
+        }
+      }
+    },
+    "Ciqual (Anses)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ciqual (Anses)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciqual (Anses)"
+          }
+        }
+      }
+    },
+    "Connecte-toi à ton compte Noop dans les réglages.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte-toi à ton compte Noop dans les réglages."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Connecte-toi à ton compte Noop dans les réglages."
+          }
+        }
+      }
+    },
+    "Connecte-toi à ton compte Noop.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte-toi à ton compte Noop."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to your Noop account."
+          }
+        }
+      }
+    },
+    "Copie enregistrée dans Fichiers > Sur mon iPhone > Noop.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie enregistrée dans Fichiers > Sur mon iPhone > Noop."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Copie enregistrée dans Fichiers > Sur mon iPhone > Noop."
+          }
+        }
+      }
+    },
+    "Correction": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Correction"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction"
+          }
+        }
+      }
+    },
+    "Correction appliquée": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction appliquée"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Correction appliquée"
+          }
+        }
+      }
+    },
+    "Correction du calibrage comprise : \\(amount) par jour.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Correction du calibrage comprise : \\(amount) par jour."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction du calibrage comprise : \\(amount) par jour."
+          }
+        }
+      }
+    },
+    "Correction retirée": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction retirée"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Correction retirée"
+          }
+        }
+      }
+    },
+    "Court": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Court"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Court"
+          }
+        }
+      }
+    },
+    "Dans la cible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dans la cible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans la cible"
+          }
+        }
+      }
+    },
+    "Dernière copie": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière copie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dernière copie"
+          }
+        }
+      }
+    },
+    "Digestion, station debout et petits gestes que les pas ne montrent pas : \\(share) du repos.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Digestion, station debout et petits gestes que les pas ne montrent pas : \\(share) du repos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digestion, station debout et petits gestes que les pas ne montrent pas : \\(share) du repos."
+          }
+        }
+      }
+    },
+    "Distance estimée avec ton nombre de pas et ta taille, sans les pas faits pendant les séances.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance estimée avec ton nombre de pas et ta taille, sans les pas faits pendant les séances."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Distance estimée avec ton nombre de pas et ta taille, sans les pas faits pendant les séances."
+          }
+        }
+      }
+    },
+    "Distance mesurée par l'iPhone, sans les pas faits pendant les séances.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance mesurée par l'iPhone, sans les pas faits pendant les séances."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Distance mesurée par l'iPhone, sans les pas faits pendant les séances."
+          }
+        }
+      }
+    },
+    "Déjeuner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjeuner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Déjeuner"
+          }
+        }
+      }
+    },
+    "Dîner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dîner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dîner"
+          }
+        }
+      }
+    },
+    "E-mail": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "E-mail"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail"
+          }
+        }
+      }
+    },
+    "Effort en hausse": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Effort en hausse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effort en hausse"
+          }
+        }
+      }
+    },
+    "Effort équilibré": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effort équilibré"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Effort équilibré"
+          }
+        }
+      }
+    },
+    "Entre un poids entre 30 et 300 kg.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entre un poids entre 30 et 300 kg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre un poids entre 30 et 300 kg."
+          }
+        }
+      }
+    },
+    "Entre une taille entre 100 et 250 cm.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Entre une taille entre 100 et 250 cm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre une taille entre 100 et 250 cm."
+          }
+        }
+      }
+    },
+    "Envoi impossible. Vérifie ta connexion, puis réessaie.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi impossible. Vérifie ta connexion, puis réessaie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Envoi impossible. Vérifie ta connexion, puis réessaie."
+          }
+        }
+      }
+    },
+    "FC au repos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "FC au repos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FC au repos"
+          }
+        }
+      }
+    },
+    "Femme": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Femme"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Femme"
+          }
+        }
+      }
+    },
+    "Formule de Mifflin-St Jeor, avec ton âge, ta taille, ton sexe et ton poids.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formule de Mifflin-St Jeor, avec ton âge, ta taille, ton sexe et ton poids."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Formule de Mifflin-St Jeor, avec ton âge, ta taille, ton sexe et ton poids."
+          }
+        }
+      }
+    },
+    "Fréquence cardiaque maximale": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence cardiaque maximale"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fréquence cardiaque maximale"
+          }
+        }
+      }
+    },
+    "Fréquence cardiaque moyenne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence cardiaque moyenne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fréquence cardiaque moyenne"
+          }
+        }
+      }
+    },
+    "G": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "G"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G"
+          }
+        }
+      }
+    },
+    "Glucides nets": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Glucides nets"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glucides nets"
+          }
+        }
+      }
+    },
+    "Hausse brusque de l'effort": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hausse brusque de l'effort"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hausse brusque de l'effort"
+          }
+        }
+      }
+    },
+    "Haute": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Haute"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haute"
+          }
+        }
+      }
+    },
+    "Homme": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Homme"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homme"
+          }
+        }
+      }
+    },
+    "Hors ligne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hors ligne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors ligne"
+          }
+        }
+      }
+    },
+    "Il reste 1 aliment à ajouter.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il reste 1 aliment à ajouter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il reste 1 aliment à ajouter."
+          }
+        }
+      }
+    },
+    "Il reste \\(pendingCount) aliments Ã  ajouter.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il reste \\(pendingCount) aliments Ã  ajouter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il reste \\(pendingCount) aliments Ã  ajouter."
+          }
+        }
+      }
+    },
+    "Impossible d'ouvrir cette photo.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible d'ouvrir cette photo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d'ouvrir cette photo."
+          }
+        }
+      }
+    },
+    "Impossible de lire cette photo. Réessaie, ou saisis les valeurs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire cette photo. Réessaie, ou saisis les valeurs."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de lire cette photo. Réessaie, ou saisis les valeurs."
+          }
+        }
+      }
+    },
+    "Impossible de lire les pas. Réessaie, ou passe cette étape.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de lire les pas. Réessaie, ou passe cette étape."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Impossible de lire les pas. Réessaie, ou passe cette étape."
+          }
+        }
+      }
+    },
+    "Inactif": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inactif"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactif"
+          }
+        }
+      }
+    },
+    "Inconnu": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Inconnu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        }
+      }
+    },
+    "Indique une quantité plus grande que zéro.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique une quantité plus grande que zéro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Indique une quantité plus grande que zéro."
+          }
+        }
+      }
+    },
+    "Instable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Instable"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instable"
+          }
+        }
+      }
+    },
+    "Jamais": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jamais"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais"
+          }
+        }
+      }
+    },
+    "Je n'ai rien entendu. Touche le micro pour réessayer.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je n'ai rien entendu. Touche le micro pour réessayer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Je n'ai rien entendu. Touche le micro pour réessayer."
+          }
+        }
+      }
+    },
+    "Jour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jour"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour"
+          }
+        }
+      }
+    },
+    "Jours avec une séance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours avec une séance"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jours avec une séance"
+          }
+        }
+      }
+    },
+    "Jours de repas notés": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours de repas notés"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jours de repas notés"
+          }
+        }
+      }
+    },
+    "Jours entre les pesées": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours entre les pesées"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jours entre les pesées"
+          }
+        }
+      }
+    },
+    "Jours mesurés": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours mesurés"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jours mesurés"
+          }
+        }
+      }
+    },
+    "Jours sans mesure : \\(stats.missing).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jours sans mesure : \\(stats.missing)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jours sans mesure : \\(stats.missing)."
+          }
+        }
+      }
+    },
+    "L": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L"
+          }
+        }
+      }
+    },
+    "La copie n'a pas pu se faire. Vérifie ta connexion, puis réessaie.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copie n'a pas pu se faire. Vérifie ta connexion, puis réessaie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La copie n'a pas pu se faire. Vérifie ta connexion, puis réessaie."
+          }
+        }
+      }
+    },
+    "La correction du calibrage a été retirée.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La correction du calibrage a été retirée."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La correction du calibrage a été retirée."
+          }
+        }
+      }
+    },
+    "La dictée a été interrompue. Touche le micro pour reprendre.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dictée a été interrompue. Touche le micro pour reprendre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La dictée a été interrompue. Touche le micro pour reprendre."
+          }
+        }
+      }
+    },
+    "La dictée n'est pas disponible pour le moment. Tu peux écrire ta phrase.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dictée n'est pas disponible pour le moment. Tu peux écrire ta phrase."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La dictée n'est pas disponible pour le moment. Tu peux écrire ta phrase."
+          }
+        }
+      }
+    },
+    "La dictée s'est arrêtée. Réessaie.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La dictée s'est arrêtée. Réessaie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La dictée s'est arrêtée. Réessaie."
+          }
+        }
+      }
+    },
+    "La part des entraînements dans le total du bracelet ou de WHOOP.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La part des entraînements dans le total du bracelet ou de WHOOP."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La part des entraînements dans le total du bracelet ou de WHOOP."
+          }
+        }
+      }
+    },
+    "La quantité ne peut pas dépasser 10 000.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La quantité ne peut pas dépasser 10 000."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La quantité ne peut pas dépasser 10 000."
+          }
+        }
+      }
+    },
+    "La transcription n'a pas marché. Réessaie.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La transcription n'a pas marché. Réessaie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La transcription n'a pas marché. Réessaie."
+          }
+        }
+      }
+    },
+    "La voix n'est pas activée sur ton serveur. Touche le micro : la dictée d'Apple prend le relais.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La voix n'est pas activée sur ton serveur. Touche le micro : la dictée d'Apple prend le relais."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La voix n'est pas activée sur ton serveur. Touche le micro : la dictée d'Apple prend le relais."
+          }
+        }
+      }
+    },
+    "Le poids d'une portion va de 0 à 5 000 g, zéro exclu.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le poids d'une portion va de 0 à 5 000 g, zéro exclu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le poids d'une portion va de 0 à 5 000 g, zéro exclu."
+          }
+        }
+      }
+    },
+    "Le rÃ©sultat n'est pas crÃ©dible : \\(CalibrationFigure.text(measured)) par jour d'aprÃ¨s tes repas et ton poids, contre \\(CalibrationFigure.text(estimate)) calculÃ©es. Des repas manquent sÃ»rement, ou ton profil n'est pas exact.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rÃ©sultat n'est pas crÃ©dible : \\(CalibrationFigure.text(measured)) par jour d'aprÃ¨s tes repas et ton poids, contre \\(CalibrationFigure.text(estimate)) calculÃ©es. Des repas manquent sÃ»rement, ou ton profil n'est pas exact."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le rÃ©sultat n'est pas crÃ©dible : \\(CalibrationFigure.text(measured)) par jour d'aprÃ¨s tes repas et ton poids, contre \\(CalibrationFigure.text(estimate)) calculÃ©es. Des repas manquent sÃ»rement, ou ton profil n'est pas exact."
+          }
+        }
+      }
+    },
+    "Le total du bracelet ou de WHOOP comprend déjà tout : c'est ce total, moins le sport.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le total du bracelet ou de WHOOP comprend déjà tout : c'est ce total, moins le sport."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Le total du bracelet ou de WHOOP comprend déjà tout : c'est ce total, moins le sport."
+          }
+        }
+      }
+    },
+    "Les calories ne correspondent pas aux macros. Vérifie les valeurs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les calories ne correspondent pas aux macros. Vérifie les valeurs."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les calories ne correspondent pas aux macros. Vérifie les valeurs."
+          }
+        }
+      }
+    },
+    "Les calories vont de 0 à 1 000.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les calories vont de 0 à 1 000."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Les calories vont de 0 à 1 000."
+          }
+        }
+      }
+    },
+    "Les macros dépassent 100 g pour 100 g. Vérifie les valeurs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les macros dépassent 100 g pour 100 g. Vérifie les valeurs."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les macros dépassent 100 g pour 100 g. Vérifie les valeurs."
+          }
+        }
+      }
+    },
+    "Limite de voix atteinte pour aujourd'hui. Tu peux écrire ta phrase.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limite de voix atteinte pour aujourd'hui. Tu peux écrire ta phrase."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Limite de voix atteinte pour aujourd'hui. Tu peux écrire ta phrase."
+          }
+        }
+      }
+    },
+    "Lipides": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lipides"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipides"
+          }
+        }
+      }
+    },
+    "Log my weight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Log my weight"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log my weight"
+          }
+        }
+      }
+    },
+    "Macros": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Macros"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macros"
+          }
+        }
+      }
+    },
+    "Meals cached on this iPhone for offline reading are erased. Weights, workouts, and activity data for this account are erased here too. Your server copy is unchanged.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Meals cached on this iPhone for offline reading are erased. Weights, workouts, and activity data for this account are erased here too. Your server copy is unchanged."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meals cached on this iPhone for offline reading are erased. Weights, workouts, and activity data for this account are erased here too. Your server copy is unchanged."
+          }
+        }
+      }
+    },
+    "Mois": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mois"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mois"
+          }
+        }
+      }
+    },
+    "Mois sans mesure : \\(stats.missing).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mois sans mesure : \\(stats.missing)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mois sans mesure : \\(stats.missing)."
+          }
+        }
+      }
+    },
+    "Mot de passe": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mot de passe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mot de passe"
+          }
+        }
+      }
+    },
+    "Moyenne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne"
+          }
+        }
+      }
+    },
+    "Moyenne des \\(averagedDays) jours : \\(value)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des \\(averagedDays) jours : \\(value)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des \\(averagedDays) jours : \\(value)"
+          }
+        }
+      }
+    },
+    "Moyenne des \\(averagedDays) jours mesurÃ©s : \\(value)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des \\(averagedDays) jours mesurÃ©s : \\(value)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des \\(averagedDays) jours mesurÃ©s : \\(value)"
+          }
+        }
+      }
+    },
+    "Moyenne des \\(days) jours : \\(average)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des \\(days) jours : \\(average)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des \\(days) jours : \\(average)"
+          }
+        }
+      }
+    },
+    "Moyenne des \\(stats.count) jours mesurÃ©s : \\(average)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des \\(stats.count) jours mesurÃ©s : \\(average)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des \\(stats.count) jours mesurÃ©s : \\(average)"
+          }
+        }
+      }
+    },
+    "Moyenne des jours terminÃ©s : \\(average)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des jours terminÃ©s : \\(average)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des jours terminÃ©s : \\(average)"
+          }
+        }
+      }
+    },
+    "Moyenne des jours terminÃ©s : \\(series.format(average))": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des jours terminÃ©s : \\(series.format(average))"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des jours terminÃ©s : \\(series.format(average))"
+          }
+        }
+      }
+    },
+    "Moyenne des jours terminÃ©s : \\(value)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne des jours terminÃ©s : \\(value)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne des jours terminÃ©s : \\(value)"
+          }
+        }
+      }
+    },
+    "Moyenne par jour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne par jour"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne par jour"
+          }
+        }
+      }
+    },
+    "Moyenne sur \\(averagedDays) jours notÃ©s : \\(value)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne sur \\(averagedDays) jours notÃ©s : \\(value)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne sur \\(averagedDays) jours notÃ©s : \\(value)"
+          }
+        }
+      }
+    },
+    "Moyenne sur \\(averagedDays) nuits : \\(value)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne sur \\(averagedDays) nuits : \\(value)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne sur \\(averagedDays) nuits : \\(value)"
+          }
+        }
+      }
+    },
+    "Moyenne sur \\(browse.period.spokenName) : \\(series.format(average))": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne sur \\(browse.period.spokenName) : \\(series.format(average))"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne sur \\(browse.period.spokenName) : \\(series.format(average))"
+          }
+        }
+      }
+    },
+    "Moyenne sur \\(content.averagedDays) jours notÃ©s": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne sur \\(content.averagedDays) jours notÃ©s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Moyenne sur \\(content.averagedDays) jours notÃ©s"
+          }
+        }
+      }
+    },
+    "Ne pas préciser": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne pas préciser"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ne pas préciser"
+          }
+        }
+      }
+    },
+    "No weigh-in yet for this account.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No weigh-in yet for this account."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No weigh-in yet for this account."
+          }
+        }
+      }
+    },
+    "Noop n'a pas accès à l'appareil photo. Autorise-le dans les réglages, ou choisis une photo.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noop n'a pas accès à l'appareil photo. Autorise-le dans les réglages, ou choisis une photo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Noop n'a pas accès à l'appareil photo. Autorise-le dans les réglages, ou choisis une photo."
+          }
+        }
+      }
+    },
+    "Note ce que tu manges et suis tes objectifs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note ce que tu manges et suis tes objectifs."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log what you eat and track your goals."
+          }
+        }
+      }
+    },
+    "Open Food Facts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Open Food Facts"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Food Facts"
+          }
+        }
+      }
+    },
+    "Oxygène du sang": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oxygène du sang"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Oxygène du sang"
+          }
+        }
+      }
+    },
+    "P": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "P"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P"
+          }
+        }
+      }
+    },
+    "Par jour, depuis le \\(DayKey.withYear(correction.appliedOn)). Elle ne change pas les jours mesurÃ©s par le bracelet ou WHOOP.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par jour, depuis le \\(DayKey.withYear(correction.appliedOn)). Elle ne change pas les jours mesurÃ©s par le bracelet ou WHOOP."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Par jour, depuis le \\(DayKey.withYear(correction.appliedOn)). Elle ne change pas les jours mesurÃ©s par le bracelet ou WHOOP."
+          }
+        }
+      }
+    },
+    "Par mois, de \\(low) Ã  \\(high).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par mois, de \\(low) Ã  \\(high)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Par mois, de \\(low) Ã  \\(high)."
+          }
+        }
+      }
+    },
+    "Par semaine, de \\(low) Ã  \\(high).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par semaine, de \\(low) Ã  \\(high)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Par semaine, de \\(low) Ã  \\(high)."
+          }
+        }
+      }
+    },
+    "Pas": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas"
+          }
+        }
+      }
+    },
+    "Pas assez d'historique": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas assez d'historique"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas assez d'historique"
+          }
+        }
+      }
+    },
+    "Pas assez de mesures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas assez de mesures"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas assez de mesures"
+          }
+        }
+      }
+    },
+    "Pas de données": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de données"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas de données"
+          }
+        }
+      }
+    },
+    "Pas de mesure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas de mesure"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de mesure"
+          }
+        }
+      }
+    },
+    "Pas de mesures ce jour-là": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de mesures ce jour-là"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas de mesures ce jour-là"
+          }
+        }
+      }
+    },
+    "Pas plus de 5 000 g à la fois.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas plus de 5 000 g à la fois."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pas plus de 5 000 g à la fois."
+          }
+        }
+      }
+    },
+    "Pesée supprimée": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesée supprimée"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weigh-in deleted"
+          }
+        }
+      }
+    },
+    "Pesées": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesées"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pesées"
+          }
+        }
+      }
+    },
+    "Petit-déjeuner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petit-déjeuner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Petit-déjeuner"
+          }
+        }
+      }
+    },
+    "Plus bas \\(format(finished.minimum)), plus haut \\(format(finished.maximum)), moyenne \\(format(finished.average)), derniÃ¨re valeur \\(format(stats.last)).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus bas \\(format(finished.minimum)), plus haut \\(format(finished.maximum)), moyenne \\(format(finished.average)), derniÃ¨re valeur \\(format(stats.last))."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Plus bas \\(format(finished.minimum)), plus haut \\(format(finished.maximum)), moyenne \\(format(finished.average)), derniÃ¨re valeur \\(format(stats.last))."
+          }
+        }
+      }
+    },
+    "Plus léger que d'habitude": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus léger que d'habitude"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Plus léger que d'habitude"
+          }
+        }
+      }
+    },
+    "Plusieurs signaux inhabituels": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Plusieurs signaux inhabituels"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs signaux inhabituels"
+          }
+        }
+      }
+    },
+    "Poids": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Poids"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poids"
+          }
+        }
+      }
+    },
+    "Pour dicter, autorise le micro dans les réglages de l'iPhone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour dicter, autorise le micro dans les réglages de l'iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pour dicter, autorise le micro dans les réglages de l'iPhone."
+          }
+        }
+      }
+    },
+    "Pour dicter, autorise le micro et la reconnaissance vocale dans les réglages de l'iPhone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour dicter, autorise le micro et la reconnaissance vocale dans les réglages de l'iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pour dicter, autorise le micro et la reconnaissance vocale dans les réglages de l'iPhone."
+          }
+        }
+      }
+    },
+    "Profil enregistré": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil enregistré"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Profil enregistré"
+          }
+        }
+      }
+    },
+    "Profil enregistré. La correction du calibrage a été retirée.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil enregistré. La correction du calibrage a été retirée."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Profil enregistré. La correction du calibrage a été retirée."
+          }
+        }
+      }
+    },
+    "Protéines": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protéines"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Protéines"
+          }
+        }
+      }
+    },
+    "Protéines, glucides et lipides vont de 0 à 100 g.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protéines, glucides et lipides vont de 0 à 100 g."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Protéines, glucides et lipides vont de 0 à 100 g."
+          }
+        }
+      }
+    },
+    "Repas (carte)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Repas (carte)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repas (carte)"
+          }
+        }
+      }
+    },
+    "Repos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Repos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repos"
+          }
+        }
+      }
+    },
+    "Respiration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Respiration"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiration"
+          }
+        }
+      }
+    },
+    "Reste de la journée": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste de la journée"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Reste de la journée"
+          }
+        }
+      }
+    },
+    "Retirer 5 g de glucides nets": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer 5 g de glucides nets"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer 5 g de glucides nets"
+          }
+        }
+      }
+    },
+    "Retirer 5 g de lipides": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer 5 g de lipides"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer 5 g de lipides"
+          }
+        }
+      }
+    },
+    "Retirer 5 g de protéines": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer 5 g de protéines"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer 5 g de protéines"
+          }
+        }
+      }
+    },
+    "Rien d'inhabituel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rien d'inhabituel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien d'inhabituel"
+          }
+        }
+      }
+    },
+    "Rien n'a pu être lu. Réessaie avec une photo nette, ou saisis les valeurs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n'a pu être lu. Réessaie avec une photo nette, ou saisis les valeurs."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rien n'a pu être lu. Réessaie avec une photo nette, ou saisis les valeurs."
+          }
+        }
+      }
+    },
+    "Rien pour l'instant": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien pour l'instant"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet"
+          }
+        }
+      }
+    },
+    "Récupération": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupération"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupération"
+          }
+        }
+      }
+    },
+    "Régularité de la variabilité cardiaque": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Régularité de la variabilité cardiaque"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Régularité de la variabilité cardiaque"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Semaine": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Semaine"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaine"
+          }
+        }
+      }
+    },
+    "Semaines sans mesure : \\(stats.missing).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Semaines sans mesure : \\(stats.missing)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semaines sans mesure : \\(stats.missing)."
+          }
+        }
+      }
+    },
+    "Serveur": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Serveur"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur"
+          }
+        }
+      }
+    },
+    "Signaux du corps": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Signaux du corps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaux du corps"
+          }
+        }
+      }
+    },
+    "Snacks": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Snacks"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snacks"
+          }
+        }
+      }
+    },
+    "Sommeil": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sommeil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sommeil"
+          }
+        }
+      }
+    },
+    "Sous la cible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sous la cible"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous la cible"
+          }
+        }
+      }
+    },
+    "Souvent debout": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Souvent debout"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souvent debout"
+          }
+        }
+      }
+    },
+    "Sport": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sport"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sport"
+          }
+        }
+      }
+    },
+    "Stable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Stable"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stable"
+          }
+        }
+      }
+    },
+    "Strain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Strain"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strain"
+          }
+        }
+      }
+    },
+    "Suffisant": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Suffisant"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suffisant"
+          }
+        }
+      }
+    },
+    "Sur \\(browse.period.spokenName) : moyenne \\(series.format(average)).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur \\(browse.period.spokenName) : moyenne \\(series.format(average))."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur \\(browse.period.spokenName) : moyenne \\(series.format(average))."
+          }
+        }
+      }
+    },
+    "Sur \\(days) jours : moyenne \\(series.format(finished.average)), de \\(series.format(finished.minimum)) Ã  \\(series.format(finished.maximum)).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur \\(days) jours : moyenne \\(series.format(finished.average)), de \\(series.format(finished.minimum)) Ã  \\(series.format(finished.maximum))."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur \\(days) jours : moyenne \\(series.format(finished.average)), de \\(series.format(finished.minimum)) Ã  \\(series.format(finished.maximum))."
+          }
+        }
+      }
+    },
+    "Sur \\(days) jours, une seule mesure : \\(series.format(stats.last)).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sur \\(days) jours, une seule mesure : \\(series.format(stats.last))."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur \\(days) jours, une seule mesure : \\(series.format(stats.last))."
+          }
+        }
+      }
+    },
+    "Surtout assis": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Surtout assis"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surtout assis"
+          }
+        }
+      }
+    },
+    "Séance enregistrée": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Séance enregistrée"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout saved"
+          }
+        }
+      }
+    },
+    "Ta session a expiré. Reconnecte-toi.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta session a expiré. Reconnecte-toi."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your session expired. Sign in again."
+          }
+        }
+      }
+    },
+    "Ta session est terminée.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta session est terminée."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ta session est terminée."
+          }
+        }
+      }
+    },
+    "Ta session est terminée. Saisis ton mot de passe dans les réglages.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta session est terminée. Saisis ton mot de passe dans les réglages."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ta session est terminée. Saisis ton mot de passe dans les réglages."
+          }
+        }
+      }
+    },
+    "Ta voix est envoyée à Apple pour être transcrite.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta voix est envoyée à Apple pour être transcrite."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ta voix est envoyée à Apple pour être transcrite."
+          }
+        }
+      }
+    },
+    "Ta voix est envoyée à ton serveur, puis à Gemini (Google) par OpenRouter, sans être conservée.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta voix est envoyée à ton serveur, puis à Gemini (Google) par OpenRouter, sans être conservée."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ta voix est envoyée à ton serveur, puis à Gemini (Google) par OpenRouter, sans être conservée."
+          }
+        }
+      }
+    },
+    "Température": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Température"
+          }
+        }
+      }
+    },
+    "Température, respiration et cœur comparés à ta normale. Oxygène signalé sous 95 %.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température, respiration et cœur comparés à ta normale. Oxygène signalé sous 95 %."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Température, respiration et cœur comparés à ta normale. Oxygène signalé sous 95 %."
+          }
+        }
+      }
+    },
+    "Ton effort moyen des 7 derniers jours comparé à celui des 28 derniers. 1 veut dire comme d'habitude. Nom technique : ACWR.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton effort moyen des 7 derniers jours comparé à celui des 28 derniers. 1 veut dire comme d'habitude. Nom technique : ACWR."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ton effort moyen des 7 derniers jours comparé à celui des 28 derniers. 1 veut dire comme d'habitude. Nom technique : ACWR."
+          }
+        }
+      }
+    },
+    "Ton poids varie trop pour conclure : le rÃ©sultat serait Ã  \\(CalibrationFigure.text(margin)) prÃ¨s. PÃ¨se-toi le matin, dans les mÃªmes conditions, et reviens dans quelques jours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton poids varie trop pour conclure : le rÃ©sultat serait Ã  \\(CalibrationFigure.text(margin)) prÃ¨s. PÃ¨se-toi le matin, dans les mÃªmes conditions, et reviens dans quelques jours."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ton poids varie trop pour conclure : le rÃ©sultat serait Ã  \\(CalibrationFigure.text(margin)) prÃ¨s. PÃ¨se-toi le matin, dans les mÃªmes conditions, et reviens dans quelques jours."
+          }
+        }
+      }
+    },
+    "Ton serveur ne sait pas encore écouter. Touche le micro : la dictée d'Apple prend le relais.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton serveur ne sait pas encore écouter. Touche le micro : la dictée d'Apple prend le relais."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ton serveur ne sait pas encore écouter. Touche le micro : la dictée d'Apple prend le relais."
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Total"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "Travail physique": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Travail physique"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travail physique"
+          }
+        }
+      }
+    },
+    "Très court": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Très court"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Très court"
+          }
+        }
+      }
+    },
+    "Un indice calculé à partir de ta VFC des 7 derniers jours. Moins de 8 % est stable. Nom technique : coefficient de variation.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un indice calculé à partir de ta VFC des 7 derniers jours. Moins de 8 % est stable. Nom technique : coefficient de variation."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un indice calculé à partir de ta VFC des 7 derniers jours. Moins de 8 % est stable. Nom technique : coefficient de variation."
+          }
+        }
+      }
+    },
+    "Un signal inhabituel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Un signal inhabituel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un signal inhabituel"
+          }
+        }
+      }
+    },
+    "Une portion a besoin d'un nom et d'un poids.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Une portion a besoin d'un nom et d'un poids."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une portion a besoin d'un nom et d'un poids."
+          }
+        }
+      }
+    },
+    "VFC": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "VFC"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VFC"
+          }
+        }
+      }
+    },
+    "Valeurs pour 100 g": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Valeurs pour 100 g"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs pour 100 g"
+          }
+        }
+      }
+    },
+    "Valeurs pour 100 ml": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Valeurs pour 100 ml"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs pour 100 ml"
+          }
+        }
+      }
+    },
+    "Vente, enseignement": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vente, enseignement"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vente, enseignement"
+          }
+        }
+      }
+    },
+    "Vie quotidienne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vie quotidienne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie quotidienne"
+          }
+        }
+      }
+    },
+    "Vérifie les valeurs avant d'enregistrer.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifie les valeurs avant d'enregistrer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vérifie les valeurs avant d'enregistrer."
+          }
+        }
+      }
+    },
+    "Weight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight"
+          }
+        }
+      }
+    },
+    "Weight (kg)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Weight (kg)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight (kg)"
+          }
+        }
+      }
+    },
+    "Zone \\(zone.id)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zone \\(zone.id)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zone \\(zone.id)"
+          }
+        }
+      }
+    },
+    "\\(1) an": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(1) an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(1) an"
+          }
+        }
+      }
+    },
+    "\\(14) j": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(14) j"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(14) j"
+          }
+        }
+      }
+    },
+    "\\(14) jours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(14) jours"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(14) jours"
+          }
+        }
+      }
+    },
+    "\\(3) m": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(3) m"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(3) m"
+          }
+        }
+      }
+    },
+    "\\(3) mois": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(3) mois"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(3) mois"
+          }
+        }
+      }
+    },
+    "\\(30) j": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(30) j"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(30) j"
+          }
+        }
+      }
+    },
+    "\\(30) jours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(30) jours"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(30) jours"
+          }
+        }
+      }
+    },
+    "\\(6) m": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(6) m"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(6) m"
+          }
+        }
+      }
+    },
+    "\\(6) mois": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(6) mois"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(6) mois"
+          }
+        }
+      }
+    },
+    "\\(7) j": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(7) j"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(7) j"
+          }
+        }
+      }
+    },
+    "\\(7) jours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(7) jours"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(7) jours"
+          }
+        }
+      }
+    },
+    "\\(DayKey.long(shown.date)) : \\(series.text(shown.value))": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(DayKey.long(shown.date)) : \\(series.text(shown.value))"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(DayKey.long(shown.date)) : \\(series.text(shown.value))"
+          }
+        }
+      }
+    },
+    "\\(NutritionFigure.text(-left)) kcal au-dessus": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(NutritionFigure.text(-left)) kcal au-dessus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(NutritionFigure.text(-left)) kcal au-dessus"
+          }
+        }
+      }
+    },
+    "\\(NutritionFigure.text(grams)) sur \\(rounded(target)) g": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(NutritionFigure.text(grams)) sur \\(rounded(target)) g"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(NutritionFigure.text(grams)) sur \\(rounded(target)) g"
+          }
+        }
+      }
+    },
+    "\\(NutritionFigure.text(grams)) sur \\(target) g": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(NutritionFigure.text(grams)) sur \\(target) g"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(NutritionFigure.text(grams)) sur \\(target) g"
+          }
+        }
+      }
+    },
+    "\\(NutritionFigure.text(left)) kcal restantes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(NutritionFigure.text(left)) kcal restantes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(NutritionFigure.text(left)) kcal restantes"
+          }
+        }
+      }
+    },
+    "\\(VitalsTile.calories.format(score.kilojoules / 4.184)) kcal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(VitalsTile.calories.format(score.kilojoules / 4.184)) kcal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(VitalsTile.calories.format(score.kilojoules / 4.184)) kcal"
+          }
+        }
+      }
+    },
+    "\\(addedCount) aliments ajoutÃ©s": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(addedCount) aliments ajoutÃ©s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(addedCount) aliments ajoutÃ©s"
+          }
+        }
+      }
+    },
+    "\\(days.count) derniers jours : \\(list)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(days.count) derniers jours : \\(list)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(days.count) derniers jours : \\(list)"
+          }
+        }
+      }
+    },
+    "\\(days.count) derniÃ¨res nuits : \\(list)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(days.count) derniÃ¨res nuits : \\(list)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(days.count) derniÃ¨res nuits : \\(list)"
+          }
+        }
+      }
+    },
+    "\\(excess) g au-dessus": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(excess) g au-dessus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(excess) g au-dessus"
+          }
+        }
+      }
+    },
+    "\\(figure) en moyenne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(figure) en moyenne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(figure) en moyenne"
+          }
+        }
+      }
+    },
+    "\\(figure) par jour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(figure) par jour"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(figure) par jour"
+          }
+        }
+      }
+    },
+    "\\(grouping.name(points[$0].date)) : \\(series.barText(of: points[$0].value, grouping))": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(grouping.name(points[$0].date)) : \\(series.barText(of: points[$0].value, grouping))"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(grouping.name(points[$0].date)) : \\(series.barText(of: points[$0].value, grouping))"
+          }
+        }
+      }
+    },
+    "\\(name) : \\(shown) sur \\(need)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(name) : \\(shown) sur \\(need)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(name) : \\(shown) sur \\(need)"
+          }
+        }
+      }
+    },
+    "\\(quantityText), estimÃ©": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(quantityText), estimÃ©"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(quantityText), estimÃ©"
+          }
+        }
+      }
+    },
+    "\\(reps) rÃ©pÃ©titions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(reps) rÃ©pÃ©titions"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(reps) rÃ©pÃ©titions"
+          }
+        }
+      }
+    },
+    "\\(series.title), \\(day) : \\(text), \\($0.word).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(series.title), \\(day) : \\(text), \\($0.word)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(series.title), \\(day) : \\(text), \\($0.word)."
+          }
+        }
+      }
+    },
+    "\\(series.title), \\(day) : \\(text).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(series.title), \\(day) : \\(text)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(series.title), \\(day) : \\(text)."
+          }
+        }
+      }
+    },
+    "\\(series.title), \\(day) : pas de mesure.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(series.title), \\(day) : pas de mesure."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(series.title), \\(day) : pas de mesure."
+          }
+        }
+      }
+    },
+    "\\(series.title), \\(name) : \\(window.series.barText(of: value)).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(series.title), \\(name) : \\(window.series.barText(of: value))."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(series.title), \\(name) : \\(window.series.barText(of: value))."
+          }
+        }
+      }
+    },
+    "\\(series.title), \\(name) : pas de mesure.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(series.title), \\(name) : pas de mesure."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(series.title), \\(name) : pas de mesure."
+          }
+        }
+      }
+    },
+    "\\(sets) sÃ©ries": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\\(sets) sÃ©ries"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "\\(sets) sÃ©ries"
+          }
+        }
+      }
+    },
+    "de protéines": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de protéines"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "de protéines"
+          }
+        }
+      }
+    },
+    "en moyenne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "en moyenne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en moyenne"
+          }
+        }
+      }
+    },
+    "kcal au-dessus": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal au-dessus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal au-dessus"
+          }
+        }
+      }
+    },
+    "kcal dépensées": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal dépensées"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal dépensées"
+          }
+        }
+      }
+    },
+    "kcal par jour, en moyenne": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal par jour, en moyenne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal par jour, en moyenne"
+          }
+        }
+      }
+    },
+    "kcal restantes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal restantes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal restantes"
+          }
+        }
+      }
+    },
+    "kcal, estimées": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal, estimées"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal, estimées"
+          }
+        }
+      }
+    },
+    "kcal, estimées. Le repos est compté jusqu'à maintenant.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal, estimées. Le repos est compté jusqu'à maintenant."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal, estimées. Le repos est compté jusqu'à maintenant."
+          }
+        }
+      }
+    },
+    "kcal, mesurées": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal, mesurées"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal, mesurées"
+          }
+        }
+      }
+    },
+    "kcal. Donnée d'exemple": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal. Donnée d'exemple"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal. Donnée d'exemple"
+          }
+        }
+      }
+    },
+    "kcal. Mesure incomplète": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal. Mesure incomplète"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "kcal. Mesure incomplète"
+          }
+        }
+      }
+    },
+    "sexe non précisé": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sexe non précisé"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "sexe non précisé"
+          }
+        }
+      }
+    },
+    "sur \\($0.appFormatted(decimals: 0)) g de protÃ©ines": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sur \\($0.appFormatted(decimals: 0)) g de protÃ©ines"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "sur \\($0.appFormatted(decimals: 0)) g de protÃ©ines"
+          }
+        }
+      }
+    },
+    "Énergie dépensée": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Énergie dépensée"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Énergie dépensée"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

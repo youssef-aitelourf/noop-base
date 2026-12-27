@@ -55,10 +55,10 @@ struct FoodForm: View {
 
     private var accountMessage: String? {
         if !nutrition.isConnected {
-            return String(localized: "Connecte-toi à ton compte Noop dans les réglages.")
+            return nutritionText( "Connecte-toi à ton compte Noop dans les réglages.")
         }
         if nutrition.needsPassword {
-            return String(localized: "Ta session est terminée. Saisis ton mot de passe dans les réglages.")
+            return nutritionText( "Ta session est terminée. Saisis ton mot de passe dans les réglages.")
         }
         return nil
     }

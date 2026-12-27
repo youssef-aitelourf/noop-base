@@ -99,9 +99,9 @@ struct EnergyCalibrationView: View {
             nextStep(counts)
             SettingsNote("Seuls les 28 derniers jours comptent, sans aujourd'hui. Un jour sans pas reçus ou avec trop peu de calories notées n'est pas compté.")
         case .tooVariable(let margin):
-            card(String(localized: "Ton poids varie trop pour conclure : le résultat serait à \(CalibrationFigure.text(margin)) près. Pèse-toi le matin, dans les mêmes conditions, et reviens dans quelques jours."))
+            card(nutritionText( "Ton poids varie trop pour conclure : le résultat serait à \(CalibrationFigure.text(margin)) près. Pèse-toi le matin, dans les mêmes conditions, et reviens dans quelques jours."))
         case .implausible(let measured, let estimate):
-            card(String(localized: "Le résultat n'est pas crédible : \(CalibrationFigure.text(measured)) par jour d'après tes repas et ton poids, contre \(CalibrationFigure.text(estimate)) calculées. Des repas manquent sûrement, ou ton profil n'est pas exact."))
+            card(nutritionText( "Le résultat n'est pas crédible : \(CalibrationFigure.text(measured)) par jour d'après tes repas et ton poids, contre \(CalibrationFigure.text(estimate)) calculées. Des repas manquent sûrement, ou ton profil n'est pas exact."))
         case .ready(let proposal):
             ready(proposal)
         }
@@ -110,9 +110,9 @@ struct EnergyCalibrationView: View {
     private func applied(_ correction: EnergyCorrection) -> some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
             DetailRow(
-                name: String(localized: "Correction appliquée"),
+                name: nutritionText( "Correction appliquée"),
                 value: CalibrationFigure.signed(correction.kilocaloriesPerDay),
-                explanation: String(localized: "Par jour, depuis le \(DayKey.withYear(correction.appliedOn)). Elle ne change pas les jours mesurés par le bracelet ou WHOOP.")
+                explanation: nutritionText( "Par jour, depuis le \(DayKey.withYear(correction.appliedOn)). Elle ne change pas les jours mesurés par le bracelet ou WHOOP.")
             )
             SettingsButton(title: "Retirer la correction") { appState.removeCalibration() }
         }
@@ -131,8 +131,8 @@ struct EnergyCalibrationView: View {
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(NoopTheme.textPrimary)
                 .monospacedDigit()
-            DetailRow(name: String(localized: "Calcul de Noop"), value: CalibrationFigure.text(proposal.estimate))
-            DetailRow(name: String(localized: "Correction"), value: CalibrationFigure.signed(proposal.correction))
+            DetailRow(name: nutritionText( "Calcul de Noop"), value: CalibrationFigure.text(proposal.estimate))
+            DetailRow(name: nutritionText( "Correction"), value: CalibrationFigure.signed(proposal.correction))
             if !isApplied {
                 SettingsButton(title: "Appliquer la correction", isProminent: true) {
                     appState.applyCalibration(proposal.correction)
@@ -151,9 +151,9 @@ struct EnergyCalibrationView: View {
 
     private func progress(weighIns: Int, span: Int, foodDays: Int, foodDaysNeeded: Int) -> some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.m) {
-            row(String(localized: "Pesées"), have: weighIns, need: EnergyCalibration.weighInsNeeded)
-            row(String(localized: "Jours entre les pesées"), have: span, need: EnergyCalibration.weighInSpanNeeded)
-            row(String(localized: "Jours de repas notés"), have: foodDays, need: foodDaysNeeded)
+            row(nutritionText( "Pesées"), have: weighIns, need: EnergyCalibration.weighInsNeeded)
+            row(nutritionText( "Jours entre les pesées"), have: span, need: EnergyCalibration.weighInSpanNeeded)
+            row(nutritionText( "Jours de repas notés"), have: foodDays, need: foodDaysNeeded)
         }
         .noopCard()
     }
@@ -166,7 +166,7 @@ struct EnergyCalibrationView: View {
                 .accessibilityHidden(true)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(String(localized: "\(name) : \(shown) sur \(need)"))
+        .accessibilityLabel(nutritionText( "\(name) : \(shown) sur \(need)"))
     }
 
     @ViewBuilder

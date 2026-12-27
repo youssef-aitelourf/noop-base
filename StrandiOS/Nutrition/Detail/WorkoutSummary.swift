@@ -13,12 +13,12 @@ struct WorkoutSummary: View {
                 .accessibilityAddTraits(.isHeader)
             if let score = workout.score {
                 DetailRow(name: VitalsMetric.strain.title, value: VitalsMetric.strain.format(score.strain))
-                DetailRow(name: String(localized: "Fréquence cardiaque moyenne"),
+                DetailRow(name: nutritionText( "Fréquence cardiaque moyenne"),
                           value: VitalsTile.rhr.format(Double(score.averageHeartRate)))
-                DetailRow(name: String(localized: "Fréquence cardiaque maximale"),
+                DetailRow(name: nutritionText( "Fréquence cardiaque maximale"),
                           value: VitalsTile.rhr.format(Double(score.maxHeartRate)))
-                DetailRow(name: String(localized: "Énergie dépensée"),
-                          value: String(localized: "\(VitalsTile.calories.format(score.kilojoules / 4.184)) kcal"))
+                DetailRow(name: nutritionText( "Énergie dépensée"),
+                          value: nutritionText( "\(VitalsTile.calories.format(score.kilojoules / 4.184)) kcal"))
                 HeartRateZones(durations: score.zoneDurations)
             } else {
                 DetailNote("Score en attente.")
@@ -54,7 +54,7 @@ private struct HeartRateZones: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: NoopTheme.Space.xs) {
                 ForEach(zones) { zone in
                     LegendItem(
-                        name: String(localized: "Zone \(zone.id)"),
+                        name: nutritionText( "Zone \(zone.id)"),
                         value: NoopTheme.formatDuration(milli: zone.milli),
                         color: zone.color
                     )

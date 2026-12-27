@@ -16,7 +16,7 @@ struct PeriodHeader: View {
                 .foregroundStyle(NoopTheme.textSecondary)
             if let average {
                 HeroFigure(text: series.format(average))
-                Text(verbatim: note ?? String(localized: "en moyenne"))
+                Text(verbatim: note ?? nutritionText( "en moyenne"))
                     .font(.body)
                     .foregroundStyle(NoopTheme.textSecondary)
             } else {

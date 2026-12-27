@@ -188,11 +188,11 @@ struct NutritionView: View {
     @ViewBuilder
     private func notice(for date: String) -> some View {
         if nutrition.needsPassword {
-            NutritionNotice(text: String(localized: "Ta session est terminée."), action: LocalizedStringKey("Se connecter")) {
+            NutritionNotice(text: nutritionText( "Ta session est terminée."), action: LocalizedStringKey("Se connecter")) {
                 showAccount = true
             }
         } else if nutrition.isOffline {
-            NutritionNotice(text: String(localized: "Hors ligne"), action: "Réessayer") {
+            NutritionNotice(text: nutritionText( "Hors ligne"), action: "Réessayer") {
                 Task { await load() }
             }
         } else if let message = failures[date] {

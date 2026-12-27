@@ -107,17 +107,17 @@ struct MacroGoalRow: View {
 
     private var addLabel: String {
         switch macro {
-        case .protein: String(localized: "Ajouter 5 g de protéines")
-        case .netCarbs: String(localized: "Ajouter 5 g de glucides nets")
-        case .fat: String(localized: "Ajouter 5 g de lipides")
+        case .protein: nutritionText( "Ajouter 5 g de protéines")
+        case .netCarbs: nutritionText( "Ajouter 5 g de glucides nets")
+        case .fat: nutritionText( "Ajouter 5 g de lipides")
         }
     }
 
     private var removeLabel: String {
         switch macro {
-        case .protein: String(localized: "Retirer 5 g de protéines")
-        case .netCarbs: String(localized: "Retirer 5 g de glucides nets")
-        case .fat: String(localized: "Retirer 5 g de lipides")
+        case .protein: nutritionText( "Retirer 5 g de protéines")
+        case .netCarbs: nutritionText( "Retirer 5 g de glucides nets")
+        case .fat: nutritionText( "Retirer 5 g de lipides")
         }
     }
 

@@ -21,8 +21,8 @@ struct BarSummary: View {
                 Hairline()
                 DetailRow(
                     name: series.summed
-                        ? String(localized: "Jours avec une séance")
-                        : String(localized: "Jours mesurés"),
+                        ? nutritionText( "Jours avec une séance")
+                        : nutritionText( "Jours mesurés"),
                     value: bar.measuredDays.formatted(.number.locale(AppLocale.current))
                 )
                 Button("Voir jour par jour", action: showDays)
@@ -34,7 +34,7 @@ struct BarSummary: View {
     }
 
     private var name: String {
-        if window.series.summed { return String(localized: "Total") }
-        return window.series.averagesPerDay ? String(localized: "Moyenne par jour") : String(localized: "Moyenne")
+        if window.series.summed { return nutritionText( "Total") }
+        return window.series.averagesPerDay ? nutritionText( "Moyenne par jour") : nutritionText( "Moyenne")
     }
 }

@@ -12,7 +12,7 @@ struct SetupGoalsStep: View {
             SettingsNote("Règle tes grammes par jour, les calories suivent. Tu pourras les changer dans les Réglages.")
             MacroGoalEditor(targets: $targets)
             if targets.kcal <= 0 {
-                FormMessage(text: String(localized: "Choisis au moins quelques grammes."))
+                FormMessage(text: nutritionText( "Choisis au moins quelques grammes."))
             }
             if let errorText {
                 FormMessage(text: errorText)

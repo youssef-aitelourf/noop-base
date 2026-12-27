@@ -89,9 +89,9 @@ struct MacroRows: View {
 
     private func spoken(_ grams: Double, of target: Double?, excess: String?) -> String {
         guard let target else { return grams.gramsText }
-        let figures = String(localized: "\(NutritionFigure.text(grams)) sur \(rounded(target)) g")
+        let figures = nutritionText( "\(NutritionFigure.text(grams)) sur \(rounded(target)) g")
         guard let excess else { return figures }
-        return "\(figures), \(String(localized: "\(excess) g au-dessus"))"
+        return "\(figures), \(nutritionText( "\(excess) g au-dessus"))"
     }
 
     private func rounded(_ value: Double) -> String {

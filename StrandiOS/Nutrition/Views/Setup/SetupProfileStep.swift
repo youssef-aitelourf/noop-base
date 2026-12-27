@@ -36,7 +36,7 @@ struct SetupProfileStep: View {
         isSending = true
         errorText = nil
         if appState.setDayActivity(draft.activity) {
-            appState.showStatus(String(localized: "La correction du calibrage a été retirée."))
+            appState.showStatus(nutritionText( "La correction du calibrage a été retirée."))
         }
         Task {
             defer { isSending = false }

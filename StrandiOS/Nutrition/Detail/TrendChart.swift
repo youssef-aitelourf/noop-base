@@ -192,7 +192,7 @@ private struct PeriodChart: View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.xs) {
             if let shown {
                 Text(verbatim: grouping == .day
-                    ? String(localized: "\(DayKey.long(shown.date)) : \(series.text(shown.value))")
+                    ? nutritionText( "\(DayKey.long(shown.date)) : \(series.text(shown.value))")
                     : "\(grouping.name(shown.date)) · \(series.barText(of: shown.value))")
                     .font(.subheadline.weight(.semibold))
                     .monospacedDigit()
@@ -331,7 +331,7 @@ struct DaySteps: ViewModifier {
             let index = points.firstIndex { $0.date == selection.wrappedValue }
             content
                 .accessibilityValue(index.map {
-                    String(localized: "\(grouping.name(points[$0].date)) : \(series.barText(of: points[$0].value, grouping))")
+                    nutritionText( "\(grouping.name(points[$0].date)) : \(series.barText(of: points[$0].value, grouping))")
                 } ?? "")
                 .accessibilityAdjustableAction { direction in
                     guard let index else { return }
@@ -361,7 +361,7 @@ struct NutritionTrendChartDescriptor: AXChartDescriptorRepresentable {
         let finished = PeriodStats(points, unfinished: series.unfinishedDay)
         var summary: String?
         if let stats, let finished {
-            summary = String(localized: "Plus bas \(format(finished.minimum)), plus haut \(format(finished.maximum)), moyenne \(format(finished.average)), dernière valeur \(format(stats.last)).")
+            summary = nutritionText( "Plus bas \(format(finished.minimum)), plus haut \(format(finished.maximum)), moyenne \(format(finished.average)), dernière valeur \(format(stats.last)).")
         }
         return AXChartDescriptor(
             title: series.title,

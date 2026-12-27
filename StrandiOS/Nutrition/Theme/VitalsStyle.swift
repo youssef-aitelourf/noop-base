@@ -17,9 +17,9 @@ extension Double {
 extension VitalsMetric {
     var title: String {
         switch self {
-        case .recovery: String(localized: "Récupération")
-        case .strain: String(localized: "Strain")
-        case .sleep: String(localized: "Sommeil")
+        case .recovery: nutritionText( "Récupération")
+        case .strain: nutritionText( "Strain")
+        case .sleep: nutritionText( "Sommeil")
         }
     }
 
@@ -43,14 +43,14 @@ extension VitalsMetric {
 extension VitalsTile {
     var title: String {
         switch self {
-        case .calories: String(localized: "kcal dépensées")
-        case .steps: String(localized: "Pas")
-        case .skinTemp: String(localized: "Température")
-        case .weight: String(localized: "Poids")
-        case .hrv: String(localized: "VFC")
-        case .rhr: String(localized: "FC au repos")
-        case .spo2: String(localized: "Oxygène du sang")
-        case .respiratory: String(localized: "Respiration")
+        case .calories: nutritionText( "kcal dépensées")
+        case .steps: nutritionText( "Pas")
+        case .skinTemp: nutritionText( "Température")
+        case .weight: nutritionText( "Poids")
+        case .hrv: nutritionText( "VFC")
+        case .rhr: nutritionText( "FC au repos")
+        case .spo2: nutritionText( "Oxygène du sang")
+        case .respiratory: nutritionText( "Respiration")
         }
     }
 

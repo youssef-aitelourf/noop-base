@@ -22,21 +22,21 @@ struct LoadVigilanceSection: View {
         let ratio = historyDays > 7 && (context.chronicLoad28d ?? 0) > 0.1 ? context.acwr : nil
         let status: (String, Color)? = ratio.map { ratio in
             if ratio > 1.5 {
-                (String(localized: "Hausse brusque de l'effort"), NoopTheme.recoveryRed)
+                (nutritionText( "Hausse brusque de l'effort"), NoopTheme.recoveryRed)
             } else if ratio > 1.3 {
-                (String(localized: "Effort en hausse"), NoopTheme.recoveryYellow)
+                (nutritionText( "Effort en hausse"), NoopTheme.recoveryYellow)
             } else if ratio >= 0.8 {
-                (String(localized: "Effort équilibré"), NoopTheme.recoveryGreen)
+                (nutritionText( "Effort équilibré"), NoopTheme.recoveryGreen)
             } else {
-                (String(localized: "Plus léger que d'habitude"), NoopTheme.recoveryYellow)
+                (nutritionText( "Plus léger que d'habitude"), NoopTheme.recoveryYellow)
             }
         }
         return DetailRow(
-            name: String(localized: "Charge récente"),
+            name: nutritionText( "Charge récente"),
             value: ratio?.appFormatted(decimals: 2) ?? "–",
-            remark: status?.0 ?? String(localized: "Pas assez d'historique"),
+            remark: status?.0 ?? nutritionText( "Pas assez d'historique"),
             remarkColor: status?.1 ?? NoopTheme.textSecondary,
-            explanation: String(localized: "Ton effort moyen des 7 derniers jours comparé à celui des 28 derniers. 1 veut dire comme d'habitude. Nom technique : ACWR.")
+            explanation: nutritionText( "Ton effort moyen des 7 derniers jours comparé à celui des 28 derniers. 1 veut dire comme d'habitude. Nom technique : ACWR.")
         )
     }
 
@@ -44,13 +44,13 @@ struct LoadVigilanceSection: View {
         let variation = context.hrvCV7dPct
         let stable = variation.map { $0 < 8 }
         return DetailRow(
-            name: String(localized: "Régularité de la variabilité cardiaque"),
+            name: nutritionText( "Régularité de la variabilité cardiaque"),
             value: variation.map { "\($0.appFormatted(decimals: 1))\u{00A0}%" } ?? "–",
-            remark: stable.map { $0 ? String(localized: "Stable") : String(localized: "Instable") }
-                ?? String(localized: "Pas assez de mesures"),
+            remark: stable.map { $0 ? nutritionText( "Stable") : nutritionText( "Instable") }
+                ?? nutritionText( "Pas assez de mesures"),
             remarkColor: stable.map { $0 ? NoopTheme.recoveryGreen : NoopTheme.recoveryYellow }
                 ?? NoopTheme.textSecondary,
-            explanation: String(localized: "Un indice calculé à partir de ta VFC des 7 derniers jours. Moins de 8 % est stable. Nom technique : coefficient de variation.")
+            explanation: nutritionText( "Un indice calculé à partir de ta VFC des 7 derniers jours. Moins de 8 % est stable. Nom technique : coefficient de variation.")
         )
     }
 
@@ -59,22 +59,22 @@ struct LoadVigilanceSection: View {
         let measured = context.recoveryScore != nil || context.respiratoryRateRpm != nil
             || context.skinTempCelsius != nil || context.spo2Pct != nil
         let status: (String, Color) = if !measured {
-            (String(localized: "Pas de mesures ce jour-là"), NoopTheme.textSecondary)
+            (nutritionText( "Pas de mesures ce jour-là"), NoopTheme.textSecondary)
         } else {
             // Nil only without measures, which the branch above covers.
             switch context.illnessRiskLevel ?? .low {
-            case .low: (String(localized: "Rien d'inhabituel"), NoopTheme.recoveryGreen)
-            case .moderate: (String(localized: "Un signal inhabituel"), NoopTheme.recoveryYellow)
-            case .elevated: (String(localized: "Plusieurs signaux inhabituels"), NoopTheme.recoveryRed)
+            case .low: (nutritionText( "Rien d'inhabituel"), NoopTheme.recoveryGreen)
+            case .moderate: (nutritionText( "Un signal inhabituel"), NoopTheme.recoveryYellow)
+            case .elevated: (nutritionText( "Plusieurs signaux inhabituels"), NoopTheme.recoveryRed)
             }
         }
         return VStack(alignment: .leading, spacing: NoopTheme.Space.xxs) {
             DetailRow(
-                name: String(localized: "Signaux du corps"),
+                name: nutritionText( "Signaux du corps"),
                 value: measured ? "\(context.illnessTriggers.count)" : "–",
                 remark: status.0,
                 remarkColor: status.1,
-                explanation: String(localized: "Température, respiration et cœur comparés à ta normale. Oxygène signalé sous 95 %.")
+                explanation: nutritionText( "Température, respiration et cœur comparés à ta normale. Oxygène signalé sous 95 %.")
             )
             ForEach(context.illnessTriggers, id: \.self) { trigger in
                 Text(verbatim: "• \(trigger)")

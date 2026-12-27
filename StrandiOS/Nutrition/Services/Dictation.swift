@@ -18,18 +18,18 @@ final class Dictation {
 
         var message: String {
             switch self {
-            case .denied: String(localized: "Pour dicter, autorise le micro et la reconnaissance vocale dans les réglages de l'iPhone.")
-            case .unavailable: String(localized: "La dictée n'est pas disponible pour le moment. Tu peux écrire ta phrase.")
-            case .noMicrophone: String(localized: "Aucun micro disponible. Tu peux écrire ta phrase.")
-            case .interrupted: String(localized: "La dictée a été interrompue. Touche le micro pour reprendre.")
-            case .nothingHeard: String(localized: "Je n'ai rien entendu. Touche le micro pour réessayer.")
-            case .failed: String(localized: "La dictée s'est arrêtée. Réessaie.")
-            case .microphoneDenied: String(localized: "Pour dicter, autorise le micro dans les réglages de l'iPhone.")
-            case .serverTooOld: String(localized: "Ton serveur ne sait pas encore écouter. Touche le micro : la dictée d'Apple prend le relais.")
-            case .voiceOff: String(localized: "La voix n'est pas activée sur ton serveur. Touche le micro : la dictée d'Apple prend le relais.")
-            case .offline: String(localized: "Envoi impossible. Vérifie ta connexion, puis réessaie.")
-            case .quota: String(localized: "Limite de voix atteinte pour aujourd'hui. Tu peux écrire ta phrase.")
-            case .noAnswer: String(localized: "La transcription n'a pas marché. Réessaie.")
+            case .denied: nutritionText( "Pour dicter, autorise le micro et la reconnaissance vocale dans les réglages de l'iPhone.")
+            case .unavailable: nutritionText( "La dictée n'est pas disponible pour le moment. Tu peux écrire ta phrase.")
+            case .noMicrophone: nutritionText( "Aucun micro disponible. Tu peux écrire ta phrase.")
+            case .interrupted: nutritionText( "La dictée a été interrompue. Touche le micro pour reprendre.")
+            case .nothingHeard: nutritionText( "Je n'ai rien entendu. Touche le micro pour réessayer.")
+            case .failed: nutritionText( "La dictée s'est arrêtée. Réessaie.")
+            case .microphoneDenied: nutritionText( "Pour dicter, autorise le micro dans les réglages de l'iPhone.")
+            case .serverTooOld: nutritionText( "Ton serveur ne sait pas encore écouter. Touche le micro : la dictée d'Apple prend le relais.")
+            case .voiceOff: nutritionText( "La voix n'est pas activée sur ton serveur. Touche le micro : la dictée d'Apple prend le relais.")
+            case .offline: nutritionText( "Envoi impossible. Vérifie ta connexion, puis réessaie.")
+            case .quota: nutritionText( "Limite de voix atteinte pour aujourd'hui. Tu peux écrire ta phrase.")
+            case .noAnswer: nutritionText( "La transcription n'a pas marché. Réessaie.")
             case .refused(let message): message
             }
         }
@@ -41,8 +41,8 @@ final class Dictation {
 
         var message: String {
             switch self {
-            case .apple: String(localized: "Ta voix est envoyée à Apple pour être transcrite.")
-            case .server: String(localized: "Ta voix est envoyée à ton serveur, puis à Gemini (Google) par OpenRouter, sans être conservée.")
+            case .apple: nutritionText( "Ta voix est envoyée à Apple pour être transcrite.")
+            case .server: nutritionText( "Ta voix est envoyée à ton serveur, puis à Gemini (Google) par OpenRouter, sans être conservée.")
             }
         }
 

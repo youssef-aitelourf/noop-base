@@ -3,9 +3,9 @@ import NoopCore
 extension HomeCard {
     var title: String {
         switch self {
-        case .meals: String(localized: "Repas (carte)", defaultValue: "Repas")
-        case .macros: String(localized: "Macros")
-        case .calories: String(localized: "Calories dépensées")
+        case .meals: nutritionText("Meals")
+        case .macros: nutritionText( "Macros")
+        case .calories: nutritionText( "Calories dépensées")
         default: rawValue.capitalized
         }
     }
