@@ -3,7 +3,7 @@ import NoopCloud
 import NoopCore
 
 /// Minimal read surface nutrition screens need, backed by on-device NOOP data and the signed-in server.
-/// Milestone 2 ports UI from the published app onto this protocol instead of `AppState`.
+/// Milestone 2 ports UI from the published app onto this protocol instead of `NoopNutritionAppState`.
 @MainActor
 protocol NoopNutritionHost: AnyObject {
   var statusMessage: String? { get }

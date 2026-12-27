@@ -78,6 +78,7 @@ final class AccountStore {
         credentials = new
         account = nil
         sessionEnded = false
+        NotificationCenter.default.post(name: .noopAccountSessionChanged, object: nil)
     }
 
     private func forget() {
@@ -85,6 +86,7 @@ final class AccountStore {
         credentials = nil
         account = nil
         sessionEnded = false
+        NotificationCenter.default.post(name: .noopAccountSessionChanged, object: nil)
     }
 
     // MARK: Account
@@ -112,7 +114,10 @@ final class AccountStore {
         do {
             return try await call(client)
         } catch CloudError.unauthorized {
-            if credentials?.session.token == token { sessionEnded = true }
+            if credentials?.session.token == token {
+                sessionEnded = true
+                NotificationCenter.default.post(name: .noopAccountSessionChanged, object: nil)
+            }
             throw CloudError.unauthorized(nil)
         }
     }
@@ -167,4 +172,8 @@ enum DeviceModel {
         let machine: String = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? hardware
         return names[machine] ?? UIDevice.current.model
     }
+}
+
+extension Notification.Name {
+    static let noopAccountSessionChanged = Notification.Name("noop.account.sessionChanged")
 }

@@ -131,6 +131,11 @@ public enum HealthKitSyncLogic {
         "noop-weight-\(date)"
     }
 
+    /// Apple Health samples NOOP wrote itself carry these sync identifiers and must not be read back as imports.
+    public static func isNoopAuthoredSyncIdentifier(_ value: String) -> Bool {
+        value.hasPrefix("noop-entry-") || value.hasPrefix("noop-weight-")
+    }
+
     /// Merges weights read from HealthKit into Noop's local weights.
     /// Days already logged in Noop keep their local value; missing days are filled from HealthKit.
     /// Days in `removed` were deleted in Noop and stay empty.

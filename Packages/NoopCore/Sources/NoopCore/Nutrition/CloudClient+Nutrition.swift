@@ -17,7 +17,7 @@ public enum NoopServerError: LocalizedError, Equatable, Sendable {
         }
     }
 
-    init(_ error: CloudError) {
+    public init(_ error: CloudError) {
         switch error {
         case .invalidAddress: self = .invalidAddress
         case .offline: self = .offline

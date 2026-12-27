@@ -21,6 +21,9 @@ struct LiquidTodayView: View {
     @AppStorage(DayCycleMode.storageKey) private var dayCycleModeRaw = DayCycleMode.sleepOnset.rawValue
     private var dayCycleMode: DayCycleMode { DayCycleMode.persisted(dayCycleModeRaw) }
     @EnvironmentObject var repo: Repository
+    #if os(iOS)
+    @Environment(NoopNutritionAppState.self) private var nutritionState
+    #endif
     @EnvironmentObject var router: NavRouter
     @EnvironmentObject var profile: ProfileStore
     // For the pull-to-sync gesture (#334): a pull kicks a manual strap history offload via ble.syncNow().
@@ -786,6 +789,15 @@ struct LiquidTodayView: View {
             // Data-driven off the SAME @AppStorage the CUSTOMISE editor writes, so add / remove /
             // reorder in Customise reflects on the home screen live. The hydration filter mirrors classic
             // TodayView's `enabledDashboardCards` and Android's `it != HYDRATION || hydrationEnabled`.
+            #if os(iOS)
+            if nutritionState.nutrition.isConnected || nutritionState.nutrition.needsPassword {
+                HStack(alignment: .top, spacing: NoopTheme.Space.s) {
+                    MealsCard()
+                    MacrosCard()
+                }
+                .padding(.bottom, 4)
+            }
+            #endif
             ForEach(DashboardCardPrefs.decodeEnabled(dashboardCardsRaw)
                         .filter { hydrationEnabled || $0 != .hydration }
                         // Coach off means the AI is off, so the launcher card goes with the tab: leaving it

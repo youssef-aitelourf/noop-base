@@ -34,14 +34,14 @@ public enum TrendSeries {
     }
 
     /// The first day of the month `months` after the month of `key`.
-    static func firstOfMonth(_ key: String, adding months: Int = 0) -> String {
+    public static func firstOfMonth(_ key: String, adding months: Int = 0) -> String {
         guard let from = date(from: key) else { return key }
         let parts = calendar.dateComponents([.year, .month], from: from)
         let first = DateComponents(year: parts.year, month: (parts.month ?? 1) + months, day: 1)
         return calendar.date(from: first).map(string(from:)) ?? key
     }
 
-    static func lastOfMonth(_ key: String) -> String {
+    public static func lastOfMonth(_ key: String) -> String {
         day(firstOfMonth(key, adding: 1), adding: -1)
     }
 
@@ -51,7 +51,7 @@ public enum TrendSeries {
     }
 
     /// Calendar days between two keys, 0 when one is not a date.
-    static func days(from start: String, to end: String) -> Int {
+    public static func days(from start: String, to end: String) -> Int {
         guard let start = date(from: start), let end = date(from: end) else { return 0 }
         return calendar.dateComponents([.day], from: start, to: end).day ?? 0
     }
