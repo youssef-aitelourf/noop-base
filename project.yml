@@ -66,6 +66,10 @@ packages:
   # record. The live PMD data path is not wired yet — this is identification/diagnostics only.
   PolarProtocol:
     path: Packages/PolarProtocol
+  # Raw strap recorder for Vigie (A1): writes .nraw files (see docs/raw-format.md). iOS 17 / macOS 14
+  # only, so it is linked by NOOPiOS and not by Strand (macOS 13).
+  NoopRaw:
+    path: Packages/NoopRaw
   # Compresses the full-database `.noopbak` backup (single-entry deflate ZIP) in DataBackup.swift.
   # Already resolved transitively via StrandImport; linked directly so the app target can
   # `import ZIPFoundation`. Same exact version as StrandImport's, so SPM resolves one copy.
@@ -359,6 +363,7 @@ targets:
       - package: MarkdownUI
       - package: ZIPFoundation
       - package: PolarProtocol
+      - package: NoopRaw
       - target: NOOPiOSWidgets
       # Embed the watchOS app so the iPhone app carries it (NOOP.app/Watch/NOOPWatch.app). A watch app
       # installs by riding inside its iOS companion; without this it would never reach a paired watch.
