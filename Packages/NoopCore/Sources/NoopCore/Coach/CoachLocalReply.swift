@@ -84,14 +84,21 @@ extension NoopCoachService {
     private func localDailyAnswer(
         day: DaySummary, snapshot: DashboardSnapshot, telemetry: CoachTelemetryContext
     ) -> CoachLocalAnswer {
-        let bedtime = coreText("Ce soir, vise \(Self.formatHoursMinutes(milli: min(32_400_000, max(27_000_000, day.sleepNeededMilli)))) au lit.")
+        let bedtimeHint: String? = {
+            guard day.sleepNeededMilli > 0 else { return nil }
+            return coreText(
+                "Ce soir, vise \(Self.formatHoursMinutes(milli: min(32_400_000, max(27_000_000, day.sleepNeededMilli)))) au lit."
+            )
+        }()
         let requests: [CoachVisualRequest] = [
             .figures([.recovery, .sleep, .strain]), .trend([.recovery], days: 7),
         ]
         if Self.isAtRisk(telemetry) {
+            var sentences = [coreText("Surveille tes symptômes pendant 48 h.")]
+            if let bedtimeHint { sentences.append(bedtimeHint) }
             return CoachLocalAnswer(
                 headline: coreText("Repos aujourd'hui : ton corps montre des signes anormaux."),
-                sentences: [coreText("Surveille tes symptômes pendant 48 h."), bedtime],
+                sentences: sentences,
                 requests: [.figures([.respiratory, .skinTemperature, .spo2, .rhr]), .trend([.recovery], days: 7)]
             )
         }
@@ -105,7 +112,10 @@ extension NoopCoachService {
             action = Self.zoneAction(day.recoveryZone)
         }
         let flagged = Self.flaggedNames(snapshot)
-        let second = flagged.isEmpty ? bedtime : coreText("À surveiller : \(flagged), hors de ta normale.")
+        let second: String = {
+            if !flagged.isEmpty { return coreText("À surveiller : \(flagged), hors de ta normale.") }
+            return bedtimeHint ?? coreText("Garde une routine de coucher stable ce soir.")
+        }()
         return CoachLocalAnswer(headline: headline, sentences: [action, second], requests: requests)
     }
 

@@ -223,8 +223,15 @@ public struct NoopCoachService: Sendable {
                 scored.append("Efficacité \(String(format: "%.1f%%", eff))")
             }
             if !scored.isEmpty { sleepParts += " (\(scored.joined(separator: ", ")))" }
-            sleepParts += coreText(", Dette \(Self.formatHoursMinutes(milli: day.sleepDebtMilli)), Resp. \(sleepScore.respiratoryRate.map { String(format: "%.1f rpm", $0) } ?? "N/A"))")
-            if swsMin > 0 || remMin > 0 || awakeMin > 0 {
+            var extras: [String] = []
+            if day.sleepDebtMilli > 0 {
+                extras.append(coreText("Dette \(Self.formatHoursMinutes(milli: day.sleepDebtMilli))"))
+            }
+            if let resp = sleepScore.respiratoryRate {
+                extras.append(coreText("Resp. \(String(format: "%.1f rpm", resp))"))
+            }
+            if !extras.isEmpty { sleepParts += coreText(", \(extras.joined(separator: ", "))") }
+            if st.hasMeasuredStageBreakdown(totalAsleepMilli: day.sleepDurationMilli) {
                 sleepParts += coreText(". Stades : SWS profond \(String(swsMin)) min, REM paradoxal \(String(remMin)) min, Léger \(String(lightMin)) min, Éveil \(String(awakeMin)) min (\(String(st.disturbanceCount)) perturbations).")
             }
             sleepLine = sleepParts

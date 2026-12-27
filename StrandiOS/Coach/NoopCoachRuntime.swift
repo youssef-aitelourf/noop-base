@@ -168,7 +168,7 @@ final class NoopCoachRuntime {
             phone = CoachPhoneData()
             actions = CoachActionContext()
         }
-        let history = transcript
+        let history: [CoachMessage] = shareHealth ? transcript : []
 
         let provider = cloud.provider
         let customEndpoint = cloud.customEndpoint

@@ -150,8 +150,7 @@ extension NoopCoachService {
             let rem = stages.totalRemSleepTimeMilli / 60_000
             let light = stages.totalLightSleepTimeMilli / 60_000
             let awake = stages.totalAwakeTimeMilli / 60_000
-            let hasStageBreakdown = deep > 0 || rem > 0 || (light > 0 && awake > 0)
-            if hasStageBreakdown {
+            if stages.hasMeasuredStageBreakdown(totalAsleepMilli: day.sleepDurationMilli) {
                 lines.append(coreText("- Stades : profond \(String(deep)) min, REM \(String(rem)) min, léger \(String(light)) min, éveil \(String(awake)) min"))
             }
             if let rate = sleep.respiratoryRate {

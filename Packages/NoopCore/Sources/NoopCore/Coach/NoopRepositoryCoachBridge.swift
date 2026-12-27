@@ -233,7 +233,7 @@ public enum NoopRepositoryCoachBridge {
         }()
 
         let sleepDuration = sleep.map { sleepMillis($0) } ?? 0
-        let sleepNeeded = sleep?.score?.sleepNeeded.totalNeededMilli ?? 0
+        let sleepNeeded = sleep?.score?.sleepNeeded.knownNeedMilli ?? 0
         let debtMilli = Int((row.sleepDebtMinutes ?? 0) * 60_000)
 
         return DaySummary(

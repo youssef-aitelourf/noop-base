@@ -1,7 +1,9 @@
 import Foundation
 import Combine
 import Security
+#if os(iOS)
 import NoopCore
+#endif
 import WhoopStore
 import StrandAnalytics
 import StrandImport

@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import NoopCloud
 import NoopCore
@@ -63,7 +62,8 @@ final class NutritionStore {
             boundKey = key
             file = newFile
             if key == nil {
-                clearLocalState(keepSetupFlags: false)
+                dropAccountMemory(keepSetupFlags: false)
+                reload()
             } else {
                 // A missing cache for the new account must not keep the previous account's meals.
                 dropAccountMemory()
@@ -85,9 +85,7 @@ final class NutritionStore {
 
     private static func cacheFile(forKey key: String?) -> URL {
         let base = NoopPersistence.shared.fileURL.deletingLastPathComponent()
-        guard let key else { return base.appending(path: "nutrition-guest.json") }
-        let digest = SHA256.hash(data: Data(key.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
-        return base.appending(path: "nutrition-\(digest).json")
+        return NutritionAccountCacheFile.url(accountKey: key, in: base)
     }
 
     /// Removes on-disk meals and activity for one signed-in account. Not used when only the session lapses.
@@ -96,11 +94,6 @@ final class NutritionStore {
         for url in [cacheFile(forKey: key), NutritionActivityPersistence.fileURL(accountKey: key)] {
             try? manager.removeItem(at: url)
         }
-    }
-
-    private func clearLocalState(keepSetupFlags: Bool) {
-        dropAccountMemory(keepSetupFlags: keepSetupFlags)
-        save()
     }
 
     /// Clears in-memory meals without writing. Used when switching accounts so a missing cache
@@ -130,18 +123,13 @@ final class NutritionStore {
 
     /// Also called once an unreadable file can be read.
     func reload() {
-        let read = StoredFile.read(at: file) { try JSONDecoder().decode(Saved.self, from: $0) }
+        let read = StoredFile.read(at: file) { try JSONDecoder().decode(NutritionAccountCachePayload.self, from: $0) }
         isUnreadable = read.isUnreadable
         wasCorrupt = read.isCorrupt
         // The copy is kept: a clean file, so that the damage is reported once.
         if read.isCorrupt { save() }
         guard let saved = read.value else { return }
-        if saved.account != nil { account = saved.account }
-        profile = saved.profile
-        goals = saved.goals ?? []
-        days = saved.days ?? [:]
-        setupPostponed = saved.setupPostponed ?? false
-        stepsAsked = saved.stepsAsked ?? false
+        applyPayload(saved)
     }
 
     // MARK: Account
@@ -196,7 +184,7 @@ final class NutritionStore {
 
     /// Clears in-memory meals for sign-out. On-disk files for this account stay for the next sign-in.
     func logout() {
-        clearLocalState(keepSetupFlags: true)
+        dropAccountMemory(keepSetupFlags: true)
     }
 
     // MARK: Days
@@ -469,22 +457,32 @@ final class NutritionStore {
 
     // MARK: Saving
 
-    private struct Saved: Codable {
-        var account: Account?
-        var profile: BodyProfile?
-        var goals: [NutritionGoal]?
-        var days: [String: NutritionDay]?
-        var setupPostponed: Bool?
-        var stepsAsked: Bool?
+    private func applyPayload(_ saved: NutritionAccountCachePayload) {
+        if let savedAccount = saved.account {
+            account = Account(serverURL: savedAccount.serverURL, email: savedAccount.email)
+        }
+        profile = saved.profile
+        goals = saved.goals ?? []
+        days = saved.days ?? [:]
+        setupPostponed = saved.setupPostponed ?? false
+        stepsAsked = saved.stepsAsked ?? false
+    }
+
+    private func makePayload() -> NutritionAccountCachePayload {
+        NutritionAccountCachePayload(
+            account: account.map { .init(serverURL: $0.serverURL, email: $0.email) },
+            profile: profile,
+            goals: goals,
+            days: days,
+            setupPostponed: setupPostponed,
+            stepsAsked: stepsAsked
+        )
     }
 
     private func save() {
         guard !isUnreadable else { return }
         for date in days.keys.sorted().dropLast(Self.keptDays) where date != selectedDate { days[date] = nil }
-        let saved = Saved(
-            account: account, profile: profile, goals: goals, days: days,
-            setupPostponed: setupPostponed, stepsAsked: stepsAsked
-        )
+        let saved = makePayload()
         guard let data = try? JSONEncoder().encode(saved) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])

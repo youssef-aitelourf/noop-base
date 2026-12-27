@@ -232,6 +232,23 @@ public struct WhoopSleepStageSummary: Codable, Sendable, Equatable {
     public var totalAsleepMilli: Int {
         totalLightSleepTimeMilli + totalSlowWaveSleepTimeMilli + totalRemSleepTimeMilli
     }
+
+    /// True when stage columns were measured, not when total sleep was stored as light-only filler.
+    public func hasMeasuredStageBreakdown(totalAsleepMilli: Int) -> Bool {
+        if totalSlowWaveSleepTimeMilli > 0 || totalRemSleepTimeMilli > 0 { return true }
+        guard totalLightSleepTimeMilli > 0 else { return false }
+        return totalLightSleepTimeMilli < totalAsleepMilli
+    }
+}
+
+extension WhoopSleepNeeded {
+    /// Required sleep is unknown when only debt is present; debt is reported separately.
+    public var knownNeedMilli: Int {
+        if baselineMilli > 0 || needFromRecentStrainMilli > 0 || needFromRecentNapMilli > 0 {
+            return totalNeededMilli
+        }
+        return 0
+    }
 }
 
 public struct WhoopSleepNeeded: Codable, Sendable, Equatable {
