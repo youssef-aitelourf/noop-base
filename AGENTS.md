@@ -10,16 +10,22 @@ Part 2 is NOOP's own guide, kept unchanged because it explains the code we build
 Read [docs-noop/LISEZ-MOI.md](docs-noop/LISEZ-MOI.md), then `1-etat.md` (state), `2-plan.md` (plan) and
 `3-consignes.md` (what Youssef asked for). Commands are in `5-commandes.md`.
 
-- **Current work: step 2, nutrition.** Sketches and plan first, code after Youssef agrees.
-- **At the end of step 2, stop.** Youssef decides what comes next.
+- **Step 2 (nutrition)** is merged into `feat/comptes`.
+- **Step 3 (coach)** is in progress on [PR #2](https://github.com/youssef-aitelourf/noop-base/pull/2) (`cursor/feat-coach-m1-2782` → `feat/comptes`).
 - The server, the published app and the nutrition and coach code to reuse are in the sibling repository `../noop-whoop`.
+
+## Agents
+
+- **Orchestrator:** `grok-4.7`. **Implementers:** `composer-2.5`.
+- **Never use Fast** model variants for agents or subagents.
+- When the same build or Maestro flow fails more than two or three times on the same change, stop retrying blindly: the orchestrator diagnoses (logs, hierarchy, screenshots) before the next edit.
 
 ## How to work
 
 1. Say what you will touch before changing anything. New screens need sketches, a plan and Youssef's agreement.
 2. One new branch per step, from `main`: `feat/<short-name>` or `fix/<short-name>`. Tell Youssef its name.
-   Step 2 starts from `feat/comptes` until that branch is merged.
-3. Write the tests with the code. Run them, then the Maestro flows. After a fix, replay only what was fixed.
+   Nutrition and coach work land on `feat/comptes` via PR #2 until Youssef merges.
+3. Write the tests with the code. **After each fix, run only the tests for that fix.** Finish with **one full Maestro pass** (`Tests-E2E/accounts.sh`, `nutrition.sh`, `coach.sh`) with **Coach enabled** (`noop.coachEnabled` YES).
 4. Show real captures with made-up data: light, dark, largest text, French and English.
 5. Update `docs-noop/1-etat.md` and `docs-noop/2-plan.md` in the same branch.
 6. **Ask before merging to `main`, publishing to SideStore, deploying the server or changing Caddy.**
