@@ -1,0 +1,35 @@
+appId: com.youssefaitelourf.essai.noop
+name: Ajouter, modifier, supprimer et annuler un repas
+---
+- launchApp:
+    clearState: false
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "NO"
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: ${PASSWORD}
+- tapOn: "Ajouter un aliment, Dîner"
+- tapOn: "Chercher"
+- inputText: "pomme"
+- tapOn: "Pomme, chair et peau, crue.*"
+- tapOn: { text: "Ajouter", below: "Quantité" }
+- swipe: { start: "50%,75%", end: "50%,25%" }
+- extendedWaitUntil: { visible: "Pomme, chair et peau, crue.*", timeout: 20000 }
+- longPressOn: "Pomme, chair et peau, crue.*"
+- tapOn: "Supprimer"
+- extendedWaitUntil: { visible: "Supprimé : Pomme.*", timeout: 10000 }
+- tapOn: "Annuler"
+- assertVisible: "Pomme, chair et peau, crue.*"
+- longPressOn: "Pomme, chair et peau, crue.*"
+- tapOn: "Modifier"
+- extendedWaitUntil: { visible: "Quantité", timeout: 10000 }
+- tapOn: "Fermer"
+- longPressOn: "Pomme, chair et peau, crue.*"
+- tapOn: "Supprimer"
+- extendedWaitUntil: { notVisible: "Pomme, chair et peau, crue.*", timeout: 15000 }

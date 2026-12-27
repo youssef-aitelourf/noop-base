@@ -3,8 +3,10 @@ import Foundation
 public enum CloudError: Error, Equatable, Sendable {
     case invalidAddress
     case offline
+    /// The session has ended, or the e-mail and password do not match.
+    case unauthorized(String?)
     /// The server answered with this HTTP status. The app words it, as it knows what was asked.
-    case refused(Int)
+    case refused(Int, message: String? = nil)
     case unexpectedAnswer
 }
 

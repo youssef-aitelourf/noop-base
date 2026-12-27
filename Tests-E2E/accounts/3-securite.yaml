@@ -3,7 +3,8 @@ name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 ---
 - launchApp
 - extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
-- tapOn: "Plus"
+- tapOn:
+    id: "ellipsis"
 - runFlow: ouvrir-compte.yml
 - extendedWaitUntil: { visible: "Changer le mot de passe", timeout: 15000 }
 - tapOn: "Changer le mot de passe"
@@ -45,7 +46,8 @@ name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 - stopApp
 - launchApp
 - extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
-- tapOn: "Plus"
+- tapOn:
+    id: "ellipsis"
 - runFlow: ouvrir-compte.yml
 - extendedWaitUntil: { visible: "Inviter quelqu'un.*", timeout: 15000 }
 - scrollUntilVisible: { element: "Supprimer mon compte", centerElement: true }

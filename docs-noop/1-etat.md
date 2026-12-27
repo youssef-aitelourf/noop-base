@@ -71,6 +71,36 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 3. Vérifier que le compte existant se connecte et que toutes ses données sont là.
 4. Fusionner `feat/comptes` dans `main` de `noop-base`.
 
+## Étape 2 : la nutrition, en cours sur `feat/nutrition`
+
+- `Packages/NoopCore` réduit (nutrition, dépense, coach) + `NoopCloud` unifié ; écrans sous `StrandiOS/Nutrition/`.
+- Onglet Nutrition, cartes Repas / Macros sur Aujourd'hui, dépense branchée sur le dépôt NOOP (`RepositoryNutritionHost`).
+- Écriture Apple Santé nutrition : **désactivée par défaut** (étape 7).
+- Permissions : micro, caméra et reconnaissance vocale déclarées dans `project.yml`.
+
+**Vérifié (simulateur, 26 déc. 2026)**
+
+| Vérification | Résultat |
+| --- | --- |
+| `swift test` `NoopCore` | 200 réussis |
+| `swift test` `NoopCloud` | 6 réussis |
+| `swift test` `StrandImport` | 200 réussis |
+| Totaux sur 7 jours (fixture partagée) | `NutritionSevenDayTotalsTests` |
+| Maestro comptes (4) | 4/4 sur la branche |
+| Maestro nutrition (`Tests-E2E/nutrition.sh`, base 838k + serveur local) | 6/6 (sans compte, recherche, code-barres, phrase, CRUD/annulation, isolation 2 comptes) |
+| Maestro nutrition après la revue d'isolation | 6/6 (26 déc. 2026, après vidage mémoire et rejet des réponses tardives) |
+| Maestro comptes + nutrition sur la même branche | 4/4 + 6/6 (26 déc. 2026) |
+| Construction iOS staging (`Tests-E2E/build.sh`) | Réussie |
+| Captures simulateur nutrition (FR clair/sombre, grand texte, EN clair) | `/opt/cursor/artifacts/noop-step2-screenshots/nutrition-*.png` |
+
+**Pas fini / pas vérifié**
+
+- Captures **Aujourd'hui** (cartes Repas/Macros) dans la même grille : l’onglet Nutrition est couvert ; Aujourd’hui demande un réglage Maestro (barre d’onglets réduite après scroll).
+- `StrandTests` macOS : `SleepCarriedStampTests` et `SkinTempAbsoluteDisplayTests` échouaient déjà sur `origin/feat/comptes` (fuseau UTC sur les clés `yyyy-MM-dd`) — corrigés sur cette branche (parse en zone locale, parité Kotlin).
+- iPhone réel, caméra / micro.
+
+**Point d'arrêt** : ne pas commencer l'étape 3 (coach), ne pas fusionner ni déployer tant que Youssef n'a pas validé.
+
 ## Les données en ligne
 
 Le serveur garde un compte, avec les aliments notés, objectifs, aliments personnels, profil, lignes du coach, poids et séances. Un test automatique prouve que la mise à jour des comptes garde tout. Une sauvegarde chiffrée part chaque nuit, 14 sont gardées.

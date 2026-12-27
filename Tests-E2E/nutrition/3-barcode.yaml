@@ -1,0 +1,25 @@
+appId: com.youssefaitelourf.essai.noop
+name: Saisie manuelle d'un code-barres connu
+---
+- launchApp:
+    clearState: false
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "NO"
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: ${PASSWORD}
+- tapOn: "Ajouter un aliment, Déjeuner"
+- tapOn: "Scanner"
+- extendedWaitUntil: { visible: "Chiffres du code-barres", timeout: 15000 }
+- tapOn: "Chiffres du code-barres"
+- inputText: ${BARCODE}
+- tapOn: "Chercher"
+- extendedWaitUntil: { visible: "Nutella E2E", timeout: 20000 }
+- tapOn: { text: "Ajouter", below: "Quantité" }
+- assertVisible: "Nutella E2E.*kcal.*"

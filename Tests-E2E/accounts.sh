@@ -48,6 +48,11 @@ xcrun simctl spawn "$device" defaults write $app noop.onboarded -bool YES
 xcrun simctl spawn "$device" defaults write $app noop.acceptedTermsVersion 2.0
 xcrun simctl spawn "$device" defaults write $app noop.lastSeenChangelogVersion 12.0.0
 xcrun simctl spawn "$device" defaults write $app noop.account.testServer "http://127.0.0.1:$port"
+# More tab: keep the App group expanded so `ouvrir-compte.yml` reaches "Mon compte" without hunting headers.
+xcrun simctl spawn "$device" defaults write $app more.expandedSections 'Insights,Body,Data,App'
+# Six primary tabs overflow on iPhone: the ellipses tab becomes a tab list (Coach, …) instead of the
+# More index. Match a typical phone tab bar so `ouvrir-compte.yml` reaches Mon compte.
+xcrun simctl spawn "$device" defaults write $app noop.coachEnabled -bool NO
 [ -z "${DARK:-}" ] || xcrun simctl ui "$device" appearance dark
 for flow in Tests-E2E/accounts/*.yaml; do
     name=$(basename "$flow" .yaml)

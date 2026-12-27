@@ -1,10 +1,15 @@
 appId: com.youssefaitelourf.essai.noop
 ---
-- swipe: { start: "50%,80%", end: "50%,20%" }
-- runFlow:
-    when: { notVisible: "Mon compte" }
+- repeat:
+    times: 3
     commands:
-      - scrollUntilVisible: { element: "App|APP" }
-      - tapOn: "App|APP"
-- scrollUntilVisible: { element: "Mon compte", centerElement: true }
+      - swipe: { start: "50%,85%", end: "50%,15%" }
+- runFlow:
+    when:
+      notVisible: "Mon compte"
+    commands:
+      - scrollUntilVisible: { element: "APP|App", timeout: 40000 }
+      - tapOn: "APP|App"
+      - waitForAnimationToEnd
+- scrollUntilVisible: { element: "Mon compte", timeout: 40000, centerElement: true }
 - tapOn: "Mon compte"

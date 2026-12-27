@@ -3,8 +3,8 @@ import Foundation
 /// Calls to the user's own server. The routes are those of server/app/routers in noop-whoop.
 public struct CloudClient: Sendable {
     public let baseURL: URL
-    private let token: String?
-    private let session: URLSession
+    let token: String?
+    let session: URLSession
 
     public init(baseURL: URL, token: String? = nil, session: URLSession = CloudClient.privateSession) {
         self.baseURL = baseURL
@@ -155,7 +155,7 @@ public struct CloudClient: Sendable {
         }
         let answer: (data: Data, response: URLResponse)
         do {
-            answer = try await session.data(for: request, delegate: RedirectRefusal())
+            answer = try await session.data(for: request, delegate: CloudRedirectRefusal.shared)
         } catch let error as URLError where error.code == .cancelled {
             throw CancellationError()
         } catch is CancellationError {
@@ -166,35 +166,12 @@ public struct CloudClient: Sendable {
         guard let status = (answer.response as? HTTPURLResponse)?.statusCode else { throw CloudError.unexpectedAnswer }
         switch status {
         case 200..<300: return answer.data
+        case 401: throw CloudError.unauthorized(nil)
         // The proxy answers these when the server behind it is stopped.
         case 502...504: throw CloudError.offline
         default: throw CloudError.refused(status)
         }
     }
 
-    static let decoder: JSONDecoder = {
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-        decoder.dateDecodingStrategy = .custom { decoder in
-            let container = try decoder.singleValueContainer()
-            let text = try container.decode(String.self)
-            // Python writes fractions of a second only when there are some.
-            for fractions in [true, false] {
-                let style = Date.ISO8601FormatStyle(includingFractionalSeconds: fractions)
-                if let date = try? Date(text, strategy: style) { return date }
-            }
-            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Not an ISO 8601 date")
-        }
-        return decoder
-    }()
-}
-
-/// The session token must never follow a redirection to another address.
-private final class RedirectRefusal: NSObject, URLSessionTaskDelegate {
-    func urlSession(
-        _ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
-        newRequest request: URLRequest
-    ) async -> URLRequest? {
-        nil
-    }
+    static let decoder: JSONDecoder = { CloudClient.apiDecoder }()
 }

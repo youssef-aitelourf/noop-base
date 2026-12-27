@@ -1,0 +1,27 @@
+appId: com.youssefaitelourf.essai.noop
+name: Chercher un aliment réel, l'ajouter, vérifier les totaux
+---
+- launchApp:
+    clearState: false
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "NO"
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: ${PASSWORD}
+- tapOn: "Ajouter un aliment, Déjeuner"
+- tapOn: "Chercher"
+- extendedWaitUntil: { visible: "Nom de l'aliment", timeout: 15000 }
+- inputText: "banane"
+- tapOn: "Banane, chair sans peau, crue.*"
+- tapOn: { text: "Ajouter", below: "Quantité" }
+- extendedWaitUntil:
+    visible:
+      text: "Banane, chair sans peau, crue.*"
+    timeout: 20000
+- assertVisible: ".*kcal.*"

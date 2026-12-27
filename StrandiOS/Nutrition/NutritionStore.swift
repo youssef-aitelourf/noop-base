@@ -1,0 +1,470 @@
+import CryptoKit
+import Foundation
+import NoopCloud
+import NoopCore
+import Observation
+
+/// The Noop account and everything the server owns: meals, favorites, goals and profile.
+/// The iPhone keeps the last days it opened, to read them without a network.
+@Observable
+@MainActor
+final class NutritionStore {
+    struct Account: Codable, Equatable {
+        let serverURL: URL
+        let email: String
+    }
+
+    enum SetupStep: Int, CaseIterable {
+        case login, profile, goals, steps
+    }
+
+    private(set) var account: Account?
+    private(set) var profile: BodyProfile?
+    private(set) var goals: [NutritionGoal] = []
+    private(set) var days: [String: NutritionDay] = [:]
+    /// The totals of days that were never opened, for the charts of the home cards. Kept in memory only.
+    private(set) var totals: [String: NutritionDayTotals] = [:]
+    private(set) var favorites: [Food] = []
+
+    /// The session has ended: the password is needed again, nothing is erased.
+    private(set) var needsPassword = false
+    private(set) var isOffline = false
+    private(set) var setupPostponed = false
+    private var stepsAsked = false
+    /// Its file cannot be read yet (locked iPhone): this is not a signed-out account, and nothing is written.
+    private(set) var isUnreadable = false
+    /// Its file was damaged: the account has to be connected again.
+    private(set) var wasCorrupt = false
+
+    var selectedDate = LocalDay.today
+    private var today = LocalDay.today
+
+    /// Lets the data copy clean up after an account, whichever screen signs out.
+    @ObservationIgnored var onAccountClosed: () -> Void = {}
+    @ObservationIgnored var onEntrySaved: (NutritionEntry) -> Void = { _ in }
+    @ObservationIgnored var onEntryDeleted: (UUID) -> Void = { _ in }
+    @ObservationIgnored private weak var accounts: AccountStore?
+    @ObservationIgnored private var boundKey: String?
+    @ObservationIgnored private var file: URL
+    /// One request per day at a time.
+    @ObservationIgnored private var loadingDays: [String: Task<Void, Error>] = [:]
+
+    private static let keptDays = 14
+
+    init(accounts: AccountStore) {
+        self.accounts = accounts
+        self.file = Self.cacheFile(forKey: nil)
+        reload()
+    }
+
+    func bindAccount(key: String?, credentials: CloudCredentials?, sessionEnded: Bool) {
+        let newFile = Self.cacheFile(forKey: key)
+        if key != boundKey || file != newFile {
+            boundKey = key
+            file = newFile
+            if key == nil {
+                clearLocalState(keepSetupFlags: false)
+            } else {
+                // A missing cache for the new account must not keep the previous account's meals.
+                dropAccountMemory()
+                reload()
+            }
+        }
+        // `key == nil` means the first-run account gate is still up: ignore live credentials so home
+        // cards and the Nutrition tab do not flip to "connected" before the main shell is mounted.
+        if let key, let credentials, !sessionEnded {
+            account = Account(serverURL: credentials.server, email: credentials.session.email)
+            needsPassword = false
+        } else if key != nil, account != nil, sessionEnded {
+            needsPassword = true
+        } else if key == nil {
+            account = nil
+            needsPassword = false
+        }
+    }
+
+    private static func cacheFile(forKey key: String?) -> URL {
+        let base = NoopPersistence.shared.fileURL.deletingLastPathComponent()
+        guard let key else { return base.appending(path: "nutrition-guest.json") }
+        let digest = SHA256.hash(data: Data(key.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+        return base.appending(path: "nutrition-\(digest).json")
+    }
+
+    private func clearLocalState(keepSetupFlags: Bool) {
+        dropAccountMemory(keepSetupFlags: keepSetupFlags)
+        save()
+    }
+
+    /// Clears in-memory meals without writing. Used when switching accounts so a missing cache
+    /// cannot keep showing the previous person's day, and so the new account's file is not wiped.
+    private func dropAccountMemory(keepSetupFlags: Bool = false) {
+        onAccountClosed()
+        for task in loadingDays.values { task.cancel() }
+        let postponed = setupPostponed
+        let asked = stepsAsked
+        account = nil
+        profile = nil
+        goals = []
+        days = [:]
+        totals = [:]
+        loadingDays = [:]
+        favorites = []
+        needsPassword = false
+        isOffline = false
+        if keepSetupFlags {
+            setupPostponed = postponed
+            stepsAsked = asked
+        } else {
+            setupPostponed = false
+            stepsAsked = false
+        }
+    }
+
+    /// Also called once an unreadable file can be read.
+    func reload() {
+        let read = StoredFile.read(at: file) { try JSONDecoder().decode(Saved.self, from: $0) }
+        isUnreadable = read.isUnreadable
+        wasCorrupt = read.isCorrupt
+        // The copy is kept: a clean file, so that the damage is reported once.
+        if read.isCorrupt { save() }
+        guard let saved = read.value else { return }
+        if saved.account != nil { account = saved.account }
+        profile = saved.profile
+        goals = saved.goals ?? []
+        days = saved.days ?? [:]
+        setupPostponed = saved.setupPostponed ?? false
+        stepsAsked = saved.stepsAsked ?? false
+    }
+
+    // MARK: Account
+
+    var isConnected: Bool { accounts?.credentials != nil && account != nil }
+
+    /// First thing still missing, nil when everything is set up.
+    var nextSetupStep: SetupStep? {
+        guard isConnected, !needsPassword else { return nil }
+        if profile == nil { return .profile }
+        if goals.isEmpty { return .goals }
+        if !stepsAsked, StepCounter.isAvailable, !StepCounter.isAuthorized, !StepCounter.isDenied { return .steps }
+        return nil
+    }
+
+    /// Whether the setup screen opens by itself.
+    var shouldOfferSetup: Bool { !isUnreadable && nextSetupStep != nil && !setupPostponed }
+
+    func postponeSetup() {
+        setupPostponed = true
+        save()
+    }
+
+    func markStepsAsked() {
+        stepsAsked = true
+        save()
+    }
+
+    /// Legacy login form: account sign-in lives in `AccountStore`. This only refreshes profile data.
+    func login(address: String, email: String, password: String) async throws {
+        guard let accounts else {
+            throw NoopServerError.unauthorized(String(localized: "Connecte-toi à ton compte Noop."))
+        }
+        guard let url = NoopServerClient.baseURL(from: address) else { throw NoopServerError.invalidAddress }
+        try await accounts.login(server: url, email: email, password: password)
+        try await refreshAfterSignIn()
+    }
+
+    func refreshAfterSignIn() async throws {
+        let loaded = try await call { client in
+            async let profile = client.profile()
+            async let goals = client.goals()
+            async let favorites = client.favorites()
+            return try await (profile: profile, goals: goals, favorites: favorites)
+        }
+        profile = loaded.profile
+        self.goals = loaded.goals
+        self.favorites = loaded.favorites
+        setupPostponed = false
+        save()
+    }
+
+    /// Clears cached meals for the signed-out account on this device.
+    func logout() {
+        clearLocalState(keepSetupFlags: true)
+    }
+
+    // MARK: Days
+
+    var selectedDay: NutritionDay { days[selectedDate] ?? NutritionDay(date: selectedDate) }
+
+    /// False while a day has never been loaded: its zeros mean nothing yet.
+    var isSelectedDayKnown: Bool { days[selectedDate] != nil }
+
+    func goal(on date: String) -> NutritionGoal? { NutritionGoal.applying(on: date, from: goals) }
+
+    /// The goal a day is shown against: what the account says, else what came with the day.
+    func shownGoal(on date: String) -> NutritionGoal? {
+        goal(on: date) ?? days[date]?.goal ?? totals[date]?.goal
+    }
+
+    /// What was eaten on a day. Nil without an entry, or when the day is not known here.
+    func eaten(on date: String) -> Nutrients? {
+        if let day = days[date] { return day.entries.isEmpty ? nil : day.totals }
+        guard let day = totals[date], day.entryCount > 0 else { return nil }
+        return day.totals
+    }
+
+    var canGoToNextDay: Bool { selectedDate < LocalDay.today }
+
+    func moveSelectedDay(by offset: Int) {
+        guard let date = Self.date(selectedDate, movedBy: offset), date <= LocalDay.today else { return }
+        selectedDate = date
+    }
+
+    func goToToday() {
+        today = LocalDay.today
+        selectedDate = today
+    }
+
+    /// Someone looking at today follows it past midnight.
+    func refreshToday() {
+        let current = LocalDay.today
+        if selectedDate == today { selectedDate = current }
+        today = current
+    }
+
+    /// Refreshes profile, goals, and favorites from the server. Failures stay silent.
+    func refreshAccountState() async {
+        guard isConnected, !needsPassword else { return }
+        do {
+            let loaded = try await call { client in
+                async let loadedProfile = client.profile()
+                async let loadedGoals = client.goals()
+                async let loadedFavorites = client.favorites()
+                return try await (profile: loadedProfile, goals: loadedGoals, favorites: loadedFavorites)
+            }
+            profile = loaded.profile
+            goals = loaded.goals
+            favorites = loaded.favorites
+            save()
+        } catch {
+            // Keep cached values offline.
+        }
+    }
+
+    func loadDay(_ date: String) async throws {
+        if let running = loadingDays[date] { return try await running.value }
+        let request = Task {
+            let loaded = try await call { try await $0.day(date) }
+            days[date] = loaded
+            save()
+        }
+        loadingDays[date] = request
+        defer { if loadingDays[date] == request { loadingDays[date] = nil } }
+        try await request.value
+    }
+
+    /// The totals of the `count` days ending at `end`. Without a network, what is known stays.
+    func loadTotals(ending end: String, count: Int) async {
+        guard isConnected, !needsPassword, let first = Self.date(end, movedBy: 1 - count),
+              let loaded = try? await call({ try await $0.days(from: first, to: end) })
+        else { return }
+        for day in loaded { totals[day.date] = day }
+    }
+
+    /// Totals of the last days for the coach, oldest first.
+    func recentTotals(count: Int = 7) async throws -> [NutritionDayTotals] {
+        let last = LocalDay.today
+        guard let first = Self.date(last, movedBy: 1 - count) else { return [] }
+        return try await call { try await $0.days(from: first, to: last) }
+    }
+
+    static func date(_ key: String, movedBy offset: Int) -> String? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        guard let date = try? Date(key, strategy: .iso8601.year().month().day()),
+              let moved = calendar.date(byAdding: .day, value: offset, to: date)
+        else { return nil }
+        return LocalDay.key(for: moved, timeZone: .gmt)
+    }
+
+    // MARK: Meals
+
+    /// The only entry point for adding a food. Sending the same draft again never adds it twice.
+    @discardableResult
+    func add(_ draft: EntryDraft) async throws -> NutritionEntry {
+        let entry = try await call { try await $0.add(draft) }
+        loadingDays = [:]
+        await place(entry)
+        onEntrySaved(entry)
+        return entry
+    }
+
+    func update(_ entry: NutritionEntry, with patch: EntryPatch) async throws {
+        let changed = try await call { try await $0.update(entry: entry.id, with: patch) }
+        loadingDays = [:]
+        if changed.date != entry.date, let previous = days[entry.date] {
+            days[entry.date] = previous.removing(entry.id)
+            save()
+        }
+        await place(changed)
+        onEntrySaved(changed)
+    }
+
+    func delete(_ entry: NutritionEntry) async throws {
+        do {
+            try await call { try await $0.delete(entry: entry.id) }
+        } catch NoopServerError.refused(status: 404, _) {
+            // Already deleted, by a first try whose answer was lost.
+        }
+        loadingDays = [:]
+        days[entry.date] = days[entry.date]?.removing(entry.id)
+        save()
+        onEntryDeleted(entry.id)
+    }
+
+    private func place(_ entry: NutritionEntry) async {
+        if let day = days[entry.date] {
+            days[entry.date] = day.replacing(entry)
+            save()
+        } else {
+            // The entry is saved: failing to read the rest of the day back is not an error.
+            try? await loadDay(entry.date)
+        }
+    }
+
+    // MARK: Foods
+
+    func search(_ text: String) async throws -> [Food] {
+        try await call { try await $0.searchFoods(text) }
+    }
+
+    func food(id: String) async throws -> Food {
+        try await call { try await $0.food(id: id) }
+    }
+
+    func food(barcode: String) async throws -> Food? {
+        try await call { try await $0.food(barcode: barcode) }
+    }
+
+    func saveCustomFood(_ draft: CustomFoodDraft) async throws -> Food {
+        try await call { try await $0.save(draft) }
+    }
+
+    func deleteCustomFood(id: String) async throws {
+        try await call { try await $0.deleteCustomFood(id: id) }
+        favorites.removeAll { $0.id == id }
+    }
+
+    func recentFoods() async throws -> [RecentFood] {
+        try await call { try await $0.recentFoods() }
+    }
+
+    func loadFavorites() async throws {
+        favorites = try await call { try await $0.favorites() }
+    }
+
+    func isFavorite(_ foodId: String) -> Bool {
+        favorites.contains { $0.id == foodId }
+    }
+
+    func setFavorite(_ isFavorite: Bool, food: Food) async throws {
+        try await call { try await $0.setFavorite(isFavorite, foodId: food.id) }
+        favorites.removeAll { $0.id == food.id }
+        if isFavorite { favorites.insert(food, at: 0) }
+    }
+
+    /// Saves nothing: the user accepts the proposal first.
+    func parse(_ text: String, meal: Meal?, correcting current: [ProposedFood] = []) async throws -> FoodProposal {
+        let time = Date().formatted(Date.VerbatimFormatStyle(
+            format: "\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits)",
+            timeZone: .current, calendar: Calendar(identifier: .gregorian)
+        ))
+        return try await call {
+            try await $0.parse(text, meal: meal, localTime: time, current: current.map(ProposalContext.init))
+        }
+    }
+
+    // MARK: Voice
+
+    /// Nil without a usable account: dictation then stays with Apple.
+    func voice(for purpose: VoicePurpose) -> Dictation.Transcriber? {
+        guard isConnected, !needsPassword else { return nil }
+        return { audio in
+            try await self.call { try await $0.transcribe(audio, purpose: purpose, language: NoopCore.AppLanguage.current) }
+        }
+    }
+
+    // MARK: Profile and goals
+
+    func saveProfile(_ profile: BodyProfile) async throws {
+        self.profile = try await call { try await $0.save(profile) }
+        save()
+    }
+
+    /// Applies from today: past days keep the goal they had.
+    func saveGoal(_ targets: MacroTargets) async throws {
+        let goal = try await call { try await $0.save(targets, from: LocalDay.today) }
+        goals = (goals.filter { $0.startDate != goal.startDate } + [goal]).sorted { $0.startDate < $1.startDate }
+        loadingDays = [:]
+        // The days kept here carry their goal: the screens and the coach must see the new one.
+        for (date, day) in days where date >= goal.startDate {
+            days[date] = NutritionDay(date: date, entries: day.entries, goal: self.goal(on: date))
+        }
+        save()
+    }
+
+    // MARK: Requests
+
+    /// Every request goes through here, so the offline and expired states are always right.
+    func call<Answer: Sendable>(
+        _ request: @Sendable (NoopServerClient) async throws -> Answer
+    ) async throws -> Answer {
+        guard let accounts, isConnected, !needsPassword else {
+            throw NoopServerError.unauthorized(String(localized: "Connecte-toi à ton compte Noop."))
+        }
+        let emailBefore = accounts.email
+        do {
+            let answer = try await accounts.perform { cloud in try await request(cloud) }
+            // A reply that arrives after sign-out or an account switch must not land in the new cache.
+            if accounts.email != emailBefore { throw CancellationError() }
+            isOffline = false
+            return answer
+        } catch CloudError.offline {
+            if accounts.email != emailBefore { throw CancellationError() }
+            isOffline = true
+            throw NoopServerError.offline
+        } catch CloudError.unauthorized {
+            if accounts.email != emailBefore { throw CancellationError() }
+            needsPassword = true
+            throw NoopServerError.unauthorized(String(localized: "Ta session a expiré. Reconnecte-toi."))
+        } catch let error as CloudError {
+            if accounts.email != emailBefore { throw CancellationError() }
+            throw NoopServerError(error)
+        } catch {
+            if accounts.email != emailBefore { throw CancellationError() }
+            throw error
+        }
+    }
+
+    // MARK: Saving
+
+    private struct Saved: Codable {
+        var account: Account?
+        var profile: BodyProfile?
+        var goals: [NutritionGoal]?
+        var days: [String: NutritionDay]?
+        var setupPostponed: Bool?
+        var stepsAsked: Bool?
+    }
+
+    private func save() {
+        guard !isUnreadable else { return }
+        for date in days.keys.sorted().dropLast(Self.keptDays) where date != selectedDate { days[date] = nil }
+        let saved = Saved(
+            account: account, profile: profile, goals: goals, days: days,
+            setupPostponed: setupPostponed, stepsAsked: stepsAsked
+        )
+        guard let data = try? JSONEncoder().encode(saved) else { return }
+        try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+}

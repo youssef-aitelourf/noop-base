@@ -36,6 +36,7 @@ struct StrandiOSApp: App {
     /// swiping the workout sheet away must not stop the clock, silence the strap or drop the
     /// double-tap handler. See `LiftSessionController`.
     @StateObject private var liftSession: LiftSessionController
+    @State private var nutritionState: NoopNutritionAppState
     @Environment(\.scenePhase) private var scenePhase
     /// Appearance preference (System/Light/Dark). Default follows the OS; the Settings picker writes it.
     @AppStorage(AppearanceMode.storageKey) private var appearanceRaw = AppearanceMode.system.rawValue
@@ -86,6 +87,7 @@ struct StrandiOSApp: App {
         NotificationPresenter.shared.onCoachBriefTapped = { [weak router] in router?.openCoach() }
         let model = AppModel()
         _model = StateObject(wrappedValue: model)
+        _nutritionState = State(initialValue: NoopNutritionAppState(repo: model.repo))
         CoachBriefScheduler.register(generateBrief: { [weak coach = model.coach] in
             await coach?.generateBrief()
         }, log: { [weak model] line in
@@ -218,7 +220,8 @@ struct StrandiOSApp: App {
 
     var body: some Scene {
         WindowGroup {
-            iOSRootView()
+            iOSRootView(nutritionState: nutritionState)
+                .environment(nutritionState)
                 .environmentObject(model)
                 .environmentObject(model.ble)   // #334: Today pull-to-sync reads BLEManager (no HR churn)
                 .environmentObject(model.live)
@@ -452,6 +455,7 @@ struct StrandiOSApp: App {
 /// excluded `RootView()` sidebar for `RootTabView()`. The shared `OnboardingWizard`, `TermsGateView`,
 /// `WhatsNewView`, `AppChangelog`, and `Terms` symbols all compile into the iOS target unchanged.
 private struct iOSRootView: View {
+    var nutritionState: NoopNutritionAppState
     @AppStorage("noop.onboarded") private var onboarded = false
     @AppStorage("noop.lastSeenChangelogVersion") private var lastSeenChangelog = ""
     @AppStorage("noop.acceptedTermsVersion") private var acceptedTerms = ""
@@ -482,14 +486,25 @@ private struct iOSRootView: View {
         return AnyView(shell)
     }
 
+    /// Main tab shell is mounted only when first-run gates are done. Keeping `RootTabView` alive under
+    /// `AccountFlow` let a successful registration refresh nutrition state while recovery-code UI was
+    /// still showing, which crashed on `@Environment(NoopNutritionAppState.self)` during layout.
+    private var mainShellVisible: Bool {
+        demoBypass || (onboarded && accountAsked && acceptedTerms == Terms.currentVersion)
+    }
+
     private var shell: some View {
         ZStack {
-            RootTabView(homeScreenQuickActionsEnabled:
-                demoBypass || (onboarded && accountAsked && acceptedTerms == Terms.currentVersion
-                    && automaticLaunchSheetResolved))
-                // Under a first-run page, the tabs are not on screen: VoiceOver must not read them either.
-                .accessibilityHidden(!demoBypass
-                    && !(onboarded && accountAsked && acceptedTerms == Terms.currentVersion))
+            if mainShellVisible {
+                RootTabView(
+                    homeScreenQuickActionsEnabled:
+                        demoBypass || (mainShellVisible && automaticLaunchSheetResolved),
+                    nutritionState: nutritionState
+                )
+                .environment(nutritionState)
+            } else {
+                StrandPalette.surfaceBase.ignoresSafeArea()
+            }
             if !onboarded && !demoBypass {
                 OnboardingWizard(onFinished: {
                     onboarded = true
@@ -501,7 +516,13 @@ private struct iOSRootView: View {
                 .zIndex(1)
             }
             if !accountAsked && !demoBypass {
-                AccountFlow(isFirstLaunch: true) { accountAsked = true }
+                AccountFlow(isFirstLaunch: true) {
+                    accountAsked = true
+                    Task { @MainActor in
+                        await Task.yield()
+                        NotificationCenter.default.post(name: .noopAccountSessionChanged, object: nil)
+                    }
+                }
                     .transition(.opacity)
                     .zIndex(1.5)
             }

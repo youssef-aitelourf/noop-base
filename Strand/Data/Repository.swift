@@ -960,6 +960,7 @@ final class Repository: ObservableObject {
         let activityFile = (try? await store.dailyMetrics(deviceId: Self.activityFileSource, from: fromDay, to: toDay)) ?? []
         let impSleep = await unionSleepSessions(store: store, from: lo, to: hi)
         let compSleep = await unionComputedSleepSessions(store: store, from: lo, to: hi)
+        let appleSleep = (try? await store.sleepSessions(deviceId: Self.appleHealthSource, from: lo, to: hi, limit: 4000)) ?? []
 
         // #2525: the Charge baselines' inputs, read on the main actor before detaching: today's local day
         // (the same local-calendar key the engine anchors its fold on) and the two recalibration epochs the
@@ -1000,7 +1001,7 @@ final class Repository: ObservableObject {
                 chargeBaselines: ChargeBaselines.resolve(imported: imported, own: computed,
                                                          anchorDay: chargeAnchorDay,
                                                          hrvEpoch: hrvEpoch, recoveryEpoch: recoveryEpoch),
-                sleeps: Self.mergeSleep(imported: impSleep, computed: compSleep),
+                sleeps: Self.mergeSleep(imported: impSleep, computed: compSleep, apple: appleSleep),
                 vitalRows: Self.sourceRows(imported: imported, computed: computed, apple: apple),
                 freshness: Self.computeFreshness(imported: imported, computed: computed, apple: apple,
                                                  importedSleeps: impSleep, computedSleeps: compSleep))
@@ -1165,15 +1166,19 @@ final class Repository: ObservableObject {
     /// in whatever the live device zone is and so disagreed with the engine's cached-offset attribution
     /// across a midnight boundary for non-UTC users (the Swift half of #406; mirrors the Android #304 fix
     /// pinned by MergeSleepLocalDayTest).
-    nonisolated private static func mergeSleep(imported: [CachedSleepSession], computed: [CachedSleepSession]) -> [CachedSleepSession] {
+    nonisolated private static func mergeSleep(
+        imported: [CachedSleepSession], computed: [CachedSleepSession], apple: [CachedSleepSession] = []
+    ) -> [CachedSleepSession] {
         func endDay(_ s: CachedSleepSession) -> String {
             let offsetSec = TimeZone.current.secondsFromGMT(for: Date(timeIntervalSince1970: TimeInterval(s.endTs)))
             return AnalyticsEngine.dayString(s.endTs, offsetSec: offsetSec)
         }
-        // #715, preserve EVERY session (a day with a main night + a nap must keep both); imported still
-        // wins per end-day. Shared, unit-tested grouping (WhoopStore.SleepMerge / SleepMergeTests) replaces
-        // the old per-day dictionary that silently dropped a second same-day session.
-        return SleepMerge.merge(imported: imported, computed: computed, endDay: endDay)
+        var merged = SleepMerge.merge(imported: imported, computed: computed, endDay: endDay)
+        let covered = Set(merged.map(endDay))
+        let appleKept = apple.filter { !covered.contains(endDay($0)) }
+        if appleKept.isEmpty { return merged }
+        merged.append(contentsOf: appleKept)
+        return merged.sorted { $0.startTs < $1.startTs }
     }
 
     // MARK: - Detail passthroughs

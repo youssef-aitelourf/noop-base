@@ -1,0 +1,43 @@
+# Signs into Nutrition with ${EMAIL} / ${PASSWORD} and dismisses the remaining setup steps.
+appId: com.youssefaitelourf.essai.noop
+---
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
+- tapOn: { id: "fork.knife" }
+- runFlow:
+    when:
+      visible: "Se connecter|Sign in"
+    commands:
+      - tapOn: "Se connecter|Sign in"
+      - scrollUntilVisible: { element: "Se connecter ou utiliser un code|Sign in or use a code" }
+      - tapOn: "Se connecter ou utiliser un code|Sign in or use a code"
+      - tapOn: "Se connecter|Sign in"
+      - tapOn: { id: "E-mail|Email" }
+      - inputText: ${EMAIL}
+      - tapOn: { id: "Mot de passe|Password" }
+      - inputText: ${PASSWORD}
+      - tapOn: { text: "Se connecter|Sign in", index: 0 }
+      - waitForAnimationToEnd
+      - tapOn: { text: "Se connecter|Sign in", index: 1, optional: true }
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Garde ce code"
+    commands:
+      - tapOn: "Je l'ai gardé"
+- runFlow:
+    when:
+      visible: "Plus tard"
+    commands:
+      - tapOn: "Plus tard"
+- runFlow:
+    when:
+      visible: "Passer"
+    commands:
+      - tapOn: "Passer"
+# Dismiss the account sheet opened by "Se connecter".
+- runFlow:
+    when:
+      visible: "Mon compte|My account"
+    commands:
+      - tapOn: "Fermer|Close"
+- extendedWaitUntil: { visible: "Ajouter un aliment.*|Add food.*", timeout: 30000 }

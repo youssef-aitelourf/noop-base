@@ -1,0 +1,30 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- launchApp:
+    clearState: true
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "NO"
+- runFlow:
+    file: ../nutrition/connect.yml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: ${PASSWORD}
+- tapOn: "Ajouter un aliment, Déjeuner"
+- tapOn: "Chercher"
+- inputText: "banane"
+- tapOn: "Banane, chair sans peau, crue.*"
+- tapOn: { text: "Ajouter", index: 0 }
+- extendedWaitUntil: { visible: "Banane, chair sans peau, crue.*", timeout: 20000 }
+- takeScreenshot: nutrition-dark-fr
+- tapOn: { id: "fork.knife" }
+- tapOn: { point: "12%, 97%" }
+- waitForAnimationToEnd
+- repeat:
+    times: 4
+    commands:
+      - swipe: { start: "50%,80%", end: "50%,25%" }
+- takeScreenshot: today-home-dark-fr

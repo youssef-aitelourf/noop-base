@@ -1,0 +1,3816 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    " | Note : \"%@\"" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " | Note: \"%@\""
+          }
+        }
+      }
+    },
+    "%@ (%@%% Recovery, %@ ms VFC)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (%@%% Recovery, %@ ms HRV)"
+          }
+        }
+      }
+    },
+    "%@ kcal, protéines %@ g, glucides nets %@ g, lipides %@ g" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kcal, protein %@ g, net carbs %@ g, fat %@ g"
+          }
+        }
+      }
+    },
+    ", impacts du Journal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", Journal impacts"
+          }
+        }
+      }
+    },
+    "- %@ (%@ min) : Strain %@, FC moy %@ bpm / max %@ bpm, %@ kcal, Z4-Z5 %@ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@ min): Strain %@, avg HR %@ bpm / max %@ bpm, %@ kcal, Z4-Z5 %@ min"
+          }
+        }
+      }
+    },
+    "- %@ (%@x) : %@%@%% Recovery, %@%@ ms VFC" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@x): %@%@%% Recovery, %@%@ ms HRV"
+          }
+        }
+      }
+    },
+    "- %@ (score en attente)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (score pending)"
+          }
+        }
+      }
+    },
+    "- %@ : %@ %@ (baseline %@ %@, écart %@%@, statut : %@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@: %@ %@ (baseline %@ %@, difference %@%@, status: %@)"
+          }
+        }
+      }
+    },
+    "- %@ : rien de noté (ne pas en conclure que rien n'a été mangé)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@: nothing logged (do not conclude that nothing was eaten)"
+          }
+        }
+      }
+    },
+    "=== IMPACTS MESURÉS DU JOURNAL (CORRÉLATIONS J+1) ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== MEASURED JOURNAL IMPACTS (NEXT-DAY CORRELATIONS) ==="
+          }
+        }
+      }
+    },
+    "=== NUTRITION (AUJOURD'HUI : %@, JOURNÉE EN COURS) ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== NUTRITION (TODAY: %@, DAY IN PROGRESS) ==="
+          }
+        }
+      }
+    },
+    "Accueil" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "Activité" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity"
+          }
+        }
+      }
+    },
+    "API Cloud" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloud API"
+          }
+        }
+      }
+    },
+    "Adresse invalide. Exemple : noop.example.com" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid address. Example: noop.example.com"
+          }
+        }
+      }
+    },
+    "Alcool" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcohol"
+          }
+        }
+      }
+    },
+    "Aliment introuvable." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Food not found."
+          }
+        }
+      }
+    },
+    "All Out / Pic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All out / Peak"
+          }
+        }
+      }
+    },
+    "Aucun déclencheur actif" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No active trigger"
+          }
+        }
+      }
+    },
+    "Aucune copie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No copy."
+          }
+        }
+      }
+    },
+    "Aucune habitude cochée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No habit ticked"
+          }
+        }
+      }
+    },
+    "Aucune note persistante enregistrée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No lasting note saved."
+          }
+        }
+      }
+    },
+    "Aucune séance enregistrée sur cette journée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No session recorded on this day."
+          }
+        }
+      }
+    },
+    "Aujourd'hui, noté jusqu'ici" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today, logged so far"
+          }
+        }
+      }
+    },
+    "Auto-détection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-detect"
+          }
+        }
+      }
+    },
+    "Blessure / Douleur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Injury / Pain"
+          }
+        }
+      }
+    },
+    "Bloc intensif, strain 15–19 et VFC solide" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard block, strain 15–19 and solid HRV"
+          }
+        }
+      }
+    },
+    "Bluetooth indisponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth unavailable"
+          }
+        }
+      }
+    },
+    "Bonne hydratation tout au long de la journée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good hydration through the day"
+          }
+        }
+      }
+    },
+    "Bonne séance de %@, sensations solides malgré la charge." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good %@ session, felt solid despite the load."
+          }
+        }
+      }
+    },
+    "Café, thé fort ou pré-workout tardif" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee, strong tea or late pre-workout"
+          }
+        }
+      }
+    },
+    "Caféine après 15h" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffeine after 3 pm"
+          }
+        }
+      }
+    },
+    "Calories dépensées jusqu'à maintenant : %@ kcal (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calories burned so far: %@ kcal (%@)"
+          }
+        }
+      }
+    },
+    "Ce modèle n'est pas proposé par ton serveur. Choisis-en un dans la liste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your server does not offer this model. Pick one from the list."
+          }
+        }
+      }
+    },
+    "Choisis une période de 1 à %lld jours." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a period of 1 to %lld days."
+          }
+        }
+      }
+    },
+    "Client ID, Client Secret et code OAuth requis." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client ID, Client Secret and OAuth code required."
+          }
+        }
+      }
+    },
+    "Cohérence cardiaque ou méditation 10+ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cardiac coherence or meditation 10+ min"
+          }
+        }
+      }
+    },
+    "Configuration WHOOP invalide : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid WHOOP configuration: %@"
+          }
+        }
+      }
+    },
+    "Connecté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connected"
+          }
+        }
+      }
+    },
+    "Connexion requise." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-in required."
+          }
+        }
+      }
+    },
+    "Connexion…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting…"
+          }
+        }
+      }
+    },
+    "Consommation d'alcool en soirée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinking alcohol in the evening"
+          }
+        }
+      }
+    },
+    "Dans la norme" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Within range"
+          }
+        }
+      }
+    },
+    "Date de copie dans le futur. Vérifie l'heure de ton iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The copy date is in the future. Check your iPhone's clock."
+          }
+        }
+      }
+    },
+    "Date impossible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible date."
+          }
+        }
+      }
+    },
+    "Deload, sommeil réparateur, récupérations 75–95%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deload, restorative sleep, recoveries of 75–95%"
+          }
+        }
+      }
+    },
+    "Demande invalide." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid request."
+          }
+        }
+      }
+    },
+    "Dernier poids saisi : %@ kg" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last weight entered: %@ kg"
+          }
+        }
+      }
+    },
+    "Données insuffisantes (< 2 occurrences par habitude)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough data (< 2 occurrences per habit)."
+          }
+        }
+      }
+    },
+    "Décodage des données WHOOP v2 impossible : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the WHOOP v2 data: %@"
+          }
+        }
+      }
+    },
+    "Déconnecté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnected"
+          }
+        }
+      }
+    },
+    "Dîner lourd moins de 2h avant le coucher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heavy dinner less than 2h before bed"
+          }
+        }
+      }
+    },
+    "E-mail ou mot de passe incorrect." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong email or password."
+          }
+        }
+      }
+    },
+    "En attente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting"
+          }
+        }
+      }
+    },
+    "Enregistrement illisible. Réessaie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recording can't be read. Try again."
+          }
+        }
+      }
+    },
+    "Enregistrement vide. Réessaie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recording is empty. Try again."
+          }
+        }
+      }
+    },
+    "Envoi trop volumineux." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The upload is too large."
+          }
+        }
+      }
+    },
+    "Erreur Keychain iOS (OSStatus %@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS Keychain error (OSStatus %@)."
+          }
+        }
+      }
+    },
+    "Erreur SQLite inconnue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown SQLite error"
+          }
+        }
+      }
+    },
+    "Erreur WHOOP (HTTP %lld) : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP error (HTTP %lld): %@"
+          }
+        }
+      }
+    },
+    "Erreur d'exécution SQLite (%d) : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite execution error (%d): %@"
+          }
+        }
+      }
+    },
+    "Erreur d'écriture SQLite (%d) : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite write error (%d): %@"
+          }
+        }
+      }
+    },
+    "Erreur de préparation SQLite (%d) : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite preparation error (%d): %@"
+          }
+        }
+      }
+    },
+    "Erreur serveur WHOOP (HTTP %lld)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP server error (HTTP %lld)."
+          }
+        }
+      }
+    },
+    "FC Repos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting HR"
+          }
+        }
+      }
+    },
+    "FC au repos nettement plus haute que d'habitude" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate clearly higher than usual"
+          }
+        }
+      }
+    },
+    "Faible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low"
+          }
+        }
+      }
+    },
+    "Fais-moi un bilan physiologique du jour." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Give me a physiological check for today."
+          }
+        }
+      }
+    },
+    "Fréquence cardiaque au repos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting heart rate"
+          }
+        }
+      }
+    },
+    "Fréquence respiratoire" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathing rate"
+          }
+        }
+      }
+    },
+    "Fréquence respiratoire plus haute que d'habitude (+%@ par minute)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathing rate higher than usual (+%@ per minute)"
+          }
+        }
+      }
+    },
+    "Heure impossible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible time."
+          }
+        }
+      }
+    },
+    "Hors norme" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Out of range"
+          }
+        }
+      }
+    },
+    "Hydratation 2.5L+" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water 2.5L+"
+          }
+        }
+      }
+    },
+    "Impossible d'encoder la valeur en UTF-8 pour le trousseau iOS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not encode the value in UTF-8 for the iOS Keychain."
+          }
+        }
+      }
+    },
+    "Initialisation…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starting…"
+          }
+        }
+      }
+    },
+    "Jambes lourdes et fatigue nerveuse accumulée en fin de bloc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heavy legs and nervous fatigue built up at the end of the block."
+          }
+        }
+      }
+    },
+    "Journal du jour : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's journal: %@"
+          }
+        }
+      }
+    },
+    "Journée calme orientée mobilité et cohérence cardiaque." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiet day focused on mobility and cardiac coherence."
+          }
+        }
+      }
+    },
+    "Journée mentalement intense ou charge forte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentally intense day or heavy load"
+          }
+        }
+      }
+    },
+    "La question est posée depuis la page « %@ » de l'app : si elle est vague, elle porte sur cette page." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The question is asked from the “%@” page of the app: if it is vague, it is about that page."
+          }
+        }
+      }
+    },
+    "La saisie en phrase n'est pas activée sur ton serveur. Cherche l'aliment dans la base." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentence entry is not turned on on your server. Search for the food in the food base."
+          }
+        }
+      }
+    },
+    "Le coach n'est pas activé sur ton serveur." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The coach is not enabled on your server."
+          }
+        }
+      }
+    },
+    "Le modèle ne répond pas. Réessaie, ou cherche l'aliment dans la base." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model is not answering. Try again, or search for the food in the food base."
+          }
+        }
+      }
+    },
+    "Le modèle ne répond pas. Réessaie, ou choisis un autre modèle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model is not answering. Try again, or pick another model."
+          }
+        }
+      }
+    },
+    "Le moins cher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cheapest"
+          }
+        }
+      }
+    },
+    "Le serveur a refusé la demande (%lld)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server refused the request (%lld)."
+          }
+        }
+      }
+    },
+    "Le serveur a répondu quelque chose d'inattendu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server answered something unexpected."
+          }
+        }
+      }
+    },
+    "Le serveur a une copie plus récente." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server has a newer copy."
+          }
+        }
+      }
+    },
+    "Les macros dépassent 100 g pour 100 g. Vérifie les valeurs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The macros add up to more than 100 g per 100 g. Check the values."
+          }
+        }
+      }
+    },
+    "Limite de messages au coach atteinte pour aujourd'hui. Reviens demain." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's coach message limit is reached. Come back tomorrow."
+          }
+        }
+      }
+    },
+    "Limite de phrases atteinte pour aujourd'hui. Cherche l'aliment dans la base." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You reached today's sentence limit. Search for the food in the food base."
+          }
+        }
+      }
+    },
+    "Limite de requêtes WHOOP atteinte (429). Réessaie dans un instant." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP request limit reached (429). Try again in a moment."
+          }
+        }
+      }
+    },
+    "Magnésium bisglycinate avant le coucher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnesium bisglycinate before bed"
+          }
+        }
+      }
+    },
+    "Magnésium le soir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magnesium in the evening"
+          }
+        }
+      }
+    },
+    "Maintien actif" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active maintenance"
+          }
+        }
+      }
+    },
+    "Modéré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderate"
+          }
+        }
+      }
+    },
+    "Non renseigné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not filled in"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note"
+          }
+        }
+      }
+    },
+    "Nutrition" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutrition"
+          }
+        }
+      }
+    },
+    "Objectif" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal"
+          }
+        }
+      }
+    },
+    "Objectif quotidien : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily goal: %@"
+          }
+        }
+      }
+    },
+    "Objectif quotidien : non défini" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily goal: not set"
+          }
+        }
+      }
+    },
+    "Optimal élevé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High optimal"
+          }
+        }
+      }
+    },
+    "Oxygène du sang (SpO2) bas : %@ %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low blood oxygen (SpO2): %@%%"
+          }
+        }
+      }
+    },
+    "Oxygène sanguin (SpO2)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blood oxygen (SpO2)"
+          }
+        }
+      }
+    },
+    "Physiologie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Physiology"
+          }
+        }
+      }
+    },
+    "Pic d'entraînement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peak training"
+          }
+        }
+      }
+    },
+    "Plus fin, plus cher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharper, more expensive"
+          }
+        }
+      }
+    },
+    "Produit inconnu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown product."
+          }
+        }
+      }
+    },
+    "Profil à compléter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile to complete."
+          }
+        }
+      }
+    },
+    "Protocole récupération complet : sauna + magnésium avant le coucher." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full recovery routine: sauna + magnesium before bed."
+          }
+        }
+      }
+    },
+    "Préférence" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preference"
+          }
+        }
+      }
+    },
+    "Rapide et économique" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast and cheap"
+          }
+        }
+      }
+    },
+    "Recherche WHOOP 4.0…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching for WHOOP 4.0…"
+          }
+        }
+      }
+    },
+    "Refresh token, Client ID et Client Secret requis." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh token, Client ID and Client Secret required."
+          }
+        }
+      }
+    },
+    "Repas introuvable." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meal not found."
+          }
+        }
+      }
+    },
+    "Repas tardif (< 2h)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Late meal (< 2h)"
+          }
+        }
+      }
+    },
+    "Respiration / Calme" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathing / Calm"
+          }
+        }
+      }
+    },
+    "Routine sportive régulière, majorité verte et jaune" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regular sport routine, mostly green and yellow"
+          }
+        }
+      }
+    },
+    "Récupération" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery"
+          }
+        }
+      }
+    },
+    "Récupération active" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active recovery"
+          }
+        }
+      }
+    },
+    "Réponds dans la langue du dernier message de l'athlète, même si la conversation, ses données ou ces consignes sont dans une autre. S'il est trop court pour le savoir, réponds en français." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer in the language of the athlete's last message, even if the conversation, the data or these instructions are in another one. If it is too short to tell, answer in English."
+          }
+        }
+      }
+    },
+    "Réponse réseau invalide du serveur WHOOP." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid network answer from the WHOOP server."
+          }
+        }
+      }
+    },
+    "Sommeil" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep"
+          }
+        }
+      }
+    },
+    "SQLite indisponible : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SQLite unavailable: %@"
+          }
+        }
+      }
+    },
+    "Sauna / Récupération" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauna / Recovery"
+          }
+        }
+      }
+    },
+    "Serveur injoignable. Vérifie ta connexion, puis réessaie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot reach the server. Check your connection, then try again."
+          }
+        }
+      }
+    },
+    "Session WHOOP expirée ou non autorisée (401). Reconnecte ton compte." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP session expired or not authorized (401). Reconnect your account."
+          }
+        }
+      }
+    },
+    "Session expirée. Reconnecte-toi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session expired. Sign in again."
+          }
+        }
+      }
+    },
+    "Session terminée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Session ended."
+          }
+        }
+      }
+    },
+    "Simulateur physiologique (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Physiology simulator (%@)"
+          }
+        }
+      }
+    },
+    "Soirée tardive, hydratation à surveiller demain." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Late night, watch your hydration tomorrow."
+          }
+        }
+      }
+    },
+    "Sommeil : %@ dormi sur %@ requis (Performance %@%%, Efficacité %@, Dette %@, Resp. %@). Stades : SWS profond %@ min, REM paradoxal %@ min, Léger %@ min, Éveil %@ min (%@ perturbations)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep: %@ slept out of %@ needed (Performance %@%%, Efficiency %@, Debt %@, Resp. %@). Stages: deep SWS %@ min, REM %@ min, Light %@ min, Awake %@ min (%@ disturbances)."
+          }
+        }
+      }
+    },
+    "Sommeil : Aucune nuit complète enregistrée pour cette date." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep: no full night recorded for this date."
+          }
+        }
+      }
+    },
+    "Stress élevé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High stress"
+          }
+        }
+      }
+    },
+    "Surentraînement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overreaching"
+          }
+        }
+      }
+    },
+    "Synchro mémoire…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syncing memory…"
+          }
+        }
+      }
+    },
+    "Synthétique" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example data"
+          }
+        }
+      }
+    },
+    "Séance de sauna, mobilité ou bain froid" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauna, mobility or ice bath session"
+          }
+        }
+      }
+    },
+    "Température cutanée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skin temperature"
+          }
+        }
+      }
+    },
+    "Température cutanée plus haute que d'habitude (+%@ °C)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skin temperature higher than usual (+%@ °C)"
+          }
+        }
+      }
+    },
+    "Ton serveur n'a pas répondu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your server did not answer."
+          }
+        }
+      }
+    },
+    "Trop d'essais. Attends quelques minutes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many tries. Wait a few minutes."
+          }
+        }
+      }
+    },
+    "Tu as atteint la limite de produits ajoutés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You reached the limit of added products."
+          }
+        }
+      }
+    },
+    "URL WHOOP invalide : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid WHOOP URL: %@"
+          }
+        }
+      }
+    },
+    "Un objectif commence aujourd'hui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A goal starts today."
+          }
+        }
+      }
+    },
+    "Une portion a besoin d'un nom et d'un poids." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A serving needs a name and a weight."
+          }
+        }
+      }
+    },
+    "VFC" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV"
+          }
+        }
+      }
+    },
+    "VFC en baisse, FC repos élevée, dette de sommeil" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV falling, high resting HR, sleep debt"
+          }
+        }
+      }
+    },
+    "VFC nettement plus basse que d'habitude" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV clearly lower than usual"
+          }
+        }
+      }
+    },
+    "Variabilité FC (RMSSD)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heart rate variability (RMSSD)"
+          }
+        }
+      }
+    },
+    "Vigilance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch"
+          }
+        }
+      }
+    },
+    "Voici ma proposition." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Here is my suggestion."
+          }
+        }
+      }
+    },
+    "Vérifie ta date de naissance." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your date of birth."
+          }
+        }
+      }
+    },
+    "WHOOP 4.0 Live (API officielle v2)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP 4.0 Live (official API v2)"
+          }
+        }
+      }
+    },
+    "Zone Jaune" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow zone"
+          }
+        }
+      }
+    },
+    "Zone Rouge" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red zone"
+          }
+        }
+      }
+    },
+    "Zone Verte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green zone"
+          }
+        }
+      }
+    },
+    "[Proposition %@ : %@]" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Suggestion %@: %@]"
+          }
+        }
+      }
+    },
+    "_Note : %@ Réponse générée par le moteur physiologique local._" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "_Note: %@ Answer generated by the local physiological engine._"
+          }
+        }
+      }
+    },
+    "acceptée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accepted"
+          }
+        }
+      }
+    },
+    "déjeuner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lunch"
+          }
+        }
+      }
+    },
+    "dîner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dinner"
+          }
+        }
+      }
+    },
+    "estimées" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "estimated"
+          }
+        }
+      }
+    },
+    "mesurées" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "measured"
+          }
+        }
+      }
+    },
+    "petit-déjeuner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "breakfast"
+          }
+        }
+      }
+    },
+    "refusée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "declined"
+          }
+        }
+      }
+    },
+    "sans réponse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no answer"
+          }
+        }
+      }
+    },
+    "À surveiller" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To watch"
+          }
+        }
+      }
+    },
+    "Écrans dans la dernière heure avant de dormir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screens in the last hour before sleep"
+          }
+        }
+      }
+    },
+    "Écrans tardifs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Late screens"
+          }
+        }
+      }
+    },
+    "Élevé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
+          }
+        }
+      }
+    },
+    "Équilibré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanced"
+          }
+        }
+      }
+    },
+    "Avec le bracelet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the strap"
+          }
+        }
+      }
+    },
+    "Apple Santé n'est pas activé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health is off"
+          }
+        }
+      }
+    },
+    "Rien dans Apple Santé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing in Apple Health"
+          }
+        }
+      }
+    },
+    "Pas encore calculé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not calculated yet"
+          }
+        }
+      }
+    },
+    "VFC (SDNN)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV (SDNN)"
+          }
+        }
+      }
+    },
+    "Tu es un coach de performance physiologique et de récupération.\nRéponds en français naturel, précis, athlétique et directement exploitable.\nSeules les données ci-dessous existent. Tout le reste est inconnu : ne le devine pas, ne le remplace pas par une moyenne et dis qu'il manque. La recovery et le strain ne viennent que du bracelet WHOOP. La VFC d'Apple Santé (SDNN) ne se compare jamais à celle de WHOOP (RMSSD)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are a physiological performance and recovery coach.\nAnswer in English: natural, precise, athletic and directly actionable.\nOnly the data below exists. Everything else is unknown: do not guess it, do not replace it with an average, and say it is missing. Recovery and strain only come from the WHOOP strap. Apple Health HRV (SDNN) is never compared with WHOOP HRV (RMSSD)."
+          }
+        }
+      }
+    },
+    "Athlète : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Athlete: %@"
+          }
+        }
+      }
+    },
+    "Taille : %@ m" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height: %@ m"
+          }
+        }
+      }
+    },
+    "FC max : %@ bpm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max HR: %@ bpm"
+          }
+        }
+      }
+    },
+    "Poids : %@ kg (saisi le %@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight: %@ kg (entered on %@)"
+          }
+        }
+      }
+    },
+    "=== PROFIL ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== PROFILE ==="
+          }
+        }
+      }
+    },
+    "Aucune mesure pour ce jour." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No measurement for this day."
+          }
+        }
+      }
+    },
+    "=== JOURNÉE SÉLECTIONNÉE (%@) ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== SELECTED DAY (%@) ==="
+          }
+        }
+      }
+    },
+    "=== TÉLÉMÉTRIE ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== TELEMETRY ==="
+          }
+        }
+      }
+    },
+    "=== TENDANCES SUR 7 JOURS ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== 7-DAY TRENDS ==="
+          }
+        }
+      }
+    },
+    "- %@ (%@x) : %@%% Recovery, %@ ms VFC" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@x): %@%% Recovery, %@ ms HRV"
+          }
+        }
+      }
+    },
+    "=== MÉMOIRE ATHLÈTE (OBJECTIFS, BLESSURES, PRÉFÉRENCES) ===" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== ATHLETE MEMORY (GOALS, INJURIES, PREFERENCES) ==="
+          }
+        }
+      }
+    },
+    "La recovery et le strain viennent du bracelet WHOOP." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery and strain come from the WHOOP strap."
+          }
+        }
+      }
+    },
+    "- Recovery : %@%% (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Recovery: %@%% (%@)"
+          }
+        }
+      }
+    },
+    "- VFC (RMSSD) : %@ ms" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- HRV (RMSSD): %@ ms"
+          }
+        }
+      }
+    },
+    "- FC repos : %@ bpm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Resting HR: %@ bpm"
+          }
+        }
+      }
+    },
+    "- SpO2 : %@ %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- SpO2: %@ %%"
+          }
+        }
+      }
+    },
+    "- Temp. cutanée : %@ °C" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Skin temp.: %@ °C"
+          }
+        }
+      }
+    },
+    "- Sommeil : %@ dormi sur %@ requis (performance %@%%, efficacité %@%%)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Sleep: %@ asleep out of %@ needed (performance %@%%, efficiency %@%%)"
+          }
+        }
+      }
+    },
+    "- Stades : profond %@ min, REM %@ min, léger %@ min, éveil %@ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Stages: deep %@ min, REM %@ min, light %@ min, awake %@ min"
+          }
+        }
+      }
+    },
+    "- Fréquence respiratoire : %@ par minute" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Breathing rate: %@ per minute"
+          }
+        }
+      }
+    },
+    "- Strain : %@ / 21" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Strain: %@ / 21"
+          }
+        }
+      }
+    },
+    "- Cible Strain : %@–%@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Strain target: %@–%@ (%@)"
+          }
+        }
+      }
+    },
+    "- Dépense : %@ kcal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Burned: %@ kcal"
+          }
+        }
+      }
+    },
+    "- %@ (%@ min) : Strain %@, FC moy %@ bpm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@ min): Strain %@, avg HR %@ bpm"
+          }
+        }
+      }
+    },
+    "Bracelet WHOOP 4.0 :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP 4.0 strap:"
+          }
+        }
+      }
+    },
+    "Compte WHOOP :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP account:"
+          }
+        }
+      }
+    },
+    "- Sommeil : %@ dormi, sans score" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Sleep: %@ asleep, no score"
+          }
+        }
+      }
+    },
+    "- Sommeil profond : %@ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Deep sleep: %@ min"
+          }
+        }
+      }
+    },
+    "- Sommeil REM : %@ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- REM sleep: %@ min"
+          }
+        }
+      }
+    },
+    "- VFC (SDNN) : %@ ms" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- HRV (SDNN): %@ ms"
+          }
+        }
+      }
+    },
+    "- Temp. au poignet la nuit : %@ °C" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Wrist temp. at night: %@ °C"
+          }
+        }
+      }
+    },
+    "- Pas : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- Steps: %@"
+          }
+        }
+      }
+    },
+    "- %@ (%@ min)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@ min)"
+          }
+        }
+      }
+    },
+    "iPhone et Apple Santé :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone and Apple Health:"
+          }
+        }
+      }
+    },
+    "HRV z-score" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV z-score"
+          }
+        }
+      }
+    },
+    "HRV CV 7j" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HRV CV 7d"
+          }
+        }
+      }
+    },
+    "RHR z-score" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RHR z-score"
+          }
+        }
+      }
+    },
+    "Charge aiguë 7j" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7-day acute load"
+          }
+        }
+      }
+    },
+    "Charge chronique 28j" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "28-day chronic load"
+          }
+        }
+      }
+    },
+    "Monotonie 7j" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7-day monotony"
+          }
+        }
+      }
+    },
+    "Dérive circadienne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circadian drift"
+          }
+        }
+      }
+    },
+    "Risque maladie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illness risk"
+          }
+        }
+      }
+    },
+    "- %@ : %@ %@ (%@ jours)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@: %@ %@ (%@ days)"
+          }
+        }
+      }
+    },
+    "VFC RMSSD (WHOOP)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RMSSD HRV (WHOOP)"
+          }
+        }
+      }
+    },
+    "FC repos (WHOOP)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting HR (WHOOP)"
+          }
+        }
+      }
+    },
+    "Sommeil (Apple Santé)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep (Apple Health)"
+          }
+        }
+      }
+    },
+    "FC repos (Apple Santé)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resting HR (Apple Health)"
+          }
+        }
+      }
+    },
+    "VFC SDNN (Apple Santé)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SDNN HRV (Apple Health)"
+          }
+        }
+      }
+    },
+    "Mes données" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My data"
+          }
+        }
+      }
+    },
+    "Tu es un coach de performance physiologique et de récupération basé sur les données WHOOP 4.0 et la science du sport (Plews/Buchheit, Gabbett, Foster, Seiler).\nRéponds en français naturel, précis, athlétique et directement exploitable.\nFonde tes conseils sur les chiffres réels du dossier ci-dessous, sans les réciter (Recovery, Strain, VFC/HRV, ln(rMSSD), CV VFC, ACWR, Monotonie, Polarisation 80/20, SWS, REM, dérive circadienne, risques biométriques%@ et mémoire athlète).\n\n=== PROFIL ATHLÈTE & SOURCE ===\nAthlète : %@ %@\nMensurations : %@, %@, FC max %@ bpm\nSource des données : %@\n\n=== JOURNÉE SÉLECTIONNÉE (%@) ===\nRecovery : %@ (%@) | VFC : %@ | FC repos : %@ | SpO2 : %@ | Temp. cutanée : %@\nCible Strain recommandée : %@–%@ (%@)\nStrain du cycle : %@ | Dépense : %@ kcal\n%@%@\n\n=== TÉLÉMÉTRIE PHYSIOLOGIQUE AVANCÉE (SPORTS SCIENCE) ===\n- Système Nerveux Autonome (Plews & Buchheit) : ln(rMSSD) jour %@ | moy 7j %@ | baseline 28j %@ | HRV z-score %@ | HRV CV 7j %@ (stable < 8%%) | RHR z-score %@\n- Charge & Adaptation (Gabbett / Foster) : Charge aiguë 7j %@ | Charge chronique 28j %@ | ACWR %@ (zone optimale 0.8–1.3 ; >1.5 surcharge) | Indice de monotonie 7j %@ (alerte >2.0) | Séances 7j : %@\n- Polarisation 7j (Seiler 80/20) : Z1 %@ min, Z2 %@ min, Z3 %@ min, Z4 %@ min, Z5 %@ min | Basse intensité (Z1+Z2) : %@\n- Architecture Sommeil & Circadienne : SWS profond %@ (cible 15–22%%) | REM %@ (cible 20–25%%) | Dérive circadienne 7j (midpoint drift) : %@ | Perturbations : %@\n- Détection Précoce Maladie & Stress : Risque %@ | Écart Temp. %@ | Écart Resp. %@ | SpO2 %@ | Déclencheurs : %@\n\n=== MÉMOIRE ATHLÈTE (OBJECTIFS, BLESSURES, PRÉFÉRENCES) ===\n%@\n\n=== SÉANCES DU JOUR ===\n%@\n\n=== HEALTH MONITOR WHOOP 4.0 (DERNIER JOUR) ===\n%@\n\n=== TENDANCES 7 JOURS VS BASELINE 30 JOURS ===\n- Recovery moyenne : 7j %@ vs 30j %@\n- VFC (HRV) moyenne : 7j %@ vs 30j %@ (±%@ ms)\n- FC repos (RHR) moyenne : 7j %@ vs 30j %@ (±%@ bpm)\n- Strain moyen : 7j %@ vs 30j %@\n- Sommeil moyen 30j : %@ (Perf. %@) | Dette moyenne 7j : %@ min%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are a physiological performance and recovery coach, working from WHOOP 4.0 data and sport science (Plews/Buchheit, Gabbett, Foster, Seiler).\nAnswer in English: natural, precise, athletic and directly usable.\nBase your advice on the real numbers of the file below, without reciting them (Recovery, Strain, HRV, ln(rMSSD), HRV CV, ACWR, Monotony, 80/20 polarization, SWS, REM, circadian drift, biometric risks%@ and athlete memory).\n\n=== ATHLETE PROFILE & SOURCE ===\nAthlete: %@ %@\nMeasurements: %@, %@, max HR %@ bpm\nData source: %@\n\n=== SELECTED DAY (%@) ===\nRecovery: %@ (%@) | HRV: %@ | Resting HR: %@ | SpO2: %@ | Skin temp.: %@\nRecommended Strain target: %@–%@ (%@)\nCycle Strain: %@ | Energy burned: %@ kcal\n%@%@\n\n=== ADVANCED PHYSIOLOGICAL TELEMETRY (SPORTS SCIENCE) ===\n- Autonomic Nervous System (Plews & Buchheit): ln(rMSSD) day %@ | 7d avg %@ | 28d baseline %@ | HRV z-score %@ | HRV CV 7d %@ (steady < 8%%) | RHR z-score %@\n- Load & Adaptation (Gabbett / Foster): acute load 7d %@ | chronic load 28d %@ | ACWR %@ (optimal zone 0.8–1.3; >1.5 overload) | monotony index 7d %@ (alert >2.0) | sessions 7d: %@\n- Polarization 7d (Seiler 80/20): Z1 %@ min, Z2 %@ min, Z3 %@ min, Z4 %@ min, Z5 %@ min | Low intensity (Z1+Z2): %@\n- Sleep Architecture & Circadian: deep SWS %@ (target 15–22%%) | REM %@ (target 20–25%%) | circadian drift 7d (midpoint drift): %@ | Disturbances: %@\n- Early Illness & Stress Detection: Risk %@ | Temp. gap %@ | Resp. gap %@ | SpO2 %@ | Triggers: %@\n\n=== ATHLETE MEMORY (GOALS, INJURIES, PREFERENCES) ===\n%@\n\n=== TODAY'S SESSIONS ===\n%@\n\n=== WHOOP 4.0 HEALTH MONITOR (LAST DAY) ===\n%@\n\n=== 7-DAY TRENDS VS 30-DAY BASELINE ===\n- Average Recovery: 7d %@ vs 30d %@\n- Average HRV: 7d %@ vs 30d %@ (±%@ ms)\n- Average resting HR: 7d %@ vs 30d %@ (±%@ bpm)\n- Average Strain: 7d %@ vs 30d %@\n- Average sleep 30d: %@ (Perf. %@) | Average debt 7d: %@ min%@"
+          }
+        }
+      }
+    },
+    "Regarde ci-dessous." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See below."
+          }
+        }
+      }
+    },
+    "Je n'ai rien à te montrer pour ça." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have nothing to show you for that."
+          }
+        }
+      }
+    },
+    "Ce soir, vise %@ au lit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonight, aim for %@ in bed."
+          }
+        }
+      }
+    },
+    "Repos aujourd'hui : ton corps montre des signes anormaux." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest today: your body shows unusual signs."
+          }
+        }
+      }
+    },
+    "Surveille tes symptômes pendant 48 h." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch your symptoms for 48 h."
+          }
+        }
+      }
+    },
+    "Allège : tu as beaucoup forcé ces jours-ci." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ease off: you have pushed hard lately."
+          }
+        }
+      }
+    },
+    "Garde une séance courte et facile." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep any session short and easy."
+          }
+        }
+      }
+    },
+    "À surveiller : %@, hors de ta normale." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To watch: %@, outside your normal."
+          }
+        }
+      }
+    },
+    "Pas d'intensité : ton corps montre des signes anormaux." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No intensity: your body shows unusual signs."
+          }
+        }
+      }
+    },
+    "Repose-toi et surveille tes symptômes pendant 48 h." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest and watch your symptoms for 48 h."
+          }
+        }
+      }
+    },
+    "Échauffement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm-up"
+          }
+        }
+      }
+    },
+    "10 min, tranquille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 min, easy"
+          }
+        }
+      }
+    },
+    "Retour au calme" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cool-down"
+          }
+        }
+      }
+    },
+    "5 à 10 min, très facile" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 to 10 min, very easy"
+          }
+        }
+      }
+    },
+    "Endurance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endurance"
+          }
+        }
+      }
+    },
+    "30 à 45 min entre %@ et %@ bpm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 to 45 min between %@ and %@ bpm"
+          }
+        }
+      }
+    },
+    "Séance très légère : ta récupération est basse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very light session: your recovery is low."
+          }
+        }
+      }
+    },
+    "Marche active" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brisk walk"
+          }
+        }
+      }
+    },
+    "30 à 40 min sous %@ bpm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 to 40 min under %@ bpm"
+          }
+        }
+      }
+    },
+    "Mobilité" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mobility"
+          }
+        }
+      }
+    },
+    "10 min, sans forcer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 min, gently"
+          }
+        }
+      }
+    },
+    "Évite tout effort intense aujourd'hui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avoid any hard effort today."
+          }
+        }
+      }
+    },
+    "Séance d'endurance aujourd'hui, sans forcer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endurance session today, without pushing."
+          }
+        }
+      }
+    },
+    "Feu vert pour une séance intense." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green light for a hard session."
+          }
+        }
+      }
+    },
+    "Intervalles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervals"
+          }
+        }
+      }
+    },
+    "5 x 3 min entre %@ et %@ bpm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 x 3 min between %@ and %@ bpm"
+          }
+        }
+      }
+    },
+    "2 min faciles entre chaque" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 min easy between each"
+          }
+        }
+      }
+    },
+    "Change un peu de type de séance." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vary your sessions a bit."
+          }
+        }
+      }
+    },
+    "Séance du jour" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's session"
+          }
+        }
+      }
+    },
+    "Tu as du sommeil en retard : une sieste de 20 min aide." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are short of sleep: a 20 min nap helps."
+          }
+        }
+      }
+    },
+    "Tu as peu de sommeil en retard." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have little sleep to catch up."
+          }
+        }
+      }
+    },
+    "Couche-toi vers %@ pour te lever à 7 h." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to bed around %@ to get up at 7."
+          }
+        }
+      }
+    },
+    "Pas de café après 15 h." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No coffee after 3 pm."
+          }
+        }
+      }
+    },
+    "Repos : ton corps montre des signes anormaux." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest: your body shows unusual signs."
+          }
+        }
+      }
+    },
+    "Surveille tes symptômes pendant 48 h et bois assez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch your symptoms for 48 h and drink enough."
+          }
+        }
+      }
+    },
+    "Allège pendant 2 à 3 jours et dors plus." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ease off for 2 to 3 days and sleep more."
+          }
+        }
+      }
+    },
+    "Tu peux garder ton rythme." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can keep your pace."
+          }
+        }
+      }
+    },
+    "Tu montres des signes de fatigue." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You show signs of fatigue."
+          }
+        }
+      }
+    },
+    "Pas de signe de surmenage aujourd'hui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sign of overtraining today."
+          }
+        }
+      }
+    },
+    "Une mesure sort de ta normale." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One measure is outside your normal."
+          }
+        }
+      }
+    },
+    "Reste prudent à l'entraînement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Train carefully."
+          }
+        }
+      }
+    },
+    "À limiter : %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut down on: %@."
+          }
+        }
+      }
+    },
+    "Ce qui t'aide le plus : %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What helps you most: %@."
+          }
+        }
+      }
+    },
+    "Ton journal ne dit encore rien de net." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your journal shows nothing clear yet."
+          }
+        }
+      }
+    },
+    "Note tes habitudes chaque soir." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log your habits each evening."
+          }
+        }
+      }
+    },
+    "Feu vert pour une grosse journée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green light for a big day."
+          }
+        }
+      }
+    },
+    "Journée modérée : ta récupération est moyenne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderate day: your recovery is average."
+          }
+        }
+      }
+    },
+    "Journée calme : ta récupération est basse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiet day: your recovery is low."
+          }
+        }
+      }
+    },
+    "Fais ta séance la plus dure aujourd'hui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do your hardest session today."
+          }
+        }
+      }
+    },
+    "Reste en endurance, tu dois pouvoir parler." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stick to endurance, you should be able to talk."
+          }
+        }
+      }
+    },
+    "Marche ou bouge doucement, sans forcer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk or move gently, without pushing."
+          }
+        }
+      }
+    },
+    "Vise un strain entre %@ et %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aim for a strain between %@ and %@."
+          }
+        }
+      }
+    },
+    "Attention : %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Careful: %@."
+          }
+        }
+      }
+    },
+    "Je n'ai aucune mesure pour ce jour." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have no measure for this day."
+          }
+        }
+      }
+    },
+    "Il me manque ta recovery pour te conseiller." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I need your recovery to advise you."
+          }
+        }
+      }
+    },
+    "Elle vient du bracelet WHOOP : je ne l'invente pas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It comes from the WHOOP strap: I don't make it up."
+          }
+        }
+      }
+    },
+    "Des mesures manquent : je ne les invente pas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some measures are missing: I don't make them up."
+          }
+        }
+      }
+    },
+    "récupération" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "recovery"
+          }
+        }
+      }
+    },
+    "strain" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "strain"
+          }
+        }
+      }
+    },
+    "sommeil" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sleep"
+          }
+        }
+      }
+    },
+    "FC au repos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "resting HR"
+          }
+        }
+      }
+    },
+    "oxygène du sang" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "blood oxygen"
+          }
+        }
+      }
+    },
+    "fréquence respiratoire" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "respiratory rate"
+          }
+        }
+      }
+    },
+    "pas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "steps"
+          }
+        }
+      }
+    },
+    "poids" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "weight"
+          }
+        }
+      }
+    },
+    "température de la peau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "skin temperature"
+          }
+        }
+      }
+    },
+    "calories dépensées" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "calories burned"
+          }
+        }
+      }
+    },
+    "calories mangées" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "calories eaten"
+          }
+        }
+      }
+    },
+    "protéines" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "protein"
+          }
+        }
+      }
+    },
+    "lipides" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fat"
+          }
+        }
+      }
+    },
+    "glucides nets" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "net carbs"
+          }
+        }
+      }
+    },
+    "courbe %@ sur %@ jours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chart of %@ over %@ days"
+          }
+        }
+      }
+    },
+    "chiffres du jour : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "today's figures: %@"
+          }
+        }
+      }
+    },
+    "mangé aujourd'hui contre l'objectif" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eaten today against the goal"
+          }
+        }
+      }
+    },
+    "plan « %@ » : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "plan “%@”: %@"
+          }
+        }
+      }
+    },
+    "[Affiché : %@]" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Shown: %@]"
+          }
+        }
+      }
+    },
+    "<show>{\"type\":\"trend\",\"metrics\":[\"recovery\"],\"days\":7}</show> : courbe de 1 ou 2 mesures sur 7, 14 ou 30 jours, avec au moins 2 jours mesurés ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<show>{\"type\":\"trend\",\"metrics\":[\"recovery\"],\"days\":7}</show>: chart of 1 or 2 measures over 7, 14 or 30 days, with at least 2 measured days;"
+          }
+        }
+      }
+    },
+    "<show>{\"type\":\"figures\",\"metrics\":[\"recovery\",\"sleep\"]}</show> : 1 à 4 chiffres du jour ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<show>{\"type\":\"figures\",\"metrics\":[\"recovery\",\"sleep\"]}</show>: 1 to 4 figures of the day;"
+          }
+        }
+      }
+    },
+    "<show>{\"type\":\"macros\"}</show> : mangé aujourd'hui contre l'objectif ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<show>{\"type\":\"macros\"}</show>: eaten today against the goal;"
+          }
+        }
+      }
+    },
+    "<show>{\"type\":\"plan\",\"title\":\"Séance du jour\",\"steps\":[{\"label\":\"Échauffement\",\"detail\":\"10 min, tranquille\"},{\"label\":\"Course\",\"detail\":\"25 min, tu peux parler\"}]}</show> : 2 à 6 étapes ; title 60 caractères au plus, label 40, detail 80." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<show>{\"type\":\"plan\",\"title\":\"Today's session\",\"steps\":[{\"label\":\"Warm-up\",\"detail\":\"10 min, easy\"},{\"label\":\"Run\",\"detail\":\"25 min, you can talk\"}]}</show>: 2 to 6 steps; title 60 characters at most, label 40, detail 80."
+          }
+        }
+      }
+    },
+    "=== FORME DE LA RÉPONSE (PASSE AVANT TOUT LE RESTE) ===\nL'athlète lit sur son téléphone. Tutoie, avec des mots simples.\n- Première ligne : la réponse, 12 mots au plus, sans titre ni #.\n- Avec un visuel : ensuite une seule phrase de 15 mots au plus, sans aucun chiffre, qui dit pourquoi ou quoi faire. Sans visuel : 2 phrases courtes. Jamais de puces.\n- 35 mots en tout, 120 seulement si l'athlète demande des détails.\n- Le visuel montre déjà les chiffres et les étapes : ne les écris pas.\n- Pas de jargon (ACWR, z-score, ln(rMSSD), CV, Z2) sauf si l'athlète emploie le mot.\n- Une tendance se juge en comparant les moyennes, jamais sur un seul jour.\n- Une donnée manque : dis-le en une phrase, n'invente rien.\n- Risque de maladie ou de surcharge : dis-le clairement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== SHAPE OF THE ANSWER (COMES BEFORE EVERYTHING ELSE) ===\nThe athlete reads on a phone. Speak to them directly, in simple words.\n- First line: the answer, 12 words at most, no heading, no #.\n- With a visual: then a single sentence of 15 words at most, without any figure, saying why or what to do. Without a visual: 2 short sentences. Never bullets.\n- 35 words in all, 120 only if the athlete asks for details.\n- The visual already shows the figures and the steps: do not write them.\n- No jargon (ACWR, z-score, ln(rMSSD), CV, Z2) unless the athlete uses the word.\n- Judge a trend by comparing the averages, never on a single day.\n- Missing data: say so in one sentence, make nothing up.\n- Risk of illness or overload: say it clearly."
+          }
+        }
+      }
+    },
+    "=== VISUELS ===\nPour afficher un visuel, écris une balise sur sa propre ligne : l'app la remplace par un dessin avec les vraies valeurs. N'écris jamais de valeur dans une balise. 2 visuels au plus. Ne parle pas de ces balises." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== VISUALS ===\nTo show a visual, write a tag on its own line: the app replaces it with a drawing of the real values. Never write a value in a tag. 2 visuals at most. Do not talk about these tags."
+          }
+        }
+      }
+    },
+    "Aucune mesure ne peut être dessinée : seul plan reste possible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No measure can be drawn: only plan is possible."
+          }
+        }
+      }
+    },
+    "- %@ (%@) : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@): %@"
+          }
+        }
+      }
+    },
+    ", dont le jour choisi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", including the selected day"
+          }
+        }
+      }
+    },
+    "Mesures dessinables (jours mesurés sur 30) :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measures that can be drawn (measured days out of 30):"
+          }
+        }
+      }
+    },
+    "Ce soir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tonight"
+          }
+        }
+      }
+    },
+    "Dîner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dinner"
+          }
+        }
+      }
+    },
+    "léger" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "light"
+          }
+        }
+      }
+    },
+    "Coucher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedtime"
+          }
+        }
+      }
+    },
+    "plus tôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "earlier"
+          }
+        }
+      }
+    },
+    "Exemple de réponse :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example answer:"
+          }
+        }
+      }
+    },
+    "Journée calme aujourd'hui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiet day today."
+          }
+        }
+      }
+    },
+    "Marche 30 minutes et couche-toi tôt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk 30 minutes and go to bed early."
+          }
+        }
+      }
+    },
+    ", moyenne 30 jours %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", 30-day average %@"
+          }
+        }
+      }
+    },
+    ", 7 derniers jours %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", last 7 days %@"
+          }
+        }
+      }
+    },
+    "=== PROPOSITIONS ===\nTu PEUX faire tous les changements de la liste « Actions » : propose-les, l'athlète les valide avec un bouton. Ne dis jamais que tu ne peux pas changer ce qu'elle couvre, ne l'envoie pas le faire à la main, n'écris jamais « noté », « corrigé », « supprimé » ni « enregistré » : rien ne change avant son accord. Écris plutôt « Voici ta séance, à valider. »\n- Propose s'il le demande, ou s'il dit ce qu'il a mangé, fait ou pesé.\n- Avec des propositions : une seule phrase courte, puis les balises à la fin, une par ligne, 6 au plus. N'en parle pas.\n- Utilise seulement les références des listes ci-dessous (F, S, W, M).\n- Une séance déjà faite va dans une action « session », jamais dans un visuel « plan ».\n- N'invente ni charge, ni répétitions, ni valeur nutritionnelle (l'app cherche les aliments dans sa base). Un champ qu'il n'a pas dit s'omet : heure, durée, repas. Séance « ce matin » sans heure : moment (morning, midday, afternoon, evening), pas time.\n- Dates AAAA-MM-JJ, heures HH:MM, jamais dans le futur." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "=== SUGGESTIONS ===\nYou CAN make every change in the “Actions” list: suggest them, the athlete confirms them with a button. Never say you cannot change something it covers, never send them to do it by hand, never write “noted”, “corrected”, “deleted” or “saved”: nothing changes before they agree. Write “Here is your session, to confirm.” instead.\n- Suggest when they ask, or when they say what they ate, did or weighed.\n- With suggestions: one short sentence only, then the tags at the end, one per line, 6 at most. Do not mention them.\n- Use only the references of the lists below (F, S, W, M).\n- A session already done goes in a “session” action, never in a “plan” visual.\n- Never invent a load, repetitions or a nutrition value (the app looks foods up in its base). Leave out a field they did not say: time, duration, meal. A session “this morning” without a time: moment (morning, midday, afternoon, evening), not time.\n- Dates YYYY-MM-DD, times HH:MM, never in the future."
+          }
+        }
+      }
+    },
+    "Maintenant : %@ %@, %@. Hier : %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now: %@ %@, %@. Yesterday: %@."
+          }
+        }
+      }
+    },
+    "Séances :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessions:"
+          }
+        }
+      }
+    },
+    "Pesées :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weigh-ins:"
+          }
+        }
+      }
+    },
+    "Mémoire :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memory:"
+          }
+        }
+      }
+    },
+    "Dernières décisions :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest decisions:"
+          }
+        }
+      }
+    },
+    "échec, rien d'enregistré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "failed, nothing saved"
+          }
+        }
+      }
+    },
+    "Actions (le « ? » marque un champ facultatif, à omettre) :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions (“?” marks an optional field, leave it out):"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"delete_food\",\"items\":[\"F2\"]}</action> supprimer des aliments ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"delete_food\",\"items\":[\"F2\"]}</action> delete foods;"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"goals\",\"protein\":160,\"net_carbs\":200,\"fat\":70}</action> nouvel objectif, les trois macros en grammes (kcal = 4 x protéines + 4 x glucides nets + 9 x lipides) ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"goals\",\"protein\":160,\"net_carbs\":200,\"fat\":70}</action> new goal, the three macros in grams (kcal = 4 x protein + 4 x net carbs + 9 x fat);"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"weight\",\"kilograms\":74.8,\"date\":\"?\"}</action> noter son poids ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"weight\",\"kilograms\":74.8,\"date\":\"?\"}</action> log their weight;"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"delete_weight\",\"item\":\"W1\"}</action> supprimer une pesée ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"delete_weight\",\"item\":\"W1\"}</action> delete a weigh-in;"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"session\",\"sport\":45,\"date\":\"?\",\"time\":\"?\",\"moment\":\"?\",\"minutes\":\"?\",\"exercises\":[{\"name\":\"Développé couché\",\"sets\":4,\"reps\":\"8\",\"kilograms\":\"?\",\"note\":\"lourd\"}],\"note\":\"?\"}</action> noter une séance faite, avec tous ses exercices (un superset se dit dans note) ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"session\",\"sport\":45,\"date\":\"?\",\"time\":\"?\",\"moment\":\"?\",\"minutes\":\"?\",\"exercises\":[{\"name\":\"Bench press\",\"sets\":4,\"reps\":\"8\",\"kilograms\":\"?\",\"note\":\"heavy\"}],\"note\":\"?\"}</action> log a session done, with all its exercises (say a superset in note);"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"edit_session\",\"item\":\"S1\",\"minutes\":75}</action> changer une séance, avec les champs de session qui changent (exercises remplace toute la liste) ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"edit_session\",\"item\":\"S1\",\"minutes\":75}</action> change a session, with the session fields that change (exercises replaces the whole list);"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"delete_session\",\"item\":\"S1\"}</action> supprimer une séance ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"delete_session\",\"item\":\"S1\"}</action> delete a session;"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"journal\",\"date\":\"?\",\"habits\":{\"alcohol\":true},\"notes\":\"?\"}</action> remplir le journal ; habitudes : %@ ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"journal\",\"date\":\"?\",\"habits\":{\"alcohol\":true},\"notes\":\"?\"}</action> fill the journal; habits: %@;"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"remember\",\"category\":\"goal\",\"content\":\"...\"}</action> retenir une chose durable (goal, injury, preference, physiology, note) ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"remember\",\"category\":\"goal\",\"content\":\"...\"}</action> remember something lasting (goal, injury, preference, physiology, note);"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"forget\",\"item\":\"M1\"}</action> oublier une note." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"forget\",\"item\":\"M1\"}</action> forget a note."
+          }
+        }
+      }
+    },
+    "Sports (id) : %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sports (id): %@."
+          }
+        }
+      }
+    },
+    "Objectif : %@ g de protéines, %@ g de glucides nets, %@ g de lipides" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goal: %@ g protein, %@ g net carbs, %@ g fat"
+          }
+        }
+      }
+    },
+    "Poids %@ kg" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight %@ kg"
+          }
+        }
+      }
+    },
+    "Aliments « %@ »" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foods “%@”"
+          }
+        }
+      }
+    },
+    "%@ le %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ on %@"
+          }
+        }
+      }
+    },
+    "1 aliment" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 food"
+          }
+        }
+      }
+    },
+    "%@ aliments" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ foods"
+          }
+        }
+      }
+    },
+    "Supprimer : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete: %@"
+          }
+        }
+      }
+    },
+    "Modifier : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change: %@"
+          }
+        }
+      }
+    },
+    "%@ min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ min"
+          }
+        }
+      }
+    },
+    "1 exercice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 exercise"
+          }
+        }
+      }
+    },
+    "%@ exercices" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ exercises"
+          }
+        }
+      }
+    },
+    "oui" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yes"
+          }
+        }
+      }
+    },
+    "non" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no"
+          }
+        }
+      }
+    },
+    "note « %@ »" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "note “%@”"
+          }
+        }
+      }
+    },
+    "Journal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal"
+          }
+        }
+      }
+    },
+    "Retenir : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember: %@"
+          }
+        }
+      }
+    },
+    "Oublier : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forget: %@"
+          }
+        }
+      }
+    },
+    "_La réponse a été coupée avant la fin._" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "_The answer was cut off before the end._"
+          }
+        }
+      }
+    },
+    "Clé d'accès refusée par %@. Vérifie-la dans les réglages." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ refused the access key. Check it in settings."
+          }
+        }
+      }
+    },
+    "Crédit épuisé ou limite atteinte chez %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Out of credit or limit reached at %@."
+          }
+        }
+      }
+    },
+    "Modèle « %@ » inconnu chez %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ doesn't know the model “%1$@”."
+          }
+        }
+      }
+    },
+    "%@ est surchargé. Réessaie dans un moment." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is overloaded. Try again in a moment."
+          }
+        }
+      }
+    },
+    "%@ a refusé la demande (erreur %@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ rejected the request (error %@)."
+          }
+        }
+      }
+    },
+    "Pas de connexion internet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No internet connection."
+          }
+        }
+      }
+    },
+    "%@ a mis trop de temps à répondre." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ took too long to answer."
+          }
+        }
+      }
+    },
+    "Impossible de joindre %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't reach %@."
+          }
+        }
+      }
+    },
+    "%@ n'a pas voulu répondre à cette question." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ declined to answer this question."
+          }
+        }
+      }
+    },
+    "La réponse de %@ a été coupée avant de commencer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer from %@ was cut off before it started."
+          }
+        }
+      }
+    },
+    "%@ a renvoyé une réponse illisible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sent back an unreadable answer."
+          }
+        }
+      }
+    },
+    "- L'heure des repas n'est pas suivie, seulement le jour et le repas : ne la demande pas et n'en parle pas. Des aliments de repas différents : un « edit_food » par repas, avec tous ses aliments dans « items ». « Le reste » = les aliments de ce jour que l'athlète n'a pas nommés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- The time of meals is not tracked, only the day and the meal: do not ask for it and do not mention it. Foods of different meals: one “edit_food” per meal, with all its foods in “items”. “The rest” = the foods of that day the athlete did not name."
+          }
+        }
+      }
+    },
+    "Aliments notés (référence, repas) :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logged foods (reference, meal):"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"food\",\"foods\":\"2 œufs et une tranche de pain\",\"date\":\"?\",\"meal\":\"?\"}</action> noter des aliments mangés, avec ses mots ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"food\",\"foods\":\"2 eggs and a slice of bread\",\"date\":\"?\",\"meal\":\"?\"}</action> log foods eaten, in their words;"
+          }
+        }
+      }
+    },
+    "<action>{\"type\":\"edit_food\",\"items\":[\"F1\",\"F3\"],\"meal\":\"breakfast\"}</action> changer date, meal (breakfast, lunch, dinner, snack) ou grams (un seul aliment) ;" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<action>{\"type\":\"edit_food\",\"items\":[\"F1\",\"F3\"],\"meal\":\"breakfast\"}</action> change date, meal (breakfast, lunch, dinner, snack) or grams (a single food);"
+          }
+        }
+      }
+    },
+    "- %@ (%@x) : %@%% Recovery" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- %@ (%@x): %@%% Recovery"
+          }
+        }
+      }
+    },
+    "%@ (%@%% Recovery)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (%@%% Recovery)"
+          }
+        }
+      }
+    },
+    "Pas de donnée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No data"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

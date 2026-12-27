@@ -170,11 +170,12 @@ struct SleepModel {
         return Self.shortDayFormatter.string(from: date)
     }
 
+    /// Stored `yyyy-MM-dd` keys are logical calendar days, not instants — parse in the local zone so the
+    /// stamp matches the key (same rule as `TodayView.lastChargeDateFmt`).
     private static let dayKeyParser: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
         f.locale = Locale(identifier: "en_US_POSIX")
-        f.timeZone = TimeZone(identifier: "UTC")
         return f
     }()
 
