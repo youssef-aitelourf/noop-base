@@ -60,6 +60,7 @@ Tests-E2E/strand-tests.sh
 ```
 
 - Ce script fait la copie, sans les fichiers ignorés par Git, et lance tout `StrandTests` en anglais : en français, environ 90 vérifications de NOOP échouent pour rien. En anglais, `AppLanguageTests` échoue à cause de cette option : c'est normal. Ajouter `NutritionCoachLocalizationTests` pour une seule classe.
+- Dans cette copie, l'app n'ouvre pas le Bluetooth. **Ne pas lancer `xcodebuild test` sur `Strand` sans ce script** : macOS redemanderait l'accès à Youssef après chaque construction.
 - Avec `gh`, toujours ajouter `--repo youssef-aitelourf/noop-base` : sinon il prend le projet d'origine, `ryanbr/noop`.
 - Les autres contrôles de NOOP sont dans son `AGENTS.md`, section « Build, test & CI ».
 

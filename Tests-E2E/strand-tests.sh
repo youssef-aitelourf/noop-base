@@ -13,6 +13,11 @@ find "$copy" -mindepth 1 -maxdepth 1 ! -name out -exec rm -rf {} +
 git ls-files -z -c -o --exclude-standard | while IFS= read -r -d "" file; do [ ! -e "$file" ] || printf "%s\0" "$file"; done | rsync -a --from0 --files-from=- ./ "$copy/"
 cp Config/BundleIdSecrets.example.xcconfig "$copy/Config/BundleIdSecrets.xcconfig"
 cd "$copy"
+# In the copy only, the app hosting the tests does not open Bluetooth: macOS would ask for it after each build.
+perl -0pi -e 's/CB(?:Central|Peripheral)Manager\(delegate: self\b[^()]*\)/nil/g' Strand/BLE/*.swift
+if grep -rnE "CB(Central|Peripheral)Manager\(" Strand StrandTests --include='*.swift' | grep -vE ":[0-9]+: *//"; then
+    echo "These lines would open Bluetooth during the tests."; exit 1
+fi
 xcodegen -q
 code=0
 lockf -k -t 900 /tmp/noop-xcodebuild.lock xcodebuild test -project Strand.xcodeproj -scheme Strand -destination "platform=macOS" \

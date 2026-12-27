@@ -11,3 +11,4 @@
 - Add files one by one: no `git add -A`, no force push. Never delete `server/build/` in `noop-whoop`.
 - One Xcode build at a time, never during Maestro. Turn the simulator off after the tests.
 - A test that fails is a fault in the code until proven otherwise. Give real results, failures included.
+- Mac tests: only `Tests-E2E/strand-tests.sh`. Never run `xcodebuild test` on the `Strand` scheme directly, nor open the Mac app: macOS would ask Youssef for Bluetooth after each build.
