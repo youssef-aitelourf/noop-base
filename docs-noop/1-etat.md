@@ -80,6 +80,7 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 - Unités : `NoopCore` **220+** (revue PR #2, lots A–B : pont journal, caféine, charge/stress, dette) ; `NoopCloud` **6**.
 - **Revue PR #2 (lot A, fait sur la branche)** : consentement coach avant envoi ; clé Custom sans fuite OpenAI ; poids/séances conservés à la déconnexion (effacés seulement à la suppression du compte) ; transcript coach supprimé avec le compte ; pas de 0 inventés côté coach ; swipe d’onglets sans page vide.
 - **Revue PR #2 (lot B, fait sur la branche)** : carte repas acceptée après ajout ; mémoire coach persistée ; anciens messages affichés sans entrer dans l’historique live ; dette/séances/entraînements/charge dans le prompt ; éditeur de cartes (séances, aliments, journal) ; journal NOOP ↔ habitudes ; caféine à l’heure du message ; brief matinal via serveur dans le fil ; tendances en graphiques.
+- **Revue PR #2 (lot B, correctifs post-`0c2a892`)** : jour caféine en fuseau local ; un seul brief dans le fil ; séances WHOOP sans champs inventés ; dette comme l’écran Sommeil ; `NoopNutritionAppState` dans la feuille éditeur de séance.
 - Captures : `/opt/cursor/artifacts/noop-step3-screenshots/coach-*.png`.
 
 **Point d'arrêt** : pas d'étape 4 (sync), pas de merge, pas SideStore/VPS.
