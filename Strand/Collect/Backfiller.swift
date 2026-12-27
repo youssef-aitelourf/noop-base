@@ -272,6 +272,11 @@ final class Backfiller {
     /// on EVERY export, not only in Connection mode. Called UNCONDITIONALLY (it is observability, not gated)
     /// once per distinct layout this session. Default nil (inert) so tests / non-prod inits are untouched.
     private let firmwareLayout: ((Int) -> Void)?
+    /// Vigie (A2): flushes the WHOOP 4.0 raw `.nraw` journal (`journal.sync(.strap)`) to disk BEFORE
+    /// `setCursor("strap_trim")` and `ackTrim`. Returns false on a disk-sync failure, which sets
+    /// `persistStalled = true` and holds the ack so the strap retains and re-sends the chunk.
+    /// Invoked for `.whoop4` only; nil on macOS and in non-raw tests.
+    private let rawSync: (() -> Bool)?
 
     init(store: BackfillStoreWriting,
          deviceId: String,
@@ -286,6 +291,7 @@ final class Backfiller {
          connectionActive: @escaping () -> Bool = { false },
          connectionLog: ((String) -> Void)? = nil,
          firmwareLayout: ((Int) -> Void)? = nil,
+         rawSync: (() -> Bool)? = nil,
          // The default (prod) Extractor reads the opt-in HR-from-PPG sub-lag interpolation flag (Test Centre →
          // Experimental algorithms) at decode time and threads it into the pure decoder, so the pure package
          // never reaches for UserDefaults. Default OFF = byte-identical to today. Tests inject their own seam.
@@ -304,6 +310,7 @@ final class Backfiller {
         self.connectionActive = connectionActive
         self.connectionLog = connectionLog
         self.firmwareLayout = firmwareLayout
+        self.rawSync = rawSync
         self.extract = extract
     }
 
@@ -954,6 +961,17 @@ final class Backfiller {
         if persistStalled {
             log?("Backfill: persist stalled earlier this session — NOT acking trim=\(trim) so the strap can't trim past un-stored history. Reconnect once the store is healthy (#57).")
             return
+        }
+
+        // Vigie (A2): the WHOOP 4.0 strap erases its flash once NOOP acknowledges HISTORY_END.
+        // Flush the raw `.nraw` journal to disk BEFORE advancing `strap_trim` or acking; if sync
+        // fails, hold the ack so the strap keeps and re-sends this chunk. WHOOP 4.0 only.
+        if family == .whoop4, let rawSync {
+            guard rawSync() else {
+                log?("Backfill: raw journal sync failed (trim=\(trim)) — holding ack so the strap re-sends.")
+                persistStalled = true   // #57
+                return
+            }
         }
 
         do { try await store.setCursor("strap_trim", Int(trim)) } catch {

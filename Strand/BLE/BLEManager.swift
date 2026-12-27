@@ -3,6 +3,9 @@ import CoreBluetooth
 import WhoopProtocol
 import WhoopStore
 import StrandAnalytics
+#if canImport(NoopRaw)
+import NoopRaw
+#endif
 // #78/#747 hole-4: the one-shot bond-loop salvage probe listens for the app-foreground notification,
 // which lives in UIKit on iOS and AppKit on macOS (see installForegroundSalvageProbe).
 #if os(iOS)
@@ -1282,6 +1285,80 @@ public final class BLEManager: NSObject, ObservableObject {
     /// `selectedModel`, used to gate the 4.0-only reboot probe (Test Centre → Connection) in the UI.
     var isWhoop4: Bool { selectedModel.deviceFamily == .whoop4 }
 
+    #if canImport(NoopRaw)
+    /// Raw WHOOP 4.0 `.nraw` recorder for Vigie (noop-logger, A2).
+    private let rawBridge = Whoop4RawBridge()
+
+    /// Shared `.nraw` journal exposed for A3 (`RawDataSync`).
+    public var rawJournal: RawJournal { rawBridge.journal }
+
+    /// Callback invoked whenever a raw WHOOP 4.0 record is appended (used by A3's `RawDataSync`).
+    public var onRawReceived: ((RawLane) -> Void)? {
+        get { rawBridge.onRawReceived }
+        set { rawBridge.onRawReceived = newValue }
+    }
+
+    /// Optional extra gate for full-signal recording (used by A3 for disk space + signed-in account).
+    public var canRecordFullSignal: () -> Bool {
+        get { rawBridge.canRecordFullSignal }
+        set { rawBridge.canRecordFullSignal = newValue }
+    }
+
+    /// Persisted toggle for recording the WHOOP 4.0 optical + 100 Hz movement stream (`raw.fullSignalOff`).
+    /// Independent of NOOP's `enableRawCapture` research toggle. Ready for A3's Settings switch.
+    public var recordsFullSignal: Bool {
+        get { rawBridge.recordsFullSignal }
+        set { setRecordsFullSignal(newValue) }
+    }
+
+    public func setRecordsFullSignal(_ enabled: Bool) {
+        rawBridge.recordsFullSignal = enabled
+        updateFullSignal()
+    }
+
+    /// Turns the WHOOP 4.0 heavy signal (R10/R11) on or off as wanted now.
+    /// Mirrors Noop 1's `updateFullSignal`: left alone while a historical offload is running so the
+    /// strap keeps the full BLE link, and never sends anything for non-WHOOP 4.0 devices.
+    public func updateFullSignal() {
+        let canSendNow = selectedModel.deviceFamily == .whoop4
+            && state.connected
+            && peripheral?.state == .connected
+            && cmdCharacteristic?.uuid == BLEManager.cmdWriteChar
+            && connectHandshakeDone
+            && !backfilling
+            && !standardHRFallback
+        switch rawBridge.evaluateFullSignal(canSendNow: canSendNow) {
+        case .start:
+            realtimeArmedAt = realtimeArmedAt ?? Date()
+            send(.sendR10R11Realtime, payload: [0x01])
+            log("Raw full signal requested")
+        case .stop:
+            if !(screenWantsRealtime || continuousCaptureWantsNow()) {
+                send(.sendR10R11Realtime, payload: [0x00])
+                log("Raw full signal stopped")
+            }
+        case .none:
+            break
+        }
+    }
+    #endif
+
+    /// Common command write helper so every outbound WHOOP 4.0 command is recorded in `RawJournal`
+    /// right before `writeValue`, while WHOOP 5/MG writes (`fd4b0002`) are never recorded.
+    private func writeCommand(
+        _ data: Data,
+        to characteristic: CBCharacteristic,
+        on peripheral: CBPeripheral,
+        type: CBCharacteristicWriteType
+    ) {
+        #if canImport(NoopRaw)
+        if characteristic.uuid == BLEManager.cmdWriteChar {
+            rawBridge.recordSent(data, characteristic: characteristic, peripheral: peripheral)
+        }
+        #endif
+        peripheral.writeValue(data, for: characteristic, type: type)
+    }
+
     /// The 5-generation hardware variant resolved from the strap's Device Information Service (#520).
     /// `.unknown` until a DIS string lands — and `.unknown` is NOT MG, so an MG-only capability stays
     /// off until the hardware actually attests to itself.
@@ -1491,6 +1568,13 @@ public final class BLEManager: NSObject, ObservableObject {
         // The store can finish bootstrapping AFTER connect(model:) already ran (both wait on
         // poweredOn), so apply the family/clock configuration here too — whichever runs last wins.
         configureCollectorFamily()
+        #if canImport(NoopRaw)
+        let rawSync: (() -> Bool)? = { [weak self] in
+            self?.rawBridge.syncStrapLane() ?? false
+        }
+        #else
+        let rawSync: (() -> Bool)? = nil
+        #endif
         backfiller = Backfiller(store: store, deviceId: deviceId,
                                 ackTrim: { [weak self] trim, endData in
                                     self?.ackHistoricalChunk(trim: trim, endData: endData)
@@ -1518,7 +1602,8 @@ public final class BLEManager: NSObject, ObservableObject {
                                 connectionLog: { [weak self] s in self?.state.append(log: s, domain: .connection) },
                                 // UNIVERSAL clock-drift: bank the strap's historical layout so the export's
                                 // universal clock-drift line is firmware-aware on every export. Unconditional.
-                                firmwareLayout: { [weak self] v in self?.state.setStrapFirmwareLayout(v) })
+                                firmwareLayout: { [weak self] v in self?.state.setStrapFirmwareLayout(v) },
+                                rawSync: rawSync)
         // Strand: no server uploader/sync — all data stays on-device.
 
         // Retro-decode: when the decoder gains a historical layout (e.g. WHOOP 4.0 v25), re-run every
@@ -1773,6 +1858,9 @@ public final class BLEManager: NSObject, ObservableObject {
         standardHRFallback = false
         state.standardHRMode = nil
         standingConnectAt = nil   // #1413: drop the standing-connect marker; the cancel below also cancels a pending one
+        #if canImport(NoopRaw)
+        rawBridge.endSession(reason: "manual-disconnect", peripheral: peripheral)
+        #endif
         if let p = peripheral {
             central.cancelPeripheralConnection(p)   // cancels a live OR a pending (standing) connect
         }
@@ -1805,6 +1893,9 @@ public final class BLEManager: NSObject, ObservableObject {
         }
         // Drop the live BLE link so the strap is free to enter pairing mode.
         if isCurrent, let p = peripheral {
+            #if canImport(NoopRaw)
+            rawBridge.endSession(reason: "device-forgotten", peripheral: p)
+            #endif
             central.cancelPeripheralConnection(p)
             peripheral = nil
             resetCharacteristics()
@@ -2418,7 +2509,7 @@ public final class BLEManager: NSObject, ObservableObject {
                 ? MaverickHaptics.notificationBuzz(loops: buzzLoops) : payload
             seq = seq &+ 1
             let frame = puffinCommandFrame(cmd: puffinCmd, seq: seq, payload: puffinPayload)
-            p.writeValue(Data(frame), for: ch, type: writeType)
+            writeCommand(Data(frame), to: ch, on: p, type: writeType)
             let cmdNote = isHaptics ? " cmd=0x13" : ""
             if command == .historicalDataResult {
                 historicalAckLogCounter += 1
@@ -2432,7 +2523,7 @@ public final class BLEManager: NSObject, ObservableObject {
         }
         seq = seq &+ 1
         let frame = command.frame(seq: seq, payload: payload)
-        p.writeValue(Data(frame), for: ch, type: writeType)
+        writeCommand(Data(frame), to: ch, on: p, type: writeType)
         log("→ \(command.label) payload=\(hex(payload))")
     }
 
@@ -2995,6 +3086,10 @@ public final class BLEManager: NSObject, ObservableObject {
             // re-offload (0 new rows) stops instead of spinning on already-synced data.
             maybeAutoContinueBackfill(trimAdvanced: trimAdvanced,
                                       persistedSensorRows: persistedSensorRows)
+        } else {
+            #if canImport(NoopRaw)
+            updateFullSignal()
+            #endif
         }
     }
 
@@ -3080,6 +3175,9 @@ public final class BLEManager: NSObject, ObservableObject {
                 if count < BackfillContinuation.defaultMaxAutoContinues {
                     consecutiveAutoContinues = 0
                 }
+                #if canImport(NoopRaw)
+                self.updateFullSignal()
+                #endif
                 return
             }
             // Guard against a race: a real backfill may already have re-started (periodic/connect) in the
@@ -3284,7 +3382,14 @@ public final class BLEManager: NSObject, ObservableObject {
         // Always stop the heavy R10/R11 burst when the Live screen leaves — it's the battery-hungry part
         // and is only ever wanted while a live screen is up. The lightweight TOGGLE/0x2A37 R-R stream is
         // what continuous capture keeps; the reconciler decides whether to disarm that.
-        send(.sendR10R11Realtime, payload: [0x00])
+        #if canImport(NoopRaw)
+        let keepFullSignal = rawBridge.wantsFullSignalNow
+        #else
+        let keepFullSignal = false
+        #endif
+        if !keepFullSignal {
+            send(.sendR10R11Realtime, payload: [0x00])
+        }
         reconcileRealtime()
     }
 
@@ -4810,7 +4915,14 @@ public final class BLEManager: NSObject, ObservableObject {
             if captureWantNow {
                 log("Continuous HRV: overnight window opened; arming the realtime stream (#927)")
             } else {
-                send(.sendR10R11Realtime, payload: [0x00])   // stop the heavy burst, like stopRealtime
+                #if canImport(NoopRaw)
+                let keepFullSignal = rawBridge.wantsFullSignalNow
+                #else
+                let keepFullSignal = false
+                #endif
+                if !keepFullSignal {
+                    send(.sendR10R11Realtime, payload: [0x00])   // stop the heavy burst, like stopRealtime
+                }
                 log("Continuous HRV: overnight window closed; realtime stream disarmed until tonight (#927)")
             }
         }
@@ -4826,6 +4938,9 @@ public final class BLEManager: NSObject, ObservableObject {
             send(.sendR10R11Realtime, payload: [0x01])
             send(.toggleRealtimeHR, payload: [0x01])
         }   // re-arm so it can't lapse
+        #if canImport(NoopRaw)
+        updateFullSignal()
+        #endif
         keepAliveTick += 1
         // #battery: ~60 s normally, ~30 s while charging (see `batteryPollDue`).
         //
@@ -5737,6 +5852,9 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
             // iOS+macOS up to that parity rather than adding a new behaviour.
             switch central.state {
             case .unauthorized:
+                #if canImport(NoopRaw)
+                rawBridge.endSession(reason: "bluetooth-unauthorized")
+                #endif
                 // #391 (design from digitalerdude's #407): CoreBluetooth on macOS can transiently report
                 // `.unauthorized` during the cold-start settling window (before the central finishes
                 // connecting to bluetoothd) even when the TCC grant is fine — the state then advances to
@@ -5756,10 +5874,16 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
                     armUnauthorizedSettleDeadline()
                 }
             case .poweredOff:
+                #if canImport(NoopRaw)
+                rawBridge.endSession(reason: "bluetooth-powered-off")
+                #endif
                 state.lastSyncError = "Bluetooth is off. Turn it on to connect to your strap."
                 log("Bluetooth is off — cannot scan or connect")
                 radioStateErrorShown = true
             case .unsupported:
+                #if canImport(NoopRaw)
+                rawBridge.endSession(reason: "bluetooth-unsupported")
+                #endif
                 state.lastSyncError = "This device can't use Bluetooth Low Energy."
                 log("Bluetooth LE unsupported on this device")
                 radioStateErrorShown = true
@@ -5937,6 +6061,9 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
             state.reconnectGuide = nil
         }
         lastDataAt = Date()
+        #if canImport(NoopRaw)
+        rawBridge.prepareSession(note: "connected", peripheral: peripheral)
+        #endif
         log("Connected — discovering services")
         // #1020: stamped OUTSIDE the gate below. Test Centre is usually switched on AFTER something looks
         // wrong, so a stamp taken only when the mode happened to be on at connect time would either be
@@ -6039,6 +6166,16 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
     public func centralManager(_ central: CBCentralManager,
                                didDisconnectPeripheral peripheral: CBPeripheral,
                                error: Error?) {
+        #if canImport(NoopRaw)
+        let rawCloseReason: String = if intentionalDisconnect {
+            "intentional"
+        } else if let error {
+            error.localizedDescription
+        } else {
+            "disconnected"
+        }
+        rawBridge.endSession(reason: rawCloseReason, peripheral: peripheral)
+        #endif
         Task { @MainActor in await collector?.flush() }
         // Reboot trail: if a user reboot is in flight, this drop is the strap acting on it. Log how long
         // the link stayed up (a real reboot drops within ~1-2 s) and cancel the no-disconnect watchdog. The
@@ -6461,6 +6598,9 @@ extension BLEManager: @preconcurrency CBCentralManagerDelegate {
         }
         if p.state == .connected {
             state.connected = true
+            #if canImport(NoopRaw)
+            rawBridge.prepareSession(note: "restored", peripheral: p)
+            #endif
             // #613: the inherited notify subscriptions come back reported-active but dead. Force one real
             // off→on re-subscribe this session (see `requestNotify`) so live HR/R-R resume AND
             // `didUpdateNotificationStateFor` fires → `cmdNotifyConfirmedActive` → `connectSettled` → the
@@ -6546,6 +6686,9 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
         } else if services.contains(where: { $0.uuid == BLEManager.customService }) {
             persistSelectedModel(.whoop4)
         }
+        #if canImport(NoopRaw)
+        rawBridge.confirmServices(on: peripheral)
+        #endif
         for s in services {
             switch s.uuid {
             case BLEManager.customService:
@@ -6614,7 +6757,7 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
                 seq = seq &+ 1
                 let bondFrame = WhoopCommand.getBatteryLevel.frame(seq: seq, payload: [0x00])
                 log("Bonding: confirmed write GET_BATTERY_LEVEL to 61080002")
-                peripheral.writeValue(Data(bondFrame), for: c, type: .withResponse)
+                writeCommand(Data(bondFrame), to: c, on: peripheral, type: .withResponse)
             case BLEManager.whoop5CmdWriteChar:
                 // EXPERIMENTAL WHOOP 5.0/MG: a 5/MG strap starts a session with the static CLIENT_HELLO
                 // frame, not the WHOOP4 confirmed-write bond. We write it UNacknowledged (it is a
@@ -6651,7 +6794,7 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
                     log("WHOOP 5/MG: writing CLIENT_HELLO to fd4b0002 with response (to trigger bonding, experimental).")
                     state.pairingHint = nil   // fresh attempt; clear any stale pairing-mode guidance
                     clientHelloWriteAt = Date()   // #1635: a hello is now outstanding
-                    peripheral.writeValue(Data(hello), for: c, type: .withResponse)
+                    writeCommand(Data(hello), to: c, on: peripheral, type: .withResponse)
                 }
                 // The realtime-HR stream is armed POST-bond (in didWriteValueFor / startRealtime) with
                 // puffin framing — not here. Writing it pre-bond on an unauthenticated link did nothing.
@@ -7208,6 +7351,9 @@ extension BLEManager: @preconcurrency CBPeripheralDelegate {
             return
         }
         guard let data = characteristic.value else { return }
+        #if canImport(NoopRaw)
+        rawBridge.recordReceived(characteristic: characteristic, data: data, peripheral: peripheral)
+        #endif
         let bytes = [UInt8](data)
         lastDataAt = Date()   // feed the liveness watchdog on every notification
         // #1809: count BEFORE the per-characteristic switch below, so the tally covers every inbound
