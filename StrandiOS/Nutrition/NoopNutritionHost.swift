@@ -64,15 +64,29 @@ final class RepositoryNutritionHost: NoopNutritionHost {
         mergeStepsAndMetersFromRepo()
     }
 
+    private var activityMayWrite = true
+
     func reloadPersisted() {
-        let saved = NutritionActivityPersistence.load(accountKey: accountKey)
-        sessions = saved.sessions
-        energyCorrection = saved.energyCorrection
-        dayActivity = saved.dayActivity
-        weights = saved.weights
+        switch NutritionActivityPersistence.load(accountKey: accountKey) {
+        case .loaded(let saved):
+            activityMayWrite = true
+            sessions = saved.sessions ?? []
+            energyCorrection = saved.energyCorrection
+            dayActivity = saved.dayActivity
+            weights = saved.weights ?? []
+        case .absent:
+            activityMayWrite = true
+            sessions = []
+            energyCorrection = nil
+            dayActivity = nil
+            weights = []
+        case .unreadable, .corrupt:
+            activityMayWrite = false
+        }
     }
 
     func persist() {
+        guard activityMayWrite else { return }
         let saved = NutritionActivityPersistence.Saved(
             sessions: sessions, energyCorrection: energyCorrection, dayActivity: dayActivity, weights: weights
         )
@@ -80,13 +94,9 @@ final class RepositoryNutritionHost: NoopNutritionHost {
     }
 
     func mergeStepsAndMetersFromRepo() {
-        var steps: [String: Int] = [:]
-        var meters: [String: Double] = [:]
         for day in repo.days {
-            if let s = day.steps, s > 0 { steps[day.day] = s }
+            if let s = day.steps, s > 0 { stepsByDay[day.day] = max(stepsByDay[day.day] ?? 0, s) }
         }
-        stepsByDay = steps
-        metersByDay = meters
     }
 
     /// Apple Health weight imported by NOOP, merged under hand-entered nutrition weights.
