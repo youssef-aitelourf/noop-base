@@ -103,9 +103,24 @@ final class AccountStore {
     }
 
     func delete(password: String) async throws {
+        let purgeKey = credentials.map(Self.purgeKey(for:))
         try await perform { try await $0.deleteAccount(password: password) }
+        if let purgeKey {
+            NotificationCenter.default.post(
+                name: .noopAccountDeleted,
+                object: nil,
+                userInfo: [Self.accountKeyUserInfoKey: purgeKey]
+            )
+        }
         forget()
     }
+
+    /// Stable on-device key for nutrition and coach files tied to one signed-in account.
+    static func purgeKey(for credentials: CloudCredentials) -> String {
+        "\(credentials.server.absoluteString)|\(credentials.session.email)"
+    }
+
+    static let accountKeyUserInfoKey = "accountKey"
 
     /// Runs a call as the signed-in person, and notices when the session has ended.
     func perform<Answer: Sendable>(_ call: (CloudClient) async throws -> Answer) async throws -> Answer {
@@ -176,4 +191,5 @@ enum DeviceModel {
 
 extension Notification.Name {
     static let noopAccountSessionChanged = Notification.Name("noop.account.sessionChanged")
+    static let noopAccountDeleted = Notification.Name("noop.account.deleted")
 }

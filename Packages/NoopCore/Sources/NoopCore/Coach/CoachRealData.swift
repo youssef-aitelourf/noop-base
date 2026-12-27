@@ -121,7 +121,9 @@ extension NoopCoachService {
             if let hrv = recovery.hrvRmssdMilli {
                 lines.append(coreText("- VFC (RMSSD) : \(String(format: "%.1f", hrv)) ms"))
             }
-            lines.append(coreText("- FC repos : \(String(Int(recovery.restingHeartRate.rounded()))) bpm"))
+            if let rhr = recovery.restingHeartRate {
+                lines.append(coreText("- FC repos : \(String(Int(rhr.rounded()))) bpm"))
+            }
             if let spo2 = recovery.spo2Percentage { lines.append(coreText("- SpO2 : \(String(format: "%.1f", spo2)) %")) }
             if let temperature = recovery.skinTempCelsius {
                 lines.append(coreText("- Temp. cutanée : \(String(format: "%.2f", temperature)) °C"))
@@ -129,8 +131,29 @@ extension NoopCoachService {
         }
         if let sleep = day.sleep?.score {
             let stages = sleep.stageSummary
-            lines.append(coreText("- Sommeil : \(Self.formatHoursMinutes(milli: day.sleepDurationMilli)) dormi sur \(Self.formatHoursMinutes(milli: day.sleepNeededMilli)) requis (performance \(String(Int(sleep.sleepPerformancePercentage.rounded())))%, efficacité \(String(format: "%.1f", sleep.sleepEfficiencyPercentage))%)"))
-            lines.append(coreText("- Stades : profond \(String(stages.totalSlowWaveSleepTimeMilli / 60_000)) min, REM \(String(stages.totalRemSleepTimeMilli / 60_000)) min, léger \(String(stages.totalLightSleepTimeMilli / 60_000)) min, éveil \(String(stages.totalAwakeTimeMilli / 60_000)) min"))
+            var sleepLine = coreText("- Sommeil : \(Self.formatHoursMinutes(milli: day.sleepDurationMilli)) dormi")
+            if day.sleepNeededMilli > 0 {
+                sleepLine += coreText(" sur \(Self.formatHoursMinutes(milli: day.sleepNeededMilli)) requis")
+            }
+            var extras: [String] = []
+            if let performance = sleep.sleepPerformancePercentage {
+                extras.append(coreText("performance \(String(Int(performance.rounded())))%"))
+            }
+            if let efficiency = sleep.sleepEfficiencyPercentage {
+                extras.append(coreText("efficacité \(String(format: "%.1f", efficiency))%"))
+            }
+            if !extras.isEmpty {
+                sleepLine += " (" + extras.joined(separator: ", ") + ")"
+            }
+            lines.append(sleepLine)
+            let deep = stages.totalSlowWaveSleepTimeMilli / 60_000
+            let rem = stages.totalRemSleepTimeMilli / 60_000
+            let light = stages.totalLightSleepTimeMilli / 60_000
+            let awake = stages.totalAwakeTimeMilli / 60_000
+            let hasStageBreakdown = deep > 0 || rem > 0 || (light > 0 && awake > 0)
+            if hasStageBreakdown {
+                lines.append(coreText("- Stades : profond \(String(deep)) min, REM \(String(rem)) min, léger \(String(light)) min, éveil \(String(awake)) min"))
+            }
             if let rate = sleep.respiratoryRate {
                 lines.append(coreText("- Fréquence respiratoire : \(String(format: "%.1f", rate)) par minute"))
             }

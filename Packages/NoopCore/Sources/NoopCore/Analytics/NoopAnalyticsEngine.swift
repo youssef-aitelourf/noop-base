@@ -298,10 +298,10 @@ public enum NoopAnalyticsEngine {
         let recoveries = recScores.map(\.recoveryScore)
         let strains = cycleScores.map(\.strain)
         let hrvs = recScores.compactMap(\.hrvRmssdMilli)
-        let rhrs = recScores.map(\.restingHeartRate)
+        let rhrs = recScores.compactMap(\.restingHeartRate)
         let spo2s = recScores.compactMap(\.spo2Percentage)
         let skinTemps = recScores.compactMap(\.skinTempCelsius)
-        let sleepPerfs = sleepScores.map(\.sleepPerformancePercentage)
+        let sleepPerfs = sleepScores.compactMap(\.sleepPerformancePercentage)
         let sleepHours = sleepScores.map { Double($0.stageSummary.totalAsleepMilli) / 3_600_000.0 }
         let respRates = sleepScores.compactMap(\.respiratoryRate)
 

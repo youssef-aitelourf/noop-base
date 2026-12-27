@@ -117,7 +117,7 @@ public struct WhoopCycle: Codable, Sendable, Equatable, Identifiable {
 public struct WhoopRecoveryScore: Codable, Sendable, Equatable {
     public let userCalibrating: Bool
     public let recoveryScore: Double
-    public let restingHeartRate: Double
+    public let restingHeartRate: Double?
     /// Nil when the strap gave too few beat intervals: never estimated.
     public let hrvRmssdMilli: Double?
     public let spo2Percentage: Double?
@@ -135,7 +135,7 @@ public struct WhoopRecoveryScore: Codable, Sendable, Equatable {
     public init(
         userCalibrating: Bool,
         recoveryScore: Double,
-        restingHeartRate: Double,
+        restingHeartRate: Double?,
         hrvRmssdMilli: Double?,
         spo2Percentage: Double?,
         skinTempCelsius: Double?
@@ -268,9 +268,9 @@ public struct WhoopSleepScore: Codable, Sendable, Equatable {
     public let stageSummary: WhoopSleepStageSummary
     public let sleepNeeded: WhoopSleepNeeded
     public let respiratoryRate: Double?
-    public let sleepPerformancePercentage: Double
+    public let sleepPerformancePercentage: Double?
     public let sleepConsistencyPercentage: Double?
-    public let sleepEfficiencyPercentage: Double
+    public let sleepEfficiencyPercentage: Double?
 
     enum CodingKeys: String, CodingKey {
         case stageSummary = "stage_summary"
@@ -285,9 +285,9 @@ public struct WhoopSleepScore: Codable, Sendable, Equatable {
         stageSummary: WhoopSleepStageSummary,
         sleepNeeded: WhoopSleepNeeded,
         respiratoryRate: Double?,
-        sleepPerformancePercentage: Double,
+        sleepPerformancePercentage: Double?,
         sleepConsistencyPercentage: Double?,
-        sleepEfficiencyPercentage: Double
+        sleepEfficiencyPercentage: Double?
     ) {
         self.stageSummary = stageSummary
         self.sleepNeeded = sleepNeeded

@@ -15,4 +15,27 @@ final class NoopCoachBridgeTests: XCTestCase {
         let lines = NoopRepositoryCoachBridge.supplementalLines(for: input, day: "2026-12-27")
         XCTAssertTrue(lines.joined().contains("non mesurée"))
     }
+
+    func testSparseSleepRowDoesNotInventRestingHrOrSleepScores() throws {
+        let input = NoopCoachBridgeInput(rows: [
+            NoopCoachDailyRow(day: "2026-12-27", recovery: 72, sleepMinutes: 450),
+        ])
+        let snapshot = NoopRepositoryCoachBridge.buildSnapshot(input)
+        let day = try XCTUnwrap(snapshot.days.first { $0.date == "2026-12-27" })
+        XCTAssertNil(day.recovery?.score?.restingHeartRate)
+        XCTAssertNil(day.sleep?.score?.sleepPerformancePercentage)
+        XCTAssertNil(day.sleep?.score?.sleepEfficiencyPercentage)
+        XCTAssertEqual(day.sleepNeededMilli, 0)
+
+        let service = NoopCoachService()
+        let telemetry = CoachTelemetryBuilder.build(
+            snapshot: snapshot, selectedDate: "2026-12-27", athleteMemory: [], phone: nil
+        )
+        let prompt = service.realDataPrompt(
+            snapshot: snapshot, selectedDate: "2026-12-27", telemetry: telemetry, phone: CoachPhoneData()
+        )
+        XCTAssertFalse(prompt.contains("FC repos : 0"))
+        XCTAssertFalse(prompt.contains("performance 0%"))
+        XCTAssertFalse(prompt.contains("efficacité 0.0%"))
+    }
 }

@@ -15,7 +15,10 @@ struct NoopCoachVisualView: View {
                     ForEach(Array(series.enumerated()), id: \.offset) { _, item in
                         Text(item.metric.rawValue.capitalized)
                             .font(StrandFont.subhead.weight(.semibold))
-                        Text(item.points.map { "\($0.date): \(NutritionFigure.text($0.value ?? 0, grouping: false))" }.joined(separator: " · "))
+                        Text(item.points.map { point in
+                            let value = point.value.map { NutritionFigure.text($0, grouping: false) } ?? "—"
+                            return "\(point.date): \(value)"
+                        }.joined(separator: " · "))
                             .font(StrandFont.footnote.monospacedDigit())
                             .foregroundStyle(StrandPalette.textSecondary)
                     }

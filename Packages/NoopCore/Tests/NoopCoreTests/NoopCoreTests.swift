@@ -171,7 +171,7 @@ final class NoopCoreTests: XCTestCase {
             let s = try XCTUnwrap(rec.score)
             XCTAssertTrue((1.0...99.0).contains(s.recoveryScore))
             XCTAssertTrue((25.0...160.0).contains(s.hrvRmssdMilli ?? 0))
-            XCTAssertTrue((40.0...85.0).contains(s.restingHeartRate))
+            XCTAssertTrue((40.0...85.0).contains(try XCTUnwrap(s.restingHeartRate)))
             XCTAssertTrue((93.0...100.0).contains(try XCTUnwrap(s.spo2Percentage)))
             XCTAssertTrue((32.0...35.5).contains(try XCTUnwrap(s.skinTempCelsius)))
         }
@@ -185,8 +185,8 @@ final class NoopCoreTests: XCTestCase {
                 + st.totalSlowWaveSleepTimeMilli
                 + st.totalRemSleepTimeMilli
             XCTAssertEqual(sumInBed, st.totalInBedTimeMilli, "Sleep stages must sum exactly to totalInBedTimeMilli")
-            XCTAssertTrue((0.0...100.0).contains(score.sleepPerformancePercentage))
-            XCTAssertTrue((0.0...100.0).contains(score.sleepEfficiencyPercentage))
+            XCTAssertTrue((0.0...100.0).contains(try XCTUnwrap(score.sleepPerformancePercentage)))
+            XCTAssertTrue((0.0...100.0).contains(try XCTUnwrap(score.sleepEfficiencyPercentage)))
         }
 
         let formatter = ISO8601DateFormatter()

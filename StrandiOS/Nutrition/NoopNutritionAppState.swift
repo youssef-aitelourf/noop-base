@@ -82,6 +82,15 @@ final class NoopNutritionAppState {
 
     private func bindAccounts() {
         NotificationCenter.default.addObserver(
+            forName: .noopAccountDeleted,
+            object: nil,
+            queue: .main
+        ) { notification in
+            guard let key = notification.userInfo?[AccountStore.accountKeyUserInfoKey] as? String else { return }
+            NutritionStore.purgeAccountFiles(forKey: key)
+            CoachTranscriptPersistence.delete(accountKey: key)
+        }
+        NotificationCenter.default.addObserver(
             forName: .noopAccountSessionChanged,
             object: nil,
             queue: .main

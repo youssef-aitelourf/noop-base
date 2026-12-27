@@ -63,4 +63,18 @@ enum NoopNutritionAppStateAccountKey {
         guard let server, let email, !sessionEnded else { return nil }
         return "\(server)|\(email)"
     }
+
+    /// Same stable key `AccountStore.purgeKey(for:)` posts on account deletion.
+    static func purgeKey(server: String, email: String) -> String { "\(server)|\(email)" }
+}
+
+final class AccountPurgeKeyTests: XCTestCase {
+    func testPurgeKeyMatchesAccountConversationKey() {
+        let server = "https://noop.example.com"
+        let email = "a@example.com"
+        XCTAssertEqual(
+            NoopNutritionAppStateAccountKey.purgeKey(server: server, email: email),
+            NoopNutritionAppStateAccountKey.key(server: server, email: email, sessionEnded: false)
+        )
+    }
 }

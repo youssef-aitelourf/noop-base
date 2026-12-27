@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import Security
+import NoopCore
 import WhoopStore
 import StrandAnalytics
 import StrandImport
@@ -436,6 +437,24 @@ final class AICoachEngine: ObservableObject {
         }
         return provider == .custom ? "" : nil
     }
+
+    #if os(iOS)
+    /// BYOK routing for `NoopCoachRuntime`: owner-checked key and explicit provider, never key guessing.
+    func noopCoachCloudCredentials() -> (apiKey: String?, provider: AiProvider, customEndpoint: String?, customAuthUsesXAPIKey: Bool) {
+        let key = resolvedKey
+        switch provider {
+        case .openAI: return (key, .openai, nil, false)
+        case .anthropic: return (key, .anthropic, nil, false)
+        case .gemini: return (key, .gemini, nil, false)
+        case .custom:
+            let endpoint = customConnected
+                ? AIProvider.customURL(path: "/chat/completions").absoluteString
+                : nil
+            let usesXAPI = customAuthHeader == .xAPIKey
+            return (key, .openai, endpoint, usesXAPI)
+        }
+    }
+    #endif
 
     /// Commit the Custom (local) provider once the user has entered a server URL. Optionally stores a
     /// key first if they pasted one. Pulls the server's live model list so the picker isn't empty.

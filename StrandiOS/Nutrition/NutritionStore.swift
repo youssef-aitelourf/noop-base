@@ -58,9 +58,6 @@ final class NutritionStore {
     }
 
     func bindAccount(key: String?, credentials: CloudCredentials?, sessionEnded: Bool) {
-        if let old = boundKey, old != key, !sessionEnded {
-            Self.purgeAccountFiles(forKey: old)
-        }
         let newFile = Self.cacheFile(forKey: key)
         if key != boundKey || file != newFile {
             boundKey = key
@@ -197,9 +194,8 @@ final class NutritionStore {
         save()
     }
 
-    /// Clears cached meals for the signed-out account on this device.
+    /// Clears in-memory meals for sign-out. On-disk files for this account stay for the next sign-in.
     func logout() {
-        if let boundKey { Self.purgeAccountFiles(forKey: boundKey) }
         clearLocalState(keepSetupFlags: true)
     }
 

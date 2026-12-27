@@ -71,7 +71,7 @@ enum NoopCoachHost {
         guard nutrition.nutrition.isConnected, !nutrition.nutrition.needsPassword else { return nil }
         let today = LocalDay.today
         let totals = try? await nutrition.nutrition.recentTotals()
-        let targets = nutrition.nutrition.goal(on: day)?.targets ?? .initial
+        let targets = nutrition.nutrition.goal(on: day)?.targets
         let days = totals ?? []
         let todayEntries = nutrition.nutrition.days[day]?.entries ?? []
         let burned = nutrition.energyBurned(on: day)

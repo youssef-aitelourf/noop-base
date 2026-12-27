@@ -120,14 +120,18 @@ final class NoopCoachRuntime {
         guard CoachBriefScheduler.coachMasterEnabled else { return }
 
         let usesServer = canUseServerCoach
-        let apiKey = usesServer ? nil : AIKeyStore.read()
-        if !usesServer, (apiKey ?? "").isEmpty, engine.provider != .custom {
-            engine.errorText = AICoachError.noKey.errorDescription
-            return
-        }
-        if engine.provider == .custom, !engine.customConnected {
-            engine.errorText = AICoachError.noKey.errorDescription
-            return
+        let cloud = engine.noopCoachCloudCredentials()
+        let apiKey = usesServer ? nil : cloud.apiKey
+        if !usesServer {
+            if engine.provider == .custom {
+                if !engine.customConnected {
+                    engine.errorText = AICoachError.noKey.errorDescription
+                    return
+                }
+            } else if (apiKey ?? "").isEmpty {
+                engine.errorText = AICoachError.noKey.errorDescription
+                return
+            }
         }
 
         engine.retireStaleConversationIfNeeded()
@@ -137,21 +141,38 @@ final class NoopCoachRuntime {
 
         let owner = accountConversationKey
         let selectedDay = repo.today?.day ?? Repository.localDayKey(Date())
-        let stress = await engine.stressIndexLine().flatMap { line -> Double? in
-            let digits = line.filter { $0.isNumber || $0 == "." }
-            return Double(digits)
+        let shareHealth = engine.dataConsent
+        let stress: Double?
+        let snapshot: DashboardSnapshot
+        let nutritionContext: CoachNutritionContext?
+        let phone: CoachPhoneData
+        let actions: CoachActionContext
+        if shareHealth {
+            let stressLine = await engine.stressIndexLine()
+            stress = stressLine.flatMap { line -> Double? in
+                let digits = line.filter { $0.isNumber || $0 == "." }
+                return Double(digits)
+            }
+            let bridge = await NoopCoachHost.bridgeInput(
+                repo: repo, nutrition: nutrition, selectedDay: selectedDay, stressIndex: stress
+            )
+            snapshot = NoopRepositoryCoachBridge.buildSnapshot(bridge)
+            nutritionContext = await NoopCoachHost.nutritionContext(from: nutrition, day: selectedDay)
+            phone = NoopCoachHost.phoneData(from: nutrition)
+            actions = await actionContext(nutrition: nutrition)
+        } else {
+            stress = nil
+            let bare = NoopCoachBridgeInput(rows: [NoopCoachDailyRow(day: selectedDay)])
+            snapshot = NoopRepositoryCoachBridge.buildSnapshot(bare)
+            nutritionContext = nil
+            phone = CoachPhoneData()
+            actions = CoachActionContext()
         }
-
-        let bridge = await NoopCoachHost.bridgeInput(
-            repo: repo, nutrition: nutrition, selectedDay: selectedDay, stressIndex: stress
-        )
-        let snapshot = NoopRepositoryCoachBridge.buildSnapshot(bridge)
-        let nutritionContext = await NoopCoachHost.nutritionContext(from: nutrition, day: selectedDay)
-        let phone = NoopCoachHost.phoneData(from: nutrition)
-        let actions = await actionContext(nutrition: nutrition)
         let history = transcript
 
-        let provider = NoopCoachService.detectProvider(apiKey: apiKey, preferred: .auto) ?? .openai
+        let provider = cloud.provider
+        let customEndpoint = cloud.customEndpoint
+        let customAuthUsesXAPIKey = cloud.customAuthUsesXAPIKey
         let reply: CoachMessage
         if usesServer {
             let route: CoachServerRoute = { instructions, turns in
@@ -165,6 +186,8 @@ final class NoopCoachRuntime {
                 apiKey: apiKey,
                 provider: provider,
                 customModel: engine.model,
+                customChatEndpoint: customEndpoint,
+                customAuthUsesXAPIKey: customAuthUsesXAPIKey,
                 nutrition: nutritionContext,
                 server: route,
                 phone: phone,
@@ -180,6 +203,8 @@ final class NoopCoachRuntime {
                 apiKey: apiKey,
                 provider: provider,
                 customModel: engine.model,
+                customChatEndpoint: customEndpoint,
+                customAuthUsesXAPIKey: customAuthUsesXAPIKey,
                 nutrition: nutritionContext,
                 phone: phone,
                 actions: actions,

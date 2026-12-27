@@ -23,6 +23,14 @@ struct RootTabView: View {
     @State private var coachEnabled = true
     /// Six primary tabs do not fit on iPhone; iOS omits the fifth slot (Coach) when Nutrition is present.
     private let promoteCoachToTabBar = false
+
+    /// Tab tags actually present in `tabShell`, in left-to-right order (tag 4 is skipped when Coach is not promoted).
+    private var tabBarTags: [Int] {
+        var tags = [0, 1, 2, 3]
+        if coachEnabled && promoteCoachToTabBar { tags.append(4) }
+        tags.append(5)
+        return tags
+    }
     @AppStorage("noop.bottomBarAutoHide") private var bottomBarAutoHide = false
 
     /// The live gym session, owned at the app root — see `LiftSessionController`.
@@ -122,7 +130,11 @@ struct RootTabView: View {
                 guard selectedTab != 0 else { return }
                 let dx = v.translation.width, dy = v.translation.height
                 guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                let next = min(5, max(0, selectedTab + (dx < 0 ? 1 : -1)))
+                let step = dx < 0 ? 1 : -1
+                guard let idx = tabBarTags.firstIndex(of: selectedTab) else { return }
+                let nextIdx = idx + step
+                guard tabBarTags.indices.contains(nextIdx) else { return }
+                let next = tabBarTags[nextIdx]
                 if next != selectedTab {
                     withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = next }
                 }

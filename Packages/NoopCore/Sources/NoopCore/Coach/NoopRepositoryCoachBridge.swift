@@ -162,7 +162,7 @@ public enum NoopRepositoryCoachBridge {
                 score: WhoopRecoveryScore(
                     userCalibrating: false,
                     recoveryScore: score,
-                    restingHeartRate: row.restingHeartRate ?? 0,
+                    restingHeartRate: row.restingHeartRate,
                     hrvRmssdMilli: row.hrvRmssd,
                     spo2Percentage: row.spo2Percent,
                     skinTempCelsius: row.skinTempCelsius ?? row.skinTempDeviationCelsius
@@ -187,24 +187,25 @@ public enum NoopRepositoryCoachBridge {
         let sleep: WhoopSleep? = {
             guard let minutes = row.sleepMinutes, minutes > 0 else { return nil }
             let milli = Int(minutes * 60_000)
+            let hasStages = row.deepMinutes != nil || row.remMinutes != nil || row.lightMinutes != nil
             let deep = Int((row.deepMinutes ?? 0) * 60_000)
             let rem = Int((row.remMinutes ?? 0) * 60_000)
-            let light = Int((row.lightMinutes ?? 0) * 60_000)
+            let lightMs = row.lightMinutes.map { Int($0 * 60_000) } ?? (hasStages ? 0 : milli)
             let awake = Int((row.awakeMinutes ?? 0) * 60_000)
-            let perf = row.restScore ?? row.sleepEfficiency ?? 0
+            let performance = row.restScore ?? row.sleepEfficiency
             let stages = WhoopSleepStageSummary(
                 totalInBedTimeMilli: milli + awake,
                 totalAwakeTimeMilli: awake,
                 totalNoDataTimeMilli: 0,
-                totalLightSleepTimeMilli: light,
+                totalLightSleepTimeMilli: lightMs,
                 totalSlowWaveSleepTimeMilli: deep,
                 totalRemSleepTimeMilli: rem,
                 sleepCycleCount: 0,
                 disturbanceCount: row.sleepDisturbances ?? 0
             )
             let needed = WhoopSleepNeeded(
-                baselineMilli: milli,
-                needFromSleepDebtMilli: Int((row.sleepDebtMinutes ?? 0) * 60_000),
+                baselineMilli: 0,
+                needFromSleepDebtMilli: row.sleepDebtMinutes.map { Int($0 * 60_000) } ?? 0,
                 needFromRecentStrainMilli: 0,
                 needFromRecentNapMilli: 0
             )
@@ -212,9 +213,9 @@ public enum NoopRepositoryCoachBridge {
                 stageSummary: stages,
                 sleepNeeded: needed,
                 respiratoryRate: row.respiratoryRate,
-                sleepPerformancePercentage: perf,
+                sleepPerformancePercentage: performance,
                 sleepConsistencyPercentage: nil,
-                sleepEfficiencyPercentage: row.sleepEfficiency ?? perf
+                sleepEfficiencyPercentage: row.sleepEfficiency
             )
             return WhoopSleep(
                 id: "noop-sleep-\(row.day)",
@@ -275,7 +276,7 @@ public enum NoopRepositoryCoachBridge {
         let recoveries = window.compactMap { $0.recovery?.score?.recoveryScore }
         let strains = window.compactMap { $0.cycle?.score?.strain }
         let hrvs = window.compactMap { $0.recovery?.score?.hrvRmssdMilli }
-        let rhrs = window.compactMap { $0.recovery?.score?.restingHeartRate }.filter { $0 > 0 }
+        let rhrs = window.compactMap { $0.recovery?.score?.restingHeartRate }
         func mean(_ values: [Double], fallback: Double = 0) -> Double {
             values.isEmpty ? fallback : values.reduce(0, +) / Double(values.count)
         }
@@ -284,7 +285,7 @@ public enum NoopRepositoryCoachBridge {
             avgStrain: mean(strains, fallback: 0),
             avgHrv: mean(hrvs, fallback: 0),
             avgRhr: mean(rhrs, fallback: 0),
-            avgSleepPerformance: mean(window.compactMap { $0.sleep?.score?.sleepPerformancePercentage }),
+            avgSleepPerformance: mean(window.compactMap { $0.sleep?.score?.sleepPerformancePercentage }, fallback: 0),
             avgSleepHours: mean(window.map { Double($0.sleepDurationMilli) / 3_600_000.0 }),
             avgRespiratoryRate: mean(window.compactMap { $0.sleep?.score?.respiratoryRate }),
             avgSpo2: mean(window.compactMap { $0.recovery?.score?.spo2Percentage }),

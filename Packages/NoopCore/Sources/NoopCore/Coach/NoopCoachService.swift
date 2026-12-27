@@ -187,7 +187,7 @@ public struct NoopCoachService: Sendable {
 
         let recScoreText = day.recovery?.score.map { "\(Int($0.recoveryScore.rounded()))%" } ?? coreText("En attente")
         let hrvText = day.recovery?.score?.hrvRmssdMilli.map { String(format: "%.1f ms", $0) } ?? "N/A"
-        let rhrText = day.recovery?.score.map { "\(Int($0.restingHeartRate.rounded())) bpm" } ?? "N/A"
+        let rhrText = day.recovery?.score?.restingHeartRate.map { "\(Int($0.rounded())) bpm" } ?? "N/A"
         let spo2Text = day.recovery?.score?.spo2Percentage.map { String(format: "%.1f%%", $0) } ?? "N/A"
         let skinText = day.recovery?.score?.skinTempCelsius.map { String(format: "%.2f °C", $0) } ?? "N/A"
         let strainText = day.cycle?.score.map { CoachEffortFormat.withScale($0.strain) } ?? CoachEffortFormat.withScale(0)
@@ -199,7 +199,7 @@ public struct NoopCoachService: Sendable {
         let avgHrv7 = Self.mean(rec7Scores.compactMap(\.hrvRmssdMilli), fallback: b.avgHrv)
         // Zero stands for no measure.
         let hrvMeanText = { (value: Double) in value > 0 ? String(format: "%.1f ms", value) : "N/A" }
-        let avgRhr7 = Self.mean(rec7Scores.map(\.restingHeartRate), fallback: b.avgRhr)
+        let avgRhr7 = Self.mean(rec7Scores.compactMap(\.restingHeartRate), fallback: b.avgRhr)
         let avgStrain7 = Self.mean(recent7.compactMap { $0.cycle?.score?.strain }, fallback: b.avgStrain)
         let avgDebt7Min = Int((Self.mean(recent7.map { Double($0.sleepDebtMilli) }, fallback: 0.0) / 60_000.0).rounded())
 
@@ -211,12 +211,23 @@ public struct NoopCoachService: Sendable {
             let remMin = st.totalRemSleepTimeMilli / 60_000
             let lightMin = st.totalLightSleepTimeMilli / 60_000
             let awakeMin = st.totalAwakeTimeMilli / 60_000
-            sleepLine = coreText("""
-            Sommeil : \(Self.formatHoursMinutes(milli: day.sleepDurationMilli)) dormi sur \(Self.formatHoursMinutes(milli: day.sleepNeededMilli)) requis \
-            (Performance \(String(Int(sleepScore.sleepPerformancePercentage.rounded())))%, Efficacité \(String(format: "%.1f%%", sleepScore.sleepEfficiencyPercentage)), \
-            Dette \(Self.formatHoursMinutes(milli: day.sleepDebtMilli)), Resp. \(sleepScore.respiratoryRate.map { String(format: "%.1f rpm", $0) } ?? "N/A")). \
-            Stades : SWS profond \(String(swsMin)) min, REM paradoxal \(String(remMin)) min, Léger \(String(lightMin)) min, Éveil \(String(awakeMin)) min (\(String(st.disturbanceCount)) perturbations).
-            """)
+            var sleepParts = coreText("Sommeil : \(Self.formatHoursMinutes(milli: day.sleepDurationMilli)) dormi")
+            if day.sleepNeededMilli > 0 {
+                sleepParts += coreText(" sur \(Self.formatHoursMinutes(milli: day.sleepNeededMilli)) requis")
+            }
+            var scored: [String] = []
+            if let perf = sleepScore.sleepPerformancePercentage {
+                scored.append("Performance \(String(Int(perf.rounded())))%")
+            }
+            if let eff = sleepScore.sleepEfficiencyPercentage {
+                scored.append("Efficacité \(String(format: "%.1f%%", eff))")
+            }
+            if !scored.isEmpty { sleepParts += " (\(scored.joined(separator: ", ")))" }
+            sleepParts += coreText(", Dette \(Self.formatHoursMinutes(milli: day.sleepDebtMilli)), Resp. \(sleepScore.respiratoryRate.map { String(format: "%.1f rpm", $0) } ?? "N/A"))")
+            if swsMin > 0 || remMin > 0 || awakeMin > 0 {
+                sleepParts += coreText(". Stades : SWS profond \(String(swsMin)) min, REM paradoxal \(String(remMin)) min, Léger \(String(lightMin)) min, Éveil \(String(awakeMin)) min (\(String(st.disturbanceCount)) perturbations).")
+            }
+            sleepLine = sleepParts
         } else {
             sleepLine = coreText("Sommeil : Aucune nuit complète enregistrée pour cette date.")
         }
@@ -360,6 +371,8 @@ public struct NoopCoachService: Sendable {
         apiKey: String?,
         provider: AiProvider = .auto,
         customModel: String? = nil,
+        customChatEndpoint: String? = nil,
+        customAuthUsesXAPIKey: Bool = false,
         athleteMemory: [CoachMemoryItem] = [],
         nutrition: CoachNutritionContext? = nil,
         server: CoachServerRoute? = nil,
@@ -372,6 +385,7 @@ public struct NoopCoachService: Sendable {
         await AppLanguage.$override.withValue(CoachLanguage.resolved(question: userMessage, history: history)) {
             await answer(
                 userMessage: userMessage, history: history, snapshot: snapshot, selectedDate: selectedDate, apiKey: apiKey, provider: provider, customModel: customModel,
+                customChatEndpoint: customChatEndpoint, customAuthUsesXAPIKey: customAuthUsesXAPIKey,
                 athleteMemory: athleteMemory, nutrition: nutrition, server: server, phone: phone, visualData: visualData, actions: actions, page: page
             )
         }
@@ -385,6 +399,8 @@ public struct NoopCoachService: Sendable {
         apiKey: String?,
         provider: AiProvider,
         customModel: String?,
+        customChatEndpoint: String?,
+        customAuthUsesXAPIKey: Bool,
         athleteMemory: [CoachMemoryItem],
         nutrition: CoachNutritionContext?,
         server: CoachServerRoute?,
@@ -487,13 +503,35 @@ public struct NoopCoachService: Sendable {
             }
         }
 
+        let trimmedKey = apiKey?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedModel = customModel?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let endpoint = customChatEndpoint?.trimmingCharacters(in: .whitespacesAndNewlines), !endpoint.isEmpty {
+            let activeModel = (trimmedModel?.isEmpty == false) ? trimmedModel! : Self.defaultOpenAIModel
+            let normalizedTurns = Self.normalizeHistory(history, currentQuestion: effectiveQuestion)
+            do {
+                let answer = try await callOpenAICompatible(
+                    endpoint: endpoint,
+                    apiKey: trimmedKey,
+                    model: activeModel,
+                    systemPrompt: systemPrompt,
+                    priorTurns: normalizedTurns,
+                    userMessage: effectiveQuestion,
+                    authUsesXAPIKey: customAuthUsesXAPIKey
+                )
+                return aiReply(
+                    answer.text, provider: "custom", model: activeModel, isCut: answer.isCut
+                )
+            } catch {
+                let reason = Self.reason(for: error, provider: coreText("Serveur local"), model: activeModel)
+                return localReply(banner: coreText("_Note : \(reason) Réponse générée par le moteur physiologique local._"))
+            }
+        }
+
         guard let resolvedProvider = Self.detectProvider(apiKey: apiKey, preferred: provider),
-              let trimmedKey = apiKey?.trimmingCharacters(in: .whitespacesAndNewlines),
               !trimmedKey.isEmpty else {
             return localReply()
         }
 
-        let trimmedModel = customModel?.trimmingCharacters(in: .whitespacesAndNewlines)
         let activeModel: String
         switch resolvedProvider {
         case .anthropic:
@@ -797,7 +835,8 @@ public struct NoopCoachService: Sendable {
         systemPrompt: String,
         priorTurns: [NormalizedTurn],
         userMessage: String,
-        extraHeaders: [String: String] = [:]
+        extraHeaders: [String: String] = [:],
+        authUsesXAPIKey: Bool = false
     ) async throws -> Answer {
         guard let url = URL(string: endpoint) else {
             throw CoachHTTPError.badURL
@@ -821,7 +860,13 @@ public struct NoopCoachService: Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.timeoutInterval = Self.requestTimeout
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+        if !apiKey.isEmpty {
+            if authUsesXAPIKey {
+                request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+            } else {
+                request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
+            }
+        }
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         for (header, value) in extraHeaders {
             request.setValue(value, forHTTPHeaderField: header)
