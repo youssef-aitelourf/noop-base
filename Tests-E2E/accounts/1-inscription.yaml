@@ -61,7 +61,7 @@ name: Un code d'invitation ouvre un compte, puis on revient avec le code de seco
     timeout: 15000
 - tapOn: "Se connecter ou utiliser un code|Sign in or use a code"
 - tapOn: "Se connecter|Sign in"
-- tapOn: "Mot de passe oublié ?|Forgot your password?"
+- tapOn: "Mot de passe oublié \\?|Forgot your password\\?"
 - tapOn: { id: "E-mail|Email" }
 - inputText: "alex@example.com"
 - tapOn: { id: "Code de secours|Recovery code" }
