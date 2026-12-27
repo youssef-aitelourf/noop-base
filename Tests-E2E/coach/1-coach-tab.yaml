@@ -1,0 +1,5 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- runFlow: _launch.yaml
+- runFlow: ../nutrition/connect.yml
+- runFlow: open-coach.yaml

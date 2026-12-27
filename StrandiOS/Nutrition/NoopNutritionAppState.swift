@@ -3,6 +3,7 @@ import NoopCloud
 import NoopCore
 import Observation
 import SwiftUI
+import UIKit
 import WhoopStore
 
 /// Nutrition screens' shared state: server-backed meals plus NOOP strain/steps for energy.
@@ -81,24 +82,60 @@ final class NoopNutritionAppState {
     // MARK: - Account
 
     private func bindAccounts() {
-        Task { @MainActor [weak self] in
+        NotificationCenter.default.addObserver(
+            forName: .noopAccountDeleted,
+            object: nil,
+            queue: .main
+        ) { notification in
+            guard let key = notification.userInfo?[AccountStore.accountKeyUserInfoKey] as? String else { return }
+            NutritionStore.purgeAccountFiles(forKey: key)
+            CoachTranscriptPersistence.delete(accountKey: key)
+            CoachMemoryPersistence.delete(accountKey: key)
+        }
+        NotificationCenter.default.addObserver(
+            forName: .noopAccountSessionChanged,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
             guard let self else { return }
-            var lastKey = accountKey
-            for await _ in NotificationCenter.default.notifications(named: .noopAccountSessionChanged) {
-                applyNutritionAccountBinding()
-                let key = accountKey
-                if key != lastKey {
-                    lastKey = key
-                    reloadActivity()
-                }
+            let previousKey = accountKey
+            applyNutritionAccountBinding()
+            if accountKey != previousKey {
+                reloadActivity()
             }
+            Task { await self.refreshNutritionFromServerIfNeeded() }
+        }
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.protectedDataDidBecomeAvailableNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            nutrition.reload()
+            refreshActivityAfterUnlock()
         }
         applyNutritionAccountBinding()
+        Task { await refreshNutritionFromServerIfNeeded() }
+    }
+
+    /// Profile, goals, and the open day after sign-in or relaunch — not only on pull-to-refresh.
+    private func refreshNutritionFromServerIfNeeded() async {
+        guard nutrition.isConnected, !nutrition.needsPassword else { return }
+        await nutrition.refreshAccountState()
+        try? await nutrition.loadDay(nutrition.selectedDate)
     }
 
     /// Nutrition UI mounts with the main tab shell. Do not attach server meal state until the first-run
     /// account gate is dismissed, or SwiftUI builds home cards before the tab environment is ready.
     private func applyNutritionAccountBinding() {
+        if accounts.credentials == nil, !accounts.sessionEnded {
+            nutrition.logout()
+            accountKey = nil
+            nutrition.bindAccount(key: nil, credentials: nil, sessionEnded: false)
+            activity.bindAccount(key: nil)
+            touchActivity()
+            return
+        }
         let key: String?
         if UserDefaults.standard.bool(forKey: "noop.account.asked") {
             key = Self.accountKey(credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
@@ -110,7 +147,8 @@ final class NoopNutritionAppState {
     }
 
     static func accountKey(credentials: CloudCredentials?, sessionEnded: Bool) -> String? {
-        guard let credentials, !sessionEnded else { return nil }
+        guard let credentials else { return nil }
+        _ = sessionEnded
         return "\(credentials.server.absoluteString)|\(credentials.session.email)"
     }
 
@@ -123,6 +161,17 @@ final class NoopNutritionAppState {
         activity.bindAccount(key: accountKey)
         touchActivity()
         Task { await activity.mergeWeightsFromRepository(); touchActivity() }
+    }
+
+    /// After the iPhone is unlocked, reload workouts and weights that were unreadable.
+    func refreshActivityAfterUnlock() {
+        activity.reloadPersisted()
+        touchActivity()
+    }
+
+    var activityIsUnreadable: Bool {
+        _ = activityGeneration
+        return activity.activityIsUnreadable
     }
 
     private func startRepoObservation() {
@@ -165,6 +214,12 @@ final class NoopNutritionAppState {
         Task { await NutritionHealthWriteController.shared.weightSaved(kilograms: (kilograms * 10).rounded() / 10, on: date) }
     }
 
+    func deleteWeight(on date: String) {
+        activity.deleteWeight(on: date)
+        touchActivity()
+        showStatus(nutritionText( "Pesée supprimée"))
+    }
+
     func mergeSteps(_ steps: [String: Int], meters: [String: Double]) {
         activity.mergePhoneSteps(steps, meters: meters)
         touchActivity()
@@ -177,9 +232,13 @@ final class NoopNutritionAppState {
     }
 
     func saveSession(_ session: ManualSession) {
-        activity.saveSession(session)
+        let saved = activity.saveSession(session)
         touchActivity()
-        showStatus(String(localized: "Séance enregistrée"))
+        guard saved else {
+            showError(nutritionText("Impossible d'enregistrer la séance. Déverrouille ton iPhone et réessaie."))
+            return
+        }
+        showStatus(nutritionText( "Séance enregistrée"))
     }
 
     func deleteSession(id: UUID) {
@@ -192,13 +251,13 @@ final class NoopNutritionAppState {
     func applyCalibration(_ kilocaloriesPerDay: Double) {
         activity.applyCalibration(kilocaloriesPerDay)
         touchActivity()
-        showStatus(String(localized: "Correction appliquée"))
+        showStatus(nutritionText( "Correction appliquée"))
     }
 
     func removeCalibration() {
         activity.removeCalibration()
         touchActivity()
-        showStatus(String(localized: "Correction retirée"))
+        showStatus(nutritionText( "Correction retirée"))
     }
 
     @discardableResult

@@ -1,0 +1,30 @@
+# Signs in with ${EMAIL} / ${PASSWORD} and lands on Today.
+appId: com.youssefaitelourf.essai.noop
+---
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
+- runFlow:
+    when:
+      visible: "Continuer sans compte|Continue without an account"
+    commands:
+      - tapOn: "Continuer sans compte|Continue without an account"
+- runFlow:
+    when:
+      visible: "Se connecter|Sign in"
+    commands:
+      - tapOn: "Se connecter|Sign in"
+      - scrollUntilVisible: { element: "Se connecter ou utiliser un code|Sign in or use a code" }
+      - tapOn: "Se connecter ou utiliser un code|Sign in or use a code"
+      - tapOn: "Se connecter|Sign in"
+      - tapOn: { id: "E-mail|Email" }
+      - inputText: ${EMAIL}
+      - tapOn: { id: "Mot de passe|Password" }
+      - inputText: ${PASSWORD}
+      - tapOn: { text: "Se connecter|Sign in", index: 0 }
+      - waitForAnimationToEnd
+      - tapOn: { text: "Se connecter|Sign in", index: 1, optional: true }
+- runFlow:
+    when:
+      visible: "Garde ce code"
+    commands:
+      - tapOn: "Je l'ai gardé|I saved it"
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 30000 }

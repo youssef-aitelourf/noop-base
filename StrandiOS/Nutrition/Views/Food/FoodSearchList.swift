@@ -115,7 +115,10 @@ struct FoodSearchList: View {
         .noopKeyboard()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(NoopTheme.background.ignoresSafeArea())
-        .navigationTitle(meal.map { Text("Ajouter : \($0.title)") } ?? Text("Ajouter un aliment"))
+        .navigationTitle(
+            meal.map { nutritionFormatString("Ajouter : %@", $0.title) }
+                ?? nutritionText("Ajouter un aliment")
+        )
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -166,13 +169,13 @@ struct FoodSearchList: View {
                     Image(systemName: "barcode.viewfinder")
                 }
                 .buttonStyle(.noopIcon)
-                .accessibilityLabel(Text("Scanner un code-barres"))
+                .accessibilityLabel(nutritionLabel("Scanner un code-barres"))
             }
 
             Picker("Liste", selection: $tab) {
-                Text("Tous").tag(Tab.all)
-                Text("Récents").tag(Tab.recent)
-                Text("Favoris").tag(Tab.favorites)
+                nutritionLabel("Tous").tag(Tab.all)
+                nutritionLabel("Récents").tag(Tab.recent)
+                nutritionLabel("Favoris").tag(Tab.favorites)
             }
             .pickerStyle(.segmented)
         }
@@ -200,7 +203,7 @@ struct FoodSearchList: View {
                         // The field already has its height.
                         .padding(.vertical, -NoopTheme.Space.xs)
                 }
-                .accessibilityLabel(Text("Effacer la recherche"))
+                .accessibilityLabel(nutritionLabel("Effacer la recherche"))
             }
         }
         .noopField(isFocused: isTyping, fill: NoopTheme.card)

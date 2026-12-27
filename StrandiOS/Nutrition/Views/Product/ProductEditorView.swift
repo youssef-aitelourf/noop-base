@@ -38,10 +38,10 @@ struct ProductEditorView: View {
 
     private var accountMessage: String? {
         if !appState.nutrition.isConnected {
-            return String(localized: "Connecte-toi à ton compte Noop dans les réglages.")
+            return nutritionText( "Connecte-toi à ton compte Noop dans les réglages.")
         }
         if appState.nutrition.needsPassword {
-            return String(localized: "Ta session est terminée. Saisis ton mot de passe dans les réglages.")
+            return nutritionText( "Ta session est terminée. Saisis ton mot de passe dans les réglages.")
         }
         return nil
     }
@@ -55,7 +55,7 @@ struct ProductEditorView: View {
                         input("Nom", $draft.name, .name)
                         input("Marque (facultatif)", $draft.brand, .brand)
                         if let barcode {
-                            Text("Code-barres : \(barcode)")
+                            nutritionFormatted("Code-barres : %@", barcode)
                                 .font(.footnote)
                                 .monospacedDigit()
                                 .foregroundStyle(NoopTheme.textSecondary)
@@ -102,15 +102,15 @@ struct ProductEditorView: View {
         card {
             heading("Valeurs nutritionnelles")
             Picker("Valeurs pour", selection: $draft.unit) {
-                Text("Pour 100 g").tag(Food.Unit.grams)
-                Text("Pour 100 ml").tag(Food.Unit.milliliters)
+                nutritionLabel("Pour 100 g").tag(Food.Unit.grams)
+                nutritionLabel("Pour 100 ml").tag(Food.Unit.milliliters)
             }
             .pickerStyle(.segmented)
             input("Calories (kcal)", $draft.kcal, .kcal, isDecimal: true)
             input("Protéines (g)", $draft.protein, .protein, isDecimal: true)
             input("Glucides nets (g)", $draft.netCarbs, .netCarbs, isDecimal: true)
             input("Lipides (g)", $draft.fat, .fat, isDecimal: true)
-            Text("Sur une étiquette européenne, « Glucides » exclut déjà les fibres.")
+            nutritionLabel("Sur une étiquette européenne, « Glucides » exclut déjà les fibres.")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -126,10 +126,10 @@ struct ProductEditorView: View {
         ForEach(problems, id: \.self) { FormMessage(text: $0) }
         // Kept beside the button: under the fields, it could be out of sight.
         if draft.caloriesLookWrong {
-            FormMessage(text: String(localized: "Les calories ne correspondent pas aux macros. Vérifie les valeurs."))
+            FormMessage(text: nutritionText( "Les calories ne correspondent pas aux macros. Vérifie les valeurs."))
         }
         if product == nil, draft.problems.isEmpty, focus == nil {
-            Text("Le nom, les calories et les trois macros sont nécessaires.")
+            nutritionLabel("Le nom, les calories et les trois macros sont nécessaires.")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

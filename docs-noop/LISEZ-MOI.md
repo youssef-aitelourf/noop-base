@@ -1,25 +1,25 @@
 # Noop : dossier de reprise
 
-Écrit le 26 décembre 2026, pour continuer le projet avec Grok Build sur une autre machine.
+Mis à jour le 27 décembre 2026. Le développement continue avec Antigravity, sur le Mac de Youssef.
 
 | À lire | Ce qu'on y trouve |
 | --- | --- |
 | [1-etat.md](1-etat.md) | Ce qui marche, ce qui est en ligne, ce qui n'est pas testé, les défauts connus |
 | [2-plan.md](2-plan.md) | Les étapes 0 à 7, en détail, avec la preuve attendue à la fin de chacune |
 | [3-consignes.md](3-consignes.md) | Toutes les demandes et règles de Youssef |
-| [4-transmettre.md](4-transmettre.md) | Ce qu'il faut donner à la nouvelle machine, et le premier message à coller |
+| [4-transmettre.md](4-transmettre.md) | Démarrer avec Antigravity, et le premier message à coller |
 | [5-commandes.md](5-commandes.md) | Construire, tester, déployer, restaurer |
 
-Un agent lit `AGENTS.md`, puis 1, 2 et 3 avant de toucher au code.
+Un agent lit `HANDOFF.md`, `AGENTS.md`, puis 1, 2 et 3 avant de toucher au code.
 
-**Prochaine action : étape 2, la nutrition.** Croquis et plan d'abord, code ensuite. À la fin de l'étape 2, on s'arrête et on décide de la suite avec Youssef.
+**Prochaine action : finir l'étape 3, le coach.** La liste est dans [HANDOFF.md](../HANDOFF.md). Ensuite on s'arrête et on décide de la suite avec Youssef.
 
 ## Les deux dépôts
 
 | Dépôt | Contenu | Visibilité |
 | --- | --- | --- |
 | `noop-base` (ici) | La nouvelle app iPhone : NOOP 12 et nos ajouts | Privé |
-| `noop-whoop` | L'app actuelle (0.1.70, dans SideStore), notre code de nutrition et de coach à reprendre, et **le serveur** | Public, SideStore en a besoin |
+| `noop-whoop` | **Noop 1, à ne pas toucher** : l'app actuelle (0.1.72, dans SideStore) et son serveur. Aussi notre code d'origine pour la nutrition et le coach | Public, SideStore en a besoin |
 
 Les deux sont nécessaires. Les cloner côte à côte, dans le même dossier.
 

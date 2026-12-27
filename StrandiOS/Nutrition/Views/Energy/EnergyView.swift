@@ -22,16 +22,16 @@ struct EnergyView: View {
         let value = energy?.total
             ?? (appState.energyBurned(on: date) == nil ? appState.tileValue(.calories, on: date) : nil)
         DetailPage(
-            title: String(localized: "Calories dépensées"),
+            title: nutritionText( "Calories dépensées"),
             date: date,
             // The unit is in the sentence: at the largest sizes, number and unit would not fit on one line.
             figure: value.map(VitalsTile.calories.figure),
             missing: value == nil
-                ? appState.missingReason(.calories, on: date)?.label ?? String(localized: "Pas de données")
+                ? appState.missingReason(.calories, on: date)?.label ?? nutritionText( "Pas de données")
                 : nil,
             sentence: value == nil ? nil : sentence(energy, on: date),
             series: TrendSeriesStyle(
-                title: String(localized: "Calories dépensées"),
+                title: nutritionText( "Calories dépensées"),
                 color: NoopTheme.strainCyan,
                 format: VitalsTile.calories.format,
                 startsAtZero: true,
@@ -40,7 +40,7 @@ struct EnergyView: View {
                 keepsEmptyDays: true,
                 history: { appState.tileHistory(.calories, shown: opening) }
             ),
-            averageNote: String(localized: "kcal par jour, en moyenne"),
+            averageNote: nutritionText( "kcal par jour, en moyenne"),
             browse: $browse
         ) {
             if let energy {
@@ -55,12 +55,12 @@ struct EnergyView: View {
     private func sentence(_ energy: EnergyBurned?, on date: String) -> String {
         guard let energy else {
             return appState.showsExamples
-                ? String(localized: "kcal. Donnée d'exemple")
-                : String(localized: "kcal. Mesure incomplète")
+                ? nutritionText( "kcal. Donnée d'exemple")
+                : nutritionText( "kcal. Mesure incomplète")
         }
-        guard energy.isEstimated else { return String(localized: "kcal, mesurées") }
+        guard energy.isEstimated else { return nutritionText( "kcal, mesurées") }
         return date == LocalDay.today
-            ? String(localized: "kcal, estimées. Le repos est compté jusqu'à maintenant.")
-            : String(localized: "kcal, estimées")
+            ? nutritionText( "kcal, estimées. Le repos est compté jusqu'à maintenant.")
+            : nutritionText( "kcal, estimées")
     }
 }

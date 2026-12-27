@@ -114,7 +114,7 @@ struct AccountView: View {
             .confirmationDialog(
                 accountText("Sign out?"), isPresented: $isConfirmingLogout, titleVisibility: .visible
             ) {
-                Button(accountText("Sign out")) { Task { await store.logout() } }
+                Button(accountText("Sign out"), role: .destructive) { Task { await store.logout() } }
             } message: {
                 Text(accountText("What is on this phone stays on it."))
             }

@@ -7,23 +7,36 @@ Part 2 is NOOP's own guide, kept unchanged because it explains the code we build
 
 ## Start here
 
-Read [docs-noop/LISEZ-MOI.md](docs-noop/LISEZ-MOI.md), then `1-etat.md` (state), `2-plan.md` (plan) and
+**[HANDOFF.md](HANDOFF.md) says what to do now.** Read [docs-noop/LISEZ-MOI.md](docs-noop/LISEZ-MOI.md), then `1-etat.md` (state), `2-plan.md` (plan) and
 `3-consignes.md` (what Youssef asked for). Commands are in `5-commandes.md`.
 
-- **Current work: step 2, nutrition.** Sketches and plan first, code after Youssef agrees.
-- **At the end of step 2, stop.** Youssef decides what comes next.
-- The server, the published app and the nutrition and coach code to reuse are in the sibling repository `../noop-whoop`.
+- **Step 2 (nutrition)** is merged into `feat/comptes`.
+- **Step 3 (coach)** is being corrected on [PR #2](https://github.com/youssef-aitelourf/noop-base/pull/2) (`cursor/feat-coach-m1-2782` → `feat/comptes`).
+- The published app, the server and the original nutrition and coach code are in the sibling repository `../noop-whoop`.
+
+## Noop 1 and Noop 2
+
+- **Noop 1** is the published app and its server (`noop-whoop`, `main`, tag `noop-1`). Since 27 December 2026 it records all the raw data of the strap, which exists nowhere else. **Never change, deploy to, stop or empty it.** Nothing in `/opt/noop` on the VPS may be touched.
+- **Noop 2** is this app. It gets its own server, container, folder and database, which do not exist yet. It will read a copy of Noop 1's data and never write into it.
+- **Never run `server/scripts/deploy.sh` from `feat/comptes-invitation`**: it targets `/opt/noop` and that branch has no guard, so it would replace Noop 1's server.
+
+## Agents
+
+- Development runs in **Antigravity**, on Youssef's Mac, since 27 December 2026. Youssef picks the models there. Claude reviews in the PR. Grok and Cursor are stopped: never write `@cursor` in a PR, it starts an online agent.
+- One agent edits the code at a time. Two agents never edit the same file.
+- Keep `.agents/rules/noop.md` short: Antigravity loads it at every start, and this file is over its size limit.
+- When the same build or Maestro flow fails two or three times on the same change, stop retrying: read the logs, the hierarchy and the screenshots before the next edit.
 
 ## How to work
 
 1. Say what you will touch before changing anything. New screens need sketches, a plan and Youssef's agreement.
 2. One new branch per step, from `main`: `feat/<short-name>` or `fix/<short-name>`. Tell Youssef its name.
-   Step 2 starts from `feat/comptes` until that branch is merged.
-3. Write the tests with the code. Run them, then the Maestro flows. After a fix, replay only what was fixed.
+   Nutrition and coach work land on `feat/comptes` via PR #2 until Youssef merges.
+3. Write the tests with the code. **After each fix, run only the tests for that fix.** Finish with **one full Maestro pass** (`Tests-E2E/accounts.sh`, `nutrition.sh`, `coach.sh`) with **Coach enabled** (`noop.coachEnabled` YES).
 4. Show real captures with made-up data: light, dark, largest text, French and English.
-5. Update `docs-noop/1-etat.md` and `docs-noop/2-plan.md` in the same branch.
+5. Update `HANDOFF.md`, `docs-noop/1-etat.md` and `docs-noop/2-plan.md` in the same branch. Write only what was really run, with the failures.
 6. **Ask before merging to `main`, publishing to SideStore, deploying the server or changing Caddy.**
-   An agreement covers that one release only. App and server are released together.
+   An agreement covers that one release only. App and server are released together. Never on Noop 1.
 
 Talk to Youssef in simple French, with "tu". Say plainly what was not tested. Collect his remarks without coding
 until he says to start. Code, comments and commits are in English; the app speaks French and English.
@@ -53,10 +66,7 @@ licence. The licence is PolyForm Noncommercial: personal use only, keep `LICENSE
 
 ## Machine limits
 
-- Work runs on Grok's cloud machines, which are Linux unless the environment's platform is macOS. Check with `sw_vers`
-  first, and stop if the task needs a screen and this is Linux. The machine is temporary: push your branch at each step.
-- iPhone builds, simulator and Maestro need a Mac with Xcode 26 (iOS 26 SDK). Linux can do the server and the pure
-  Swift packages only. On Linux, never claim that a screen works: say it was not built.
+- Work runs on Youssef's Mac: 16 GB of memory, so one heavy task at a time.
 - One Xcode build at a time, never during Maestro. Turn the simulator off after the tests.
 - Write long command output to `logs/` or `build/`; both are ignored by Git.
 - Only `app-build` and `swift-packages` are enabled on GitHub. Mac minutes are limited: check a step, not every commit.
@@ -64,6 +74,7 @@ licence. The licence is PolyForm Noncommercial: personal use only, keep `LICENSE
 ## Git and secrets
 
 - Add files one by one. No `git add -A`, no force push, no history rewriting.
+- `gh` picks `ryanbr/noop` by itself here: always add `--repo youssef-aitelourf/noop-base`.
 - No password, key, server address, e-mail or real health data in Git, even though this repository is private.
   The server's name goes in the ignored `Config/BundleIdSecrets.xcconfig`. Use `noop.example.com` in examples.
 - Never ask Youssef for a password in the conversation.

@@ -17,12 +17,12 @@ struct ProfileFields: View {
             birthDate
             number("Taille", unit: "cm", text: $draft.height, field: .height)
             if !draft.height.isEmpty, draft.heightCm == nil {
-                FormMessage(text: String(localized: "Entre une taille entre 100 et 250 cm."))
+                FormMessage(text: nutritionText( "Entre une taille entre 100 et 250 cm."))
             }
             if let weight {
                 number("Poids", unit: "kg", text: weight, field: .weight)
                 if !weight.wrappedValue.isEmpty, WeightLog.parse(weight.wrappedValue) == nil {
-                    FormMessage(text: String(localized: "Entre un poids entre 30 et 300 kg."))
+                    FormMessage(text: nutritionText( "Entre un poids entre 30 et 300 kg."))
                 }
             }
             sex
@@ -94,7 +94,7 @@ struct ProfileFields: View {
                     draft.activity = option
                 }
             }
-            Text("La marche et le sport sont comptés à part : ne les inclus pas.")
+            nutritionLabel("La marche et le sport sont comptés à part : ne les inclus pas.")
                 .font(.footnote)
                 .foregroundStyle(NoopTheme.textSecondary)
                 .padding(.top, NoopTheme.Space.xxs)
@@ -137,25 +137,25 @@ struct ProfileFields: View {
 
     private func title(of sex: BodyProfile.Sex) -> String {
         switch sex {
-        case .male: String(localized: "Homme")
-        case .female: String(localized: "Femme")
-        case .unspecified: String(localized: "Ne pas préciser")
+        case .male: nutritionText( "Homme")
+        case .female: nutritionText( "Femme")
+        case .unspecified: nutritionText( "Ne pas préciser")
         }
     }
 
     private func title(of activity: DayActivity) -> String {
         switch activity {
-        case .seated: String(localized: "Surtout assis")
-        case .standing: String(localized: "Souvent debout")
-        case .physical: String(localized: "Travail physique")
+        case .seated: nutritionText( "Surtout assis")
+        case .standing: nutritionText( "Souvent debout")
+        case .physical: nutritionText( "Travail physique")
         }
     }
 
     private func detail(of activity: DayActivity) -> String {
         switch activity {
-        case .seated: String(localized: "Bureau, études")
-        case .standing: String(localized: "Vente, enseignement")
-        case .physical: String(localized: "Chantier, manutention")
+        case .seated: nutritionText( "Bureau, études")
+        case .standing: nutritionText( "Vente, enseignement")
+        case .physical: nutritionText( "Chantier, manutention")
         }
     }
 }

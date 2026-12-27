@@ -4,10 +4,10 @@ import SwiftUI
 extension Meal {
     var title: String {
         switch self {
-        case .breakfast: String(localized: "Petit-déjeuner")
-        case .lunch: String(localized: "Déjeuner")
-        case .dinner: String(localized: "Dîner")
-        case .snack: String(localized: "Snacks")
+        case .breakfast: nutritionText( "Petit-déjeuner")
+        case .lunch: nutritionText( "Déjeuner")
+        case .dinner: nutritionText( "Dîner")
+        case .snack: nutritionText( "Snacks")
         }
     }
 
@@ -38,9 +38,9 @@ enum Macro: CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .protein: String(localized: "Protéines")
-        case .netCarbs: String(localized: "Glucides nets")
-        case .fat: String(localized: "Lipides")
+        case .protein: nutritionText( "Protéines")
+        case .netCarbs: nutritionText( "Glucides nets")
+        case .fat: nutritionText( "Lipides")
         }
     }
 
@@ -58,9 +58,9 @@ enum Macro: CaseIterable, Identifiable {
     /// One letter, for `MacroBadge`.
     var letter: String {
         switch self {
-        case .protein: String(localized: "P")
-        case .netCarbs: String(localized: "G")
-        case .fat: String(localized: "L")
+        case .protein: nutritionText( "P")
+        case .netCarbs: nutritionText( "G")
+        case .fat: nutritionText( "L")
         }
     }
 
@@ -105,9 +105,9 @@ extension Double {
 extension FoodOrigin {
     var title: String {
         switch self {
-        case .ciqual: String(localized: "Ciqual (Anses)")
-        case .off: String(localized: "Open Food Facts")
-        case .custom: String(localized: "Ajouté par toi")
+        case .ciqual: nutritionText( "Ciqual (Anses)")
+        case .off: nutritionText( "Open Food Facts")
+        case .custom: nutritionText( "Ajouté par toi")
         }
     }
 }

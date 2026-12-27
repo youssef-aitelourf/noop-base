@@ -14,6 +14,9 @@ import StrandDesign
 /// `sending`, `errorText`, `setKey(_:)`, `clearKey()`, and `send(_:)`.
 struct CoachView: View {
     @EnvironmentObject var coach: AICoachEngine
+    #if os(iOS)
+    @Environment(\.noopNutrition) private var noopNutrition: NoopNutritionAppState?
+    #endif
     /// K8: used by "Save to Journal" — saves the coach advice as a journal entry with the text
     /// in the notes field, so it appears alongside other journal entries in Insights.
     @EnvironmentObject var repo: Repository
@@ -476,41 +479,50 @@ struct CoachView: View {
     #endif
 
     private var transcript: some View {
-        StrandCard(padding: 16) {
-            if coach.messages.isEmpty {
+        StrandCard(padding: 16) { transcriptBody }
+    }
+
+    @ViewBuilder
+    private var transcriptBody: some View {
+        #if os(iOS)
+        if let runtime = coach.noopCoachRuntime, runtime.isActive, let nutrition = noopNutrition {
+            if runtime.feed.recent.isEmpty, runtime.feed.olderDays.isEmpty {
                 emptyTranscript
             } else {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        // Lazy so off-screen bubbles aren't all resident/laid-out at once; with the
-                        // `maxStoredMessages` cap the transcript is already bounded, this keeps render cost flat.
-                        LazyVStack(alignment: .leading, spacing: 12) {
-                            ForEach(coach.messages) { message in
-                                bubble(message).id(message.id)
-                            }
-                            if coach.sending {
-                                typingIndicator.id("typing")
-                            }
+                NoopCoachFeedView(runtime: runtime, nutrition: nutrition)
+            }
+        } else {
+            legacyTranscriptScroll
+        }
+        #else
+        legacyTranscriptScroll
+        #endif
+    }
+
+    @ViewBuilder
+    private var legacyTranscriptScroll: some View {
+        if coach.messages.isEmpty {
+            emptyTranscript
+        } else {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 12) {
+                        ForEach(coach.messages) { message in
+                            bubble(message).id(message.id)
                         }
-                        .padding(.vertical, 2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if coach.sending {
+                            typingIndicator.id("typing")
+                        }
                     }
-                    // #697 parity: this screen builds its OWN ScrollView rather than going through
-                    // ScreenScaffold, so it never inherited the scaffold's horizontal-bounce suppression and
-                    // could still rubber-band left-right on a purely vertical scroll. Same modifier, same
-                    // guard. `.basedOnSize` permits horizontal bounce only when content genuinely overflows
-                    // the width, so nothing that is meant to scroll sideways is affected. (#1532 follow-up)
-                    #if os(iOS)
-                    .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-                    #endif
-                    .frame(minHeight: 220, maxHeight: 460)
-                    .onChangeCompat(of: coach.messages.count) { _ in
-                        scrollToEnd(proxy)
-                    }
-                    .onChangeCompat(of: coach.sending) { _ in
-                        scrollToEnd(proxy)
-                    }
+                    .padding(.vertical, 2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                #if os(iOS)
+                .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+                #endif
+                .frame(minHeight: 220, maxHeight: 460)
+                .onChangeCompat(of: coach.messages.count) { _ in scrollToEnd(proxy) }
+                .onChangeCompat(of: coach.sending) { _ in scrollToEnd(proxy) }
             }
         }
     }

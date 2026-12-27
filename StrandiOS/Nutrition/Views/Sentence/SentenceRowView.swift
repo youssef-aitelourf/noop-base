@@ -81,9 +81,9 @@ struct SentenceRowView: View {
                 .accessibilityElement(children: .combine)
         } else {
             VStack(alignment: .leading, spacing: NoopTheme.Space.xxs) {
-                Text("Introuvable dans la base : « \(item.query) »")
+                nutritionFormatted("Introuvable dans la base : « %@ »", item.query)
                     .foregroundStyle(NoopTheme.textSecondary)
-                Text("Toucher pour chercher un aliment")
+                nutritionLabel("Toucher pour chercher un aliment")
                     .font(.footnote)
                     .foregroundStyle(NoopTheme.accent)
             }
@@ -116,7 +116,7 @@ struct SentenceRowView: View {
                     .fixedSize()
             }
             MacroText(
-                quantity: item.estimated ? String(localized: "\(quantityText), estimé") : quantityText,
+                quantity: item.estimated ? nutritionFormatString("%@, estimé", quantityText) : quantityText,
                 nutrients: nutrients
             )
             if model.keepsOwnMeals {
@@ -127,7 +127,7 @@ struct SentenceRowView: View {
             if row.isAdded {
                 // Green text would fall under 4.5:1 on a tint.
                 Label {
-                    Text("Ajouté")
+                    nutritionLabel("Ajouté")
                         .foregroundStyle(NoopTheme.textPrimary)
                 } icon: {
                     Image(systemName: "checkmark.circle.fill")

@@ -21,7 +21,7 @@ struct MealCard: View {
     }
 
     private var title: some View {
-        Text("Repas")
+        nutritionLabel("Repas")
             .font(.subheadline)
             .foregroundStyle(NoopTheme.textPrimary)
             .accessibilityHidden(true)

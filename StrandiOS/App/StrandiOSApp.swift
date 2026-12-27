@@ -53,6 +53,9 @@ struct StrandiOSApp: App {
     @AppStorage(UnitPrefs.systemKey) private var unitSystemRaw = UnitSystem.metric.rawValue
 
     init() {
+        #if DEBUG
+        _ = E2EPrefsEarlyBoot.applied
+        #endif
         // #1008: pin the pre-change Overnight-only default for existing installs before
         // anything reads it. Idempotent; a no-op on fresh installs and after the first launch.
         PuffinExperiment.migrateContinuousHrvOvernightDefault()
@@ -87,7 +90,11 @@ struct StrandiOSApp: App {
         NotificationPresenter.shared.onCoachBriefTapped = { [weak router] in router?.openCoach() }
         let model = AppModel()
         _model = StateObject(wrappedValue: model)
-        _nutritionState = State(initialValue: NoopNutritionAppState(repo: model.repo))
+        let nutrition = NoopNutritionAppState(repo: model.repo)
+        let coachRuntime = NoopCoachRuntime(repo: model.repo, engine: model.coach)
+        coachRuntime.attach(nutrition: nutrition)
+        model.coach.noopCoachRuntime = coachRuntime
+        _nutritionState = State(initialValue: nutrition)
         CoachBriefScheduler.register(generateBrief: { [weak coach = model.coach] in
             await coach?.generateBrief()
         }, log: { [weak model] line in
@@ -456,6 +463,7 @@ struct StrandiOSApp: App {
 /// `WhatsNewView`, `AppChangelog`, and `Terms` symbols all compile into the iOS target unchanged.
 private struct iOSRootView: View {
     var nutritionState: NoopNutritionAppState
+    @State private var nutritionAccessibility = AccessibilityOptions()
     @AppStorage("noop.onboarded") private var onboarded = false
     @AppStorage("noop.lastSeenChangelogVersion") private var lastSeenChangelog = ""
     @AppStorage("noop.acceptedTermsVersion") private var acceptedTerms = ""
@@ -502,6 +510,8 @@ private struct iOSRootView: View {
                     nutritionState: nutritionState
                 )
                 .environment(nutritionState)
+                .environment(\.noopNutrition, nutritionState)
+                .environment(nutritionAccessibility)
             } else {
                 StrandPalette.surfaceBase.ignoresSafeArea()
             }

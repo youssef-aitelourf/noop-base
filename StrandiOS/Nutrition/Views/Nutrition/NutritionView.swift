@@ -79,6 +79,8 @@ struct NutritionView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
+            if nutrition.isUnreadable { nutrition.reload() }
+            appState.refreshActivityAfterUnlock()
             Task { await load() }
         }
         .fullScreenCover(isPresented: $showSetup) {
@@ -188,11 +190,11 @@ struct NutritionView: View {
     @ViewBuilder
     private func notice(for date: String) -> some View {
         if nutrition.needsPassword {
-            NutritionNotice(text: String(localized: "Ta session est terminée."), action: LocalizedStringKey("Se connecter")) {
+            NutritionNotice(text: nutritionText( "Ta session est terminée."), action: LocalizedStringKey("Se connecter")) {
                 showAccount = true
             }
         } else if nutrition.isOffline {
-            NutritionNotice(text: String(localized: "Hors ligne"), action: "Réessayer") {
+            NutritionNotice(text: nutritionText( "Hors ligne"), action: "Réessayer") {
                 Task { await load() }
             }
         } else if let message = failures[date] {
@@ -206,7 +208,7 @@ struct NutritionView: View {
         Button {
             showSetup = true
         } label: {
-            Text("Terminer la configuration")
+            nutritionLabel("Terminer la configuration")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(NoopTheme.accent)
                 .frame(maxWidth: .infinity, minHeight: 44)

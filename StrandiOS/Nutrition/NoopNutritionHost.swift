@@ -64,29 +64,57 @@ final class RepositoryNutritionHost: NoopNutritionHost {
         mergeStepsAndMetersFromRepo()
     }
 
+    private(set) var activityMayWrite = true
+    private(set) var activityIsUnreadable = false
+
     func reloadPersisted() {
-        let saved = NutritionActivityPersistence.load(accountKey: accountKey)
-        sessions = saved.sessions
-        energyCorrection = saved.energyCorrection
-        dayActivity = saved.dayActivity
-        weights = saved.weights
+        switch NutritionActivityPersistence.load(accountKey: accountKey) {
+        case .loaded(let saved):
+            activityMayWrite = true
+            activityIsUnreadable = false
+            sessions = saved.sessions ?? []
+            energyCorrection = saved.energyCorrection
+            dayActivity = saved.dayActivity
+            weights = saved.weights ?? []
+        case .absent:
+            activityMayWrite = true
+            activityIsUnreadable = false
+            sessions = []
+            energyCorrection = nil
+            dayActivity = nil
+            weights = []
+        case .unreadable:
+            clearActivityMemory()
+            activityMayWrite = false
+            activityIsUnreadable = true
+        case .corrupt:
+            clearActivityMemory()
+            activityMayWrite = false
+            activityIsUnreadable = false
+        }
     }
 
-    func persist() {
+    /// Drops in-memory activity without writing. Used when the on-disk file cannot be read yet.
+    private func clearActivityMemory() {
+        sessions = []
+        energyCorrection = nil
+        dayActivity = nil
+        weights = []
+    }
+
+    @discardableResult
+    func persist() -> Bool {
+        guard activityMayWrite else { return false }
         let saved = NutritionActivityPersistence.Saved(
             sessions: sessions, energyCorrection: energyCorrection, dayActivity: dayActivity, weights: weights
         )
-        NutritionActivityPersistence.save(saved, accountKey: accountKey)
+        return NutritionActivityPersistence.save(saved, accountKey: accountKey)
     }
 
     func mergeStepsAndMetersFromRepo() {
-        var steps: [String: Int] = [:]
-        var meters: [String: Double] = [:]
         for day in repo.days {
-            if let s = day.steps, s > 0 { steps[day.day] = s }
+            if let s = day.steps, s > 0 { stepsByDay[day.day] = max(stepsByDay[day.day] ?? 0, s) }
         }
-        stepsByDay = steps
-        metersByDay = meters
     }
 
     /// Apple Health weight imported by NOOP, merged under hand-entered nutrition weights.
@@ -144,9 +172,15 @@ final class RepositoryNutritionHost: NoopNutritionHost {
         persist()
     }
 
-    func saveSession(_ session: ManualSession) {
-        sessions = (sessions.filter { $0.id != session.id } + [session]).sorted { $0.start < $1.start }
+    func deleteWeight(on date: String) {
+        weights.removeAll { $0.date == date }
         persist()
+    }
+
+    @discardableResult
+    func saveSession(_ session: ManualSession) -> Bool {
+        sessions = (sessions.filter { $0.id != session.id } + [session]).sorted { $0.start < $1.start }
+        return persist()
     }
 
     func deleteSession(id: UUID) {

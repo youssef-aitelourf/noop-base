@@ -6,12 +6,14 @@ struct MacrosCard: View {
     var size = HomeCardSize.large
     /// The averages of the week, under the rows.
     var showsHistory = true
+    /// Wake day shown on Today — not the day open in the Nutrition tab.
+    var day = LocalDay.today
 
     @Environment(NoopNutritionAppState.self) private var appState
 
     var body: some View {
         let nutrition = appState.nutrition
-        let date = nutrition.selectedDate
+        let date = day
         let content = HomeCardContent(.macros, size, date, appState)
         let eaten = nutrition.eaten(on: date)
         let averages = showsHistory && content.average != nil ? averages(content) : []
@@ -34,7 +36,7 @@ struct MacrosCard: View {
                 }
                 if !averages.isEmpty {
                     Hairline()
-                    CardNote(String(localized: "Moyenne sur \(content.averagedDays) jours notés"))
+                    CardNote(nutritionFormatString("Moyenne sur %lld jours notés", content.averagedDays))
                     MacroChips(grams: averages)
                 }
             }
@@ -63,8 +65,8 @@ struct MacrosCard: View {
     }
 
     private func proteinNote(_ content: HomeCardContent) -> String {
-        content.goal.map { String(localized: "sur \($0.appFormatted(decimals: 0)) g de protéines") }
-            ?? String(localized: "de protéines")
+        content.goal.map { nutritionFormatString("sur %@ g de protéines", $0.appFormatted(decimals: 0)) }
+            ?? nutritionText( "de protéines")
     }
 
     private func averages(_ content: HomeCardContent) -> [(Macro, Double)] {
@@ -82,7 +84,7 @@ struct MacrosCard: View {
                     let grams = macro.grams(in: eaten)
                     guard let targets else { return "\(macro.title) \(grams.gramsText)" }
                     let target = macro.grams(in: targets).appFormatted(decimals: 0)
-                    return "\(macro.title) \(String(localized: "\(NutritionFigure.text(grams)) sur \(target) g"))"
+                    return "\(macro.title) \(nutritionFormatString("%@ sur %@ g", NutritionFigure.text(grams), target))"
                 }
             } else {
                 parts.append("\(eaten.protein.gramsText) \(proteinNote(content))")
@@ -91,7 +93,7 @@ struct MacrosCard: View {
             parts.append(appState.nutrition.spokenEmptyDay)
         }
         if !averages.isEmpty {
-            parts.append(String(localized: "Moyenne sur \(content.averagedDays) jours notés"))
+            parts.append(nutritionFormatString("Moyenne sur %lld jours notés", content.averagedDays))
             parts += averages.map { "\($0.0.title) \($0.1.gramsText)" }
         }
         return parts.joined(separator: ". ")
@@ -106,8 +108,8 @@ extension NutritionStore {
 
     var spokenEmptyDay: String {
         isConnected
-            ? String(localized: "Rien pour l'instant")
-            : String(localized: "Note ce que tu manges et suis tes objectifs.")
+            ? nutritionText( "Rien pour l'instant")
+            : nutritionText( "Note ce que tu manges et suis tes objectifs.")
     }
 }
 

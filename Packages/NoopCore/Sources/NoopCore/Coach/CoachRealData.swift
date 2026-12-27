@@ -7,7 +7,8 @@ extension NoopCoachService {
         snapshot: DashboardSnapshot,
         selectedDate: String,
         telemetry: CoachTelemetryContext,
-        phone: CoachPhoneData
+        phone: CoachPhoneData,
+        supplemental: [String] = []
     ) -> String {
         let day = CoachTelemetryBuilder.selectedDay(snapshot: snapshot, selectedDate: selectedDate)
         var blocks = [
@@ -35,6 +36,9 @@ extension NoopCoachService {
         append(&blocks, coreText("=== JOURNÉE SÉLECTIONNÉE (\(day.date)) ==="), measures)
 
         append(&blocks, coreText("=== TÉLÉMÉTRIE ==="), telemetryLines(telemetry))
+        if !supplemental.isEmpty {
+            append(&blocks, coreText("=== CHARGE, STRESS ET DETTE ==="), supplemental)
+        }
         append(&blocks, coreText("=== TENDANCES SUR 7 JOURS ==="), trendLines(snapshot: snapshot, date: day.date, phone: phone))
 
         if let entry = day.journal {
@@ -121,7 +125,9 @@ extension NoopCoachService {
             if let hrv = recovery.hrvRmssdMilli {
                 lines.append(coreText("- VFC (RMSSD) : \(String(format: "%.1f", hrv)) ms"))
             }
-            lines.append(coreText("- FC repos : \(String(Int(recovery.restingHeartRate.rounded()))) bpm"))
+            if let rhr = recovery.restingHeartRate {
+                lines.append(coreText("- FC repos : \(String(Int(rhr.rounded()))) bpm"))
+            }
             if let spo2 = recovery.spo2Percentage { lines.append(coreText("- SpO2 : \(String(format: "%.1f", spo2)) %")) }
             if let temperature = recovery.skinTempCelsius {
                 lines.append(coreText("- Temp. cutanée : \(String(format: "%.2f", temperature)) °C"))
@@ -129,18 +135,38 @@ extension NoopCoachService {
         }
         if let sleep = day.sleep?.score {
             let stages = sleep.stageSummary
-            lines.append(coreText("- Sommeil : \(Self.formatHoursMinutes(milli: day.sleepDurationMilli)) dormi sur \(Self.formatHoursMinutes(milli: day.sleepNeededMilli)) requis (performance \(String(Int(sleep.sleepPerformancePercentage.rounded())))%, efficacité \(String(format: "%.1f", sleep.sleepEfficiencyPercentage))%)"))
-            lines.append(coreText("- Stades : profond \(String(stages.totalSlowWaveSleepTimeMilli / 60_000)) min, REM \(String(stages.totalRemSleepTimeMilli / 60_000)) min, léger \(String(stages.totalLightSleepTimeMilli / 60_000)) min, éveil \(String(stages.totalAwakeTimeMilli / 60_000)) min"))
+            var sleepLine = coreText("- Sommeil : \(Self.formatHoursMinutes(milli: day.sleepDurationMilli)) dormi")
+            if day.sleepNeededMilli > 0 {
+                sleepLine += coreText(" sur \(Self.formatHoursMinutes(milli: day.sleepNeededMilli)) requis")
+            }
+            var extras: [String] = []
+            if let performance = sleep.sleepPerformancePercentage {
+                extras.append(coreText("performance \(String(Int(performance.rounded())))%"))
+            }
+            if let efficiency = sleep.sleepEfficiencyPercentage {
+                extras.append(coreText("efficacité \(String(format: "%.1f", efficiency))%"))
+            }
+            if !extras.isEmpty {
+                sleepLine += " (" + extras.joined(separator: ", ") + ")"
+            }
+            lines.append(sleepLine)
+            let deep = stages.totalSlowWaveSleepTimeMilli / 60_000
+            let rem = stages.totalRemSleepTimeMilli / 60_000
+            let light = stages.totalLightSleepTimeMilli / 60_000
+            let awake = stages.totalAwakeTimeMilli / 60_000
+            if stages.hasMeasuredStageBreakdown(totalAsleepMilli: day.sleepDurationMilli) {
+                lines.append(coreText("- Stades : profond \(String(deep)) min, REM \(String(rem)) min, léger \(String(light)) min, éveil \(String(awake)) min"))
+            }
             if let rate = sleep.respiratoryRate {
                 lines.append(coreText("- Fréquence respiratoire : \(String(format: "%.1f", rate)) par minute"))
             }
         }
         if let strain = day.cycle?.score?.strain {
-            lines.append(coreText("- Strain : \(String(format: "%.1f", strain)) / 21"))
+            lines.append(coreText("- Effort : \(CoachEffortFormat.withScale(strain))"))
         }
         if day.recovery?.score != nil {
             let target = day.strainTarget
-            lines.append(coreText("- Cible Strain : \(String(format: "%.1f", target.min))–\(String(format: "%.1f", target.max)) (\(target.label))"))
+            lines.append(coreText("- Cible effort : \(CoachEffortFormat.format(target.min))–\(CoachEffortFormat.format(target.max)) (\(target.label))"))
         }
         if day.caloriesBurned > 0 { lines.append(coreText("- Dépense : \(String(day.caloriesBurned)) kcal")) }
         for workout in day.workouts {
@@ -153,7 +179,12 @@ extension NoopCoachService {
             }
         }
         guard !lines.isEmpty else { return [] }
-        let source = snapshot.mode == .bluetooth ? coreText("Bracelet WHOOP 4.0 :") : coreText("Compte WHOOP :")
+        let source: String
+        switch snapshot.mode {
+        case .bluetooth: source = coreText("Bracelet WHOOP 4.0 :")
+        case .phone: source = coreText("Mesures NOOP (bracelet et app) :")
+        default: source = coreText("Compte WHOOP :")
+        }
         return [source] + lines
     }
 
@@ -218,7 +249,7 @@ extension NoopCoachService {
         }
         return [
             line("Recovery (WHOOP)", days.compactMap { $0.recovery?.score?.recoveryScore }, "%"),
-            line("Strain (WHOOP)", days.compactMap { $0.cycle?.score?.strain }, "/ 21"),
+            line(coreText("Effort (NOOP)"), days.compactMap { $0.cycle?.score?.strain }, "/ \(Int(CoachEffortFormat.scaleMax))"),
             line(coreText("VFC RMSSD (WHOOP)"), days.compactMap { $0.recovery?.score?.hrvRmssdMilli }, "ms"),
             line(coreText("FC repos (WHOOP)"), days.compactMap { $0.recovery?.score?.restingHeartRate }, "bpm"),
             line(coreText("Sommeil (Apple Santé)"), health.compactMap { $0.asleepMinutes.map { $0 / 60 } }, "h"),

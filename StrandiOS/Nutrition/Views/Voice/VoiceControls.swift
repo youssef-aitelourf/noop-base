@@ -31,8 +31,8 @@ struct VoiceButton: View {
     }
 
     private var label: Text {
-        if dictation.isTranscribing { return Text("Annuler la transcription") }
-        return dictation.isActive ? Text("Arrêter la dictée") : Text("Dicter")
+        if dictation.isTranscribing { return nutritionLabel("Annuler la transcription") }
+        return dictation.isActive ? nutritionLabel("Arrêter la dictée") : nutritionLabel("Dicter")
     }
 
     var body: some View {
@@ -77,10 +77,10 @@ struct VoiceNotes: View {
             note(Text(verbatim: notice.message))
         }
         if dictation.isRecording {
-            note(Text("J'écoute…"))
+            note(nutritionLabel("J'écoute…"))
         }
         if dictation.isTranscribing {
-            note(Text("Transcription…"))
+            note(nutritionLabel("Transcription…"))
         }
         if let problem = dictation.problem {
             note(Text(verbatim: problem.message))

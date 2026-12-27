@@ -1,0 +1,13 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- runFlow: _launch.yaml
+- runFlow: ../nutrition/connect.yml
+- runFlow: open-coach.yaml
+- stopApp
+- runFlow: _launch.yaml
+- runFlow:
+    file: ../nutrition/connect.yml
+    env:
+      EMAIL: ${EMAIL_B}
+      PASSWORD: ${PASSWORD}
+- runFlow: open-coach.yaml

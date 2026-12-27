@@ -12,7 +12,7 @@ public enum VitalsReader {
     /// Filled share of the metric's bar, `0...1`.
     public static func fraction(_ metric: VitalsMetric, value: Double) -> Double {
         guard value.isFinite else { return 0 }
-        let scale: Double = metric == .strain ? 21 : 100
+        let scale: Double = metric == .strain ? CoachEffortFormat.scaleMax : 100
         return min(1, max(0, value / scale))
     }
 

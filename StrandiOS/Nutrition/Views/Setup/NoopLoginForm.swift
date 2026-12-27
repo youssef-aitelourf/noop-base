@@ -49,7 +49,7 @@ struct NoopLoginForm: View {
                     .focused($focus, equals: .address)
                     .submitLabel(.next)
                     .onSubmit { focus = .email }
-                SettingsField(title: "E-mail", prompt: String(localized: "E-mail"), text: $email)
+                SettingsField(title: "E-mail", prompt: nutritionText( "E-mail"), text: $email)
                     .keyboardType(.emailAddress)
                     .textContentType(.username)
                     .focused($focus, equals: .email)
@@ -57,7 +57,7 @@ struct NoopLoginForm: View {
                     .onSubmit { focus = .password }
             }
             SettingsField(
-                title: "Mot de passe", prompt: String(localized: "Mot de passe"),
+                title: "Mot de passe", prompt: nutritionText( "Mot de passe"),
                 text: $password, isSecret: true
             )
             .textContentType(.password)

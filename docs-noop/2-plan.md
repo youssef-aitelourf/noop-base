@@ -5,14 +5,22 @@ Le but : NOOP 12 pour le corps et le bracelet, notre nutrition et notre coach, e
 | Étape | Contenu | État |
 | --- | --- | --- |
 | 0 | Essai de la base NOOP | Faite, sans l'essai sur iPhone |
-| 1 | Comptes sur invitation | Codée et testée, pas en ligne |
-| **2** | **Nutrition** | **Item 11 prêt pour revue** — Maestro 6/6 + comptes 4/4 ; captures nutrition simulateur ; point d'arrêt avant étape 3 |
-| — | **Arrêt : on fait le point avec Youssef** | Obligatoire |
-| 3 | Coach | À faire |
+| 1 | Comptes sur invitation | Codée et testée. Attend le serveur Noop 2 |
+| **2** | **Nutrition** | Terminée sur `feat/comptes` |
+| **3** | **Coach** | **Revue PR #2 en cours** — lots A–C codés, défauts à corriger ; lot D à faire ; liste dans [HANDOFF.md](../HANDOFF.md) ; **pas de merge / pas d'étape 4** |
+| — | **Arrêt : on fait le point avec Youssef** | Obligatoire avant étape 4 |
 | 4 | Synchronisation | À faire |
 | 5 | Bracelet | Dès qu'il arrive, même si 2 à 4 ne sont pas finies |
 | 6 | Design et accueil | À faire |
 | 7 | Bascule | À faire |
+
+## Noop 1 et Noop 2, décidé le 27 décembre
+
+- **Noop 1** : l'app publiée et son serveur. Elle enregistre toutes les données brutes du bracelet. On ne la modifie plus, ni elle, ni son API, ni sa base.
+- **Noop 2** : la nouvelle app, avec **son propre serveur**, à côté sur le même VPS. Il n'existe pas encore : plan, puis accord, puis mise en place.
+- Les données passent de Noop 1 à Noop 2 par une **copie**, jamais en écrivant dans Noop 1.
+
+Ce choix gagne sur tout ce qui suit.
 
 ## Méthode, à chaque étape
 
@@ -102,7 +110,9 @@ Youssef a demandé un point à la fin de cette étape. Montrer le résultat, dir
 
 **But** : changer d'iPhone sans rien perdre.
 
-**À décider avant** : envoyer ou non les mesures brutes du bracelet. Conseil : oui, une fois par jour en Wi-Fi.
+**Décidé** : toutes les mesures brutes sont gardées. Noop 1 le fait déjà. Noop 2 doit relire ces fichiers (`noop-whoop/docs/raw-format.md`) et garder les siens de la même façon.
+
+Les routes ci-dessous vont dans le serveur **Noop 2**.
 
 1. App : une table à part note chaque ligne créée, modifiée ou supprimée dans la base de NOOP, sans modifier ses tables.
 2. Serveur : `POST /v1/sync` reçoit les changements par lots, `GET /v1/sync` les renvoie à partir d'un numéro.
@@ -126,7 +136,7 @@ Règles :
 
 ## Étape 5 : le bracelet
 
-Commence dès son arrivée. Demande Youssef et son iPhone.
+Le bracelet est d'abord relié à **Noop 1**, pour ne perdre aucune donnée. Les essais avec Noop 2 demandent l'accord de Youssef à chaque fois : le bracelet n'accepte qu'une app à la fois, et ce qui est lu par Noop 2 ne va plus dans Noop 1. En attendant, travailler sur les fichiers bruts déjà enregistrés.
 
 1. Fermer l'app WHOOP officielle : le bracelet n'accepte qu'une app à la fois.
 2. Installer la version d'essai par SideStore. Vérifier aussi ce qui manque à l'étape 0 : Apple Santé, widgets, rafraîchissement.
@@ -154,7 +164,7 @@ Commence dès son arrivée. Demande Youssef et son iPhone.
 ## Étape 7 : la bascule
 
 1. Dernière sauvegarde de l'app actuelle sur le serveur, plus un fichier d'export.
-2. Importer poids, pas, séances, journal et mémoire du coach. Repas et objectifs sont déjà sur le serveur.
+2. Importer depuis une copie de Noop 1 : repas, objectifs, poids, pas, séances, journal, mémoire du coach et données brutes du bracelet.
 3. Comparer les totaux jour par jour entre les deux apps.
 4. Donner à la nouvelle app l'identifiant `com.youssefaitelourf.noop`, pour garder Apple Santé et la même source SideStore. Activer alors l'écriture dans Apple Santé.
 5. Décider comment publier : SideStore lit les fichiers depuis un dépôt public. L'app peut être construite ici et publiée dans la source de `noop-whoop`.
@@ -176,6 +186,7 @@ La liste est dans [archives/noop12-fonctions-et-choix.md](archives/noop12-foncti
 | --- | --- |
 | Widgets ou Apple Santé ne marchent pas avec SideStore | À tester dès que possible sur iPhone. En cas d'échec, revenir à notre app et reprendre par lots |
 | Une nouvelle version de NOOP casse nos ajouts | On choisit quand la reprendre, sur une branche, avec tous les tests |
+| Perte des données brutes du bracelet | Noop 1 jamais modifiée ; copie sur le Mac en plus du VPS, à mettre en route |
 | Données en double entre les deux apps | Écriture dans Apple Santé coupée jusqu'à la bascule |
 | Fuite de données de santé | Test entre comptes, sauvegardes chiffrées, invitations |
 | Licence de NOOP : aucun usage commercial | Usage personnel, licence et mention conservées |

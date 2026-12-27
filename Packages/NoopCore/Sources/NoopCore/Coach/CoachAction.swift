@@ -20,6 +20,10 @@ public enum CoachAction: Codable, Equatable, Sendable {
     case deleteSession(ManualSession)
     /// Only the habits that were said; the others keep their value. Nil notes stay as they are.
     case journal(date: String, habits: [HabitKey: Bool], notes: String?)
+    /// Hydration log on device (ml). Never written until the user accepts.
+    case logWater(milliliters: Int, date: String? = nil)
+    /// Caffeine intake (mg). Never written until the user accepts.
+    case logCaffeine(milligrams: Int, date: String? = nil)
     case remember(CoachMemoryCategory, String)
     case forget(CoachMemoryItem)
 

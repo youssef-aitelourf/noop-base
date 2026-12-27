@@ -36,7 +36,7 @@ struct DaySwitcher: View {
                     day(lines: 1)
                     HStack(spacing: NoopTheme.Space.xxs) {
                         Image(systemName: "arrow.uturn.backward")
-                        Text("Revenir à aujourd'hui")
+                        nutritionLabel("Revenir à aujourd'hui")
                             .multilineTextAlignment(.center)
                             .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                             .minimumScaleFactor(0.6)

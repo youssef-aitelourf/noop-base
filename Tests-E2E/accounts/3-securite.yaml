@@ -2,102 +2,113 @@ appId: com.youssefaitelourf.essai.noop
 name: Mot de passe, code de secours, accès coupé, puis suppression du compte
 ---
 - launchApp
-- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
 - tapOn:
     id: "ellipsis"
 - runFlow: ouvrir-compte.yml
-- extendedWaitUntil: { visible: "Changer le mot de passe", timeout: 15000 }
-- tapOn: "Changer le mot de passe"
-- tapOn: { id: "Mot de passe actuel" }
+- extendedWaitUntil: { visible: "Changer le mot de passe|Change the password", timeout: 15000 }
+- tapOn: "Changer le mot de passe|Change the password"
+- tapOn: { id: "Mot de passe actuel|Current password" }
 - inputText: "un-mauvais-mot-de-passe"
-- tapOn: { id: "Nouveau mot de passe" }
+- tapOn: { id: "Nouveau mot de passe|New password" }
 - inputText: "troisieme-mot-de-passe"
-- tapOn: { text: "Changer le mot de passe", index: 0 }
+- tapOn: { text: "Changer le mot de passe|Change the password", index: 0 }
 - waitForAnimationToEnd
 - takeScreenshot: 8-changer-mot-de-passe
-- tapOn: { text: "Changer le mot de passe", index: 1 }
-- extendedWaitUntil: { visible: "Mot de passe incorrect.*", timeout: 15000 }
-- tapOn: { id: "Mot de passe actuel" }
+- tapOn: { text: "Changer le mot de passe|Change the password", index: 1 }
+- extendedWaitUntil: { visible: "Mot de passe incorrect.*|Wrong password.*", timeout: 15000 }
+- tapOn: { id: "Mot de passe actuel|Current password" }
 - eraseText: 30
 - inputText: "mot-de-passe-de-test"
-- tapOn: { text: "Changer le mot de passe", index: 0 }
+- tapOn: { text: "Changer le mot de passe|Change the password", index: 0 }
 - waitForAnimationToEnd
-- tapOn: { text: "Changer le mot de passe", index: 1 }
-- extendedWaitUntil: { visible: "Mes données", timeout: 15000 }
-- tapOn: "Nouveau code de secours.*"
-- tapOn: "Mot de passe"
+- tapOn: { text: "Changer le mot de passe|Change the password", index: 1 }
+- extendedWaitUntil: { visible: "Mes données|My data", timeout: 15000 }
+- tapOn: "Nouveau code de secours.*|New recovery code.*"
+- extendedWaitUntil: { visible: "The previous code will stop working.*|L'ancien code ne marchera plus.*", timeout: 10000 }
 - inputText: "troisieme-mot-de-passe"
 - waitForAnimationToEnd
 - takeScreenshot: 9-nouveau-code
 # The alert moves up with the keyboard: a tap can miss it.
 - repeat:
-    while: { visible: "L'ancien code ne marchera plus.*" }
+    while: { visible: "L'ancien code ne marchera plus.*|The previous code will stop working.*" }
     times: 4
     commands:
-      - tapOn: { text: "Créer", optional: true }
+      - tapOn: { text: "Créer|Create", optional: true }
       - waitForAnimationToEnd
-- extendedWaitUntil: { visible: "Garde ce code", timeout: 15000 }
-- tapOn: "Je l'ai gardé"
-- extendedWaitUntil: { visible: "Tout exporter", timeout: 15000 }
-- assertNotVisible: "Tu n'en as pas encore"
-- tapOn: "Tout exporter"
+- extendedWaitUntil: { visible: "Garde ce code|Keep this code", timeout: 15000 }
+- tapOn: "Je l'ai gardé|I have kept it"
+- extendedWaitUntil: { visible: "Tout exporter|Export everything", timeout: 15000 }
+- assertNotVisible: "Tu n'en as pas encore|You do not have one yet"
+- tapOn: "Tout exporter|Export everything"
 - extendedWaitUntil: { visible: "noop-export.*", timeout: 30000 }
 - takeScreenshot: 10-export
 - stopApp
 - launchApp
-- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
 - tapOn:
     id: "ellipsis"
 - runFlow: ouvrir-compte.yml
-- extendedWaitUntil: { visible: "Inviter quelqu'un.*", timeout: 15000 }
-- scrollUntilVisible: { element: "Supprimer mon compte", centerElement: true }
-- tapOn: "Supprimer mon compte"
-- tapOn: "Mot de passe"
+- extendedWaitUntil: { visible: "Inviter quelqu'un.*|Invite someone.*", timeout: 15000 }
+- scrollUntilVisible: { element: "Delete my account|Supprimer mon compte", centerElement: true }
+- tapOn: "Supprimer mon compte|Delete my account"
+- extendedWaitUntil: { visible: "Everything kept on the server.*|Tout ce que le serveur garde.*", timeout: 10000 }
 - inputText: "troisieme-mot-de-passe"
 - waitForAnimationToEnd
 - takeScreenshot: 11-supprimer
 # The alert moves up with the keyboard: a tap can miss it.
 - repeat:
-    while: { visible: "Tout ce que le serveur garde.*" }
+    while: { visible: "Tout ce que le serveur garde.*|Everything kept on the server.*" }
     times: 4
     commands:
-      - tapOn: { text: "Supprimer", optional: true }
+      - tapOn: { text: "Supprimer|Delete", optional: true }
       - waitForAnimationToEnd
 # Someone else still uses the server: its owner cannot leave.
-- scrollUntilVisible: { element: "D'autres personnes utilisent ce serveur.*", direction: UP }
-- scrollUntilVisible: { element: "Se déconnecter" }
-- tapOn: "Se déconnecter"
-- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
-- tapOn: "Se connecter ou utiliser un code"
-- tapOn: "Se connecter"
-- tapOn: { id: "E-mail" }
+- scrollUntilVisible:
+    element: "D'autres personnes utilisent ce serveur.*|Other people use this server.*"
+    direction: UP
+- scrollUntilVisible: { element: "Delete my account|Supprimer mon compte" }
+- tapOn:
+    text: "^Sign out$|^Se déconnecter$"
+    below: "Export everything|Tout exporter"
+    above: "Delete my account|Supprimer mon compte"
+- tapOn:
+    text: "^Sign out$|^Se déconnecter$"
+    below: "What is on this phone stays on it.|Ce qui est sur ce téléphone y reste."
+- tapOn: "Sign in or use a code|Se connecter ou utiliser un code"
+- tapOn: "Sign in|Se connecter"
+- tapOn: { id: "E-mail|Email" }
 - inputText: "alex@example.com"
-- tapOn: { id: "Mot de passe" }
+- tapOn: { id: "Mot de passe|Password" }
 - inputText: "deuxieme-mot-de-passe"
-- tapOn: { text: "Se connecter", index: 0 }
+- tapOn: { text: "Sign in|Se connecter", index: 0 }
 - waitForAnimationToEnd
-- tapOn: { text: "Se connecter", index: 1 }
-- extendedWaitUntil: { visible: "Supprimer mon compte", timeout: 15000 }
-- tapOn: "Supprimer mon compte"
-- tapOn: "Mot de passe"
+- tapOn: { text: "Sign in|Se connecter", index: 1 }
+- extendedWaitUntil: { visible: "Delete my account|Supprimer mon compte", timeout: 15000 }
+- tapOn: "Supprimer mon compte|Delete my account"
+- extendedWaitUntil: { visible: "Everything kept on the server.*|Tout ce que le serveur garde.*", timeout: 10000 }
 - inputText: "deuxieme-mot-de-passe"
 - waitForAnimationToEnd
 # The alert moves up with the keyboard: a tap can miss it.
 - repeat:
-    while: { visible: "Tout ce que le serveur garde.*" }
+    while: { visible: "Tout ce que le serveur garde.*|Everything kept on the server.*" }
     times: 4
     commands:
-      - tapOn: { text: "Supprimer", optional: true }
+      - tapOn: { text: "Supprimer|Delete", optional: true }
       - waitForAnimationToEnd
-- extendedWaitUntil: { visible: "Se connecter ou utiliser un code", timeout: 15000 }
+- extendedWaitUntil:
+    visible: "Sign in or use a code|Se connecter ou utiliser un code"
+    timeout: 15000
 - takeScreenshot: 12-sans-compte
-- tapOn: "Se connecter ou utiliser un code"
-- tapOn: "Se connecter"
-- tapOn: { id: "E-mail" }
+- tapOn: "Sign in or use a code|Se connecter ou utiliser un code"
+- tapOn: "Sign in|Se connecter"
+- tapOn: { id: "E-mail|Email" }
 - inputText: "alex@example.com"
-- tapOn: { id: "Mot de passe" }
+- tapOn: { id: "Mot de passe|Password" }
 - inputText: "deuxieme-mot-de-passe"
-- tapOn: { text: "Se connecter", index: 0 }
+- tapOn: { text: "Sign in|Se connecter", index: 0 }
 - waitForAnimationToEnd
-- tapOn: { text: "Se connecter", index: 1 }
-- extendedWaitUntil: { visible: "E-mail ou mot de passe incorrect.*", timeout: 15000 }
+- tapOn: { text: "Sign in|Se connecter", index: 1 }
+- extendedWaitUntil:
+    visible: "E-mail ou mot de passe incorrect.*|Wrong email or password.*"
+    timeout: 15000

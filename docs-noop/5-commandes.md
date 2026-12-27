@@ -12,7 +12,7 @@
 | Simulateur, captures, Maestro | Non | Oui |
 | Autorisation Apple Santé | Non | Oui, avec le compte Apple de SideStore |
 
-Les machines de Grok sont sous Linux par défaut. **Choisir macOS**, comme expliqué dans [4-transmettre.md](4-transmettre.md) : l'app, le simulateur et Maestro y sont annoncés comme possibles, mais ce n'est pas encore essayé avec ce projet. Le déploiement et Apple Santé restent sur le Mac de Youssef.
+Tout se fait sur le Mac de Youssef (16 Go de mémoire, Xcode 27.3).
 
 ## App (`noop-base`, sur Mac)
 
@@ -30,6 +30,14 @@ swift test --package-path Packages/NoopCloud
 ```
 
 ```bash
+swift test --package-path Packages/NoopCore
+```
+
+```bash
+swift test --package-path Packages/StrandImport
+```
+
+```bash
 Tests-E2E/build.sh
 ```
 
@@ -44,7 +52,16 @@ NOOP_SERVER_DIR="$PWD/../noop-whoop/server" Tests-E2E/accounts.sh
 - `DARK=1` devant `accounts.sh` joue les parcours en sombre. `KEEP=1` laisse le simulateur allumé.
 - Les parcours utilisent leur propre simulateur, « Noop Essai », et un serveur local avec des comptes inventés.
 - Les captures vont dans `build/`, qui n'est pas dans Git.
-- Les tests `StrandTests` se bloquent si le dépôt est dans Documents, à cause d'une autorisation macOS. Les lancer depuis une copie hors de Documents.
+- `Tests-E2E/nutrition.sh` et `coach.sh` se lancent comme `accounts.sh`, après `build.sh`. La nutrition demande aussi `FOODS_PATH="$PWD/../noop-whoop/server/build/foods.db"`.
+- Les tests `StrandTests` tournent sur Mac, et se bloquent si le dépôt est dans Documents, à cause d'une autorisation macOS. Les lancer depuis une copie hors de Documents (ci-dessous). Un test entouré de `#if os(iOS)` n'y est jamais lancé.
+
+```bash
+Tests-E2E/strand-tests.sh
+```
+
+- Ce script fait la copie, sans les fichiers ignorés par Git, et lance tout `StrandTests` en anglais : en français, environ 90 vérifications de NOOP échouent pour rien. En anglais, `AppLanguageTests` échoue à cause de cette option : c'est normal. Ajouter `NutritionCoachLocalizationTests` pour une seule classe.
+- Dans cette copie, l'app n'ouvre pas le Bluetooth. **Ne pas lancer `xcodebuild test` sur `Strand` sans ce script** : macOS redemanderait l'accès à Youssef après chaque construction.
+- Avec `gh`, toujours ajouter `--repo youssef-aitelourf/noop-base` : sinon il prend le projet d'origine, `ryanbr/noop`.
 - Les autres contrôles de NOOP sont dans son `AGENTS.md`, section « Build, test & CI ».
 
 ## App, par GitHub Actions
@@ -67,17 +84,11 @@ uv run --no-project --python 3.12 --with-requirements requirements-dev.txt pytes
 
 Le deuxième lance un serveur local sur le port 8765, avec un compte de test. Il lui faut `server/build/foods.db`.
 
-Déployer, avec l'accord de Youssef :
+### Déployer
 
-```bash
-NOOP_HOST=contabo-user ./scripts/deploy.sh
-```
+**Rien à déployer pour l'instant.** Le serveur en ligne est Noop 1 : ne pas y toucher. `deploy.sh` vise `/opt/noop`, donc Noop 1. Sur `main`, il refuse sans confirmation ; **sur `feat/comptes-invitation`, il n'a pas cette protection : ne pas le lancer.**
 
-Le script sauvegarde d'abord et remet l'ancienne version si la nouvelle ne répond pas. Il ne touche ni à Caddy ni aux aliments. Après le **premier déploiement des comptes**, sur le VPS, dans `/opt/noop/app` :
-
-```bash
-docker compose exec noop-api python -m app.admin make-owner --email ADRESSE_DE_YOUSSEF
-```
+Le serveur Noop 2 aura son propre dossier et son propre script, à écrire avec l'accord de Youssef. Après son premier déploiement, `python -m app.admin make-owner --email ADRESSE_DE_YOUSSEF` dans son conteneur donne à Youssef le rôle de propriétaire.
 
 Sauvegardes, restauration et lecture de l'historique du coach : `noop-whoop/server/README.md`.
 
@@ -86,7 +97,7 @@ Sauvegardes, restauration et lecture de l'historique du coach : `noop-whoop/serv
 - `swift test --package-path Packages/NoopCore`, `./scripts/build-ipa.sh`, `maestro/run.sh`.
 - `build-ipa.sh` supprime le dossier `build/` de la racine, pas `server/build/`.
 - Une fusion dans `main` publie toute seule dans SideStore.
-- Cette app ne reçoit plus que des corrections urgentes.
+- **C'est Noop 1 : ne plus la modifier.** Une correction urgente se fait seulement si Youssef la demande.
 
 ## Apple Santé avec SideStore
 

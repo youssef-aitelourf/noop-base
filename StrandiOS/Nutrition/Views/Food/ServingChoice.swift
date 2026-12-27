@@ -64,9 +64,9 @@ struct ServingChoice: Equatable {
     var grams: Double? { quantity.map { $0 * portion.grams } }
 
     var problem: String? {
-        guard let typed, typed > 0 else { return String(localized: "Indique une quantité plus grande que zéro.") }
-        if typed > Self.maxQuantity { return String(localized: "La quantité ne peut pas dépasser 10 000.") }
-        if typed * portion.grams > Self.maxGrams { return String(localized: "Pas plus de 5 000 g à la fois.") }
+        guard let typed, typed > 0 else { return nutritionText( "Indique une quantité plus grande que zéro.") }
+        if typed > Self.maxQuantity { return nutritionText( "La quantité ne peut pas dépasser 10 000.") }
+        if typed * portion.grams > Self.maxGrams { return nutritionText( "Pas plus de 5 000 g à la fois.") }
         return nil
     }
 

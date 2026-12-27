@@ -21,7 +21,7 @@ struct SentenceFoodDetailSheet: View {
     }
 
     private var per100Label: String {
-        food.unit == .milliliters ? String(localized: "Valeurs pour 100 ml") : String(localized: "Valeurs pour 100 g")
+        food.unit == .milliliters ? nutritionText( "Valeurs pour 100 ml") : nutritionText( "Valeurs pour 100 g")
     }
 
     var body: some View {
@@ -49,7 +49,7 @@ struct SentenceFoodDetailSheet: View {
                         onChoose()
                         dismiss()
                     } label: {
-                        Text("Choisir cet aliment")
+                        nutritionLabel("Choisir cet aliment")
                     }
                     .buttonStyle(.nutritionPrimary)
                     .noopActionBar()
@@ -71,10 +71,10 @@ struct SentenceFoodDetailSheet: View {
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             HStack(spacing: NoopTheme.Space.xs) {
-                Text("Source : \(food.source.title)")
-                Text("·")
+                nutritionFormatted("Source : %@", food.source.title)
+                nutritionLabel("·")
                     .accessibilityHidden(true)
-                Text("Quantité : \(displayAmount)")
+                nutritionFormatted("Quantité : %@", displayAmount)
             }
             .font(.footnote)
             .foregroundStyle(NoopTheme.textSecondary)
@@ -99,7 +99,7 @@ struct SentenceFoodDetailSheet: View {
 
     @ViewBuilder
     private var stats: some View {
-        stat(label: String(localized: "Calories"), value: food.per100.kcal.kcalText, color: NoopTheme.textPrimary)
+        stat(label: nutritionText( "Calories"), value: food.per100.kcal.kcalText, color: NoopTheme.textPrimary)
         ForEach(Macro.allCases) { macro in
             stat(label: macro.title, value: macro.grams(in: food.per100).gramsText, color: macro.color)
         }

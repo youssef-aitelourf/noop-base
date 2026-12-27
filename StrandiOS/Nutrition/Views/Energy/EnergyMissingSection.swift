@@ -30,14 +30,14 @@ struct EnergyMissingSection: View {
 
     @ViewBuilder
     private var profile: some View {
-        Text("Il manque ton profil : âge, taille et sexe. Il est enregistré dans ton compte Noop.")
+        nutritionLabel("Il manque ton profil : âge, taille et sexe. Il est enregistré dans ton compte Noop.")
             .font(.subheadline)
             .foregroundStyle(NoopTheme.textSecondary)
         if let step = appState.nutrition.nextSetupStep, step == .login || step == .profile {
             Button {
                 showSetup = true
             } label: {
-                Text("Compléter mon profil")
+                nutritionLabel("Compléter mon profil")
             }
             .buttonStyle(.nutritionPrimary)
         }
@@ -45,13 +45,13 @@ struct EnergyMissingSection: View {
 
     @ViewBuilder
     private var weight: some View {
-        Text("Il manque ton poids.")
+        nutritionLabel("Il manque ton poids.")
             .font(.subheadline)
             .foregroundStyle(NoopTheme.textSecondary)
         NavigationLink {
             WeightView(date: date)
         } label: {
-            Text("Ajouter mon poids")
+            nutritionLabel("Ajouter mon poids")
         }
         .buttonStyle(.nutritionSecondary)
     }

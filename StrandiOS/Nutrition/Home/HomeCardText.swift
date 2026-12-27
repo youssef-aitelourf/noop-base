@@ -8,13 +8,13 @@ extension HomeCardContent {
         guard let average else { return nil }
         let value = format(average)
         switch card {
-        case .sleep, .night: return String(localized: "Moyenne sur \(averagedDays) nuits : \(value)")
-        case .meals, .macros: return String(localized: "Moyenne sur \(averagedDays) jours notés : \(value)")
+        case .sleep, .night: return nutritionFormatString("Moyenne sur %lld nuits : %@", averagedDays, value)
+        case .meals, .macros: return nutritionFormatString("Moyenne sur %lld jours notés : %@", averagedDays, value)
         default:
-            if averageLeavesOutToday { return String(localized: "Moyenne des jours terminés : \(value)") }
+            if averageLeavesOutToday { return nutritionFormatString("Moyenne des jours terminés : %@", value) }
             return averagedDays == size.days
-                ? String(localized: "Moyenne des \(averagedDays) jours : \(value)")
-                : String(localized: "Moyenne des \(averagedDays) jours mesurés : \(value)")
+                ? nutritionFormatString("Moyenne des %lld jours : %@", averagedDays, value)
+                : nutritionFormatString("Moyenne des %lld jours mesurés : %@", averagedDays, value)
         }
     }
 
@@ -26,8 +26,8 @@ extension HomeCardContent {
         guard !known.isEmpty else { return nil }
         let list = known.joined(separator: ", ")
         return card == .sleep || card == .night
-            ? String(localized: "\(days.count) dernières nuits : \(list)")
-            : String(localized: "\(days.count) derniers jours : \(list)")
+            ? nutritionFormatString("%lld dernières nuits : %@", days.count, list)
+            : nutritionFormatString("%lld derniers jours : %@", days.count, list)
     }
 
     var hasDays: Bool { days.contains { $0.value != nil } }

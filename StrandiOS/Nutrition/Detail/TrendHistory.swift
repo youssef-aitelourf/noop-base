@@ -51,23 +51,23 @@ struct TrendWindow {
 extension TrendPeriod {
     var shortName: String {
         switch self {
-        case .week: String(localized: "\(7) j")
-        case .fortnight: String(localized: "\(14) j")
-        case .month: String(localized: "\(30) j")
-        case .quarter: String(localized: "\(3) m")
-        case .halfYear: String(localized: "\(6) m")
-        case .year: String(localized: "1 an")
+        case .week: nutritionFormatString("%lld j", 7)
+        case .fortnight: nutritionFormatString("%lld j", 14)
+        case .month: nutritionFormatString("%lld j", 30)
+        case .quarter: nutritionFormatString("%lld m", 3)
+        case .halfYear: nutritionFormatString("%lld m", 6)
+        case .year: nutritionText( "1 an")
         }
     }
 
     var spokenName: String {
         switch self {
-        case .week: String(localized: "\(7) jours")
-        case .fortnight: String(localized: "\(14) jours")
-        case .month: String(localized: "\(30) jours")
-        case .quarter: String(localized: "\(3) mois")
-        case .halfYear: String(localized: "\(6) mois")
-        case .year: String(localized: "\(1) an")
+        case .week: nutritionFormatString("%lld jours", 7)
+        case .fortnight: nutritionFormatString("%lld jours", 14)
+        case .month: nutritionFormatString("%lld jours", 30)
+        case .quarter: nutritionFormatString("%lld mois", 3)
+        case .halfYear: nutritionFormatString("%lld mois", 6)
+        case .year: nutritionFormatString("%lld an", 1)
         }
     }
 }
@@ -84,9 +84,9 @@ extension TrendPeriod.Grouping {
 
     var axisTitle: String {
         switch self {
-        case .day: String(localized: "Jour")
-        case .week: String(localized: "Semaine")
-        case .month: String(localized: "Mois")
+        case .day: nutritionText( "Jour")
+        case .week: nutritionText( "Semaine")
+        case .month: nutritionText( "Mois")
         }
     }
 }

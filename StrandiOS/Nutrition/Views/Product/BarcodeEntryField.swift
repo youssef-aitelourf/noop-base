@@ -19,7 +19,7 @@ struct BarcodeEntryField: View {
                 .noopField(isFocused: isTyping)
                 .onChange(of: digits) { isInvalid = false }
             if isInvalid {
-                FormMessage(text: String(localized: "Ce code n'est pas valide. Vérifie les chiffres."))
+                FormMessage(text: nutritionText( "Ce code n'est pas valide. Vérifie les chiffres."))
             }
             SettingsButton(title: "Chercher", isProminent: true) {
                 if let codes = Barcode.candidates(digits) {

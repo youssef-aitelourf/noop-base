@@ -42,7 +42,7 @@ final class MealDeletion {
             do {
                 try await nutrition.delete(entry)
                 deleted = DeletedEntry(entry: entry)
-                AccessibilityNotification.Announcement(String(localized: "Aliment supprimé")).post()
+                AccessibilityNotification.Announcement(nutritionText( "Aliment supprimé")).post()
             } catch is CancellationError {
             } catch {
                 report(error)

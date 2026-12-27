@@ -9,14 +9,10 @@ struct NoopAccountSettingsView: View {
             if appState.backup.needsChoice {
                 BackupChoiceCard(confirms: true)
             }
-            if appState.nutrition.isUnreadable {
+            if appState.nutrition.isUnreadable || appState.activityIsUnreadable {
                 SettingsNote("Déverrouille ton iPhone pour lire tes données.")
-            } else if let account = appState.nutrition.account {
-                NoopConnectedAccount(account: account)
-            } else {
-                SettingsNote("Le compte Noop garde tes repas sur ton serveur, avec une copie des données de cet iPhone. L'accueil et le coach marchent sans compte.")
-                NoopLoginForm(onConnected: connected)
             }
+            AccountView()
         }
     }
 

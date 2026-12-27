@@ -177,7 +177,7 @@ struct SentenceFoodView: View {
                             HStack(spacing: NoopTheme.Space.xs) {
                                 if let brand = food.brand, !brand.isEmpty {
                                     Text(verbatim: brand)
-                                    Text("·")
+                                    nutritionLabel("·")
                                         .accessibilityHidden(true)
                                 }
                                 Text(food.source.title)

@@ -1,0 +1,8 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- runFlow: _launch.yaml
+- runFlow: ../nutrition/connect.yml
+- runFlow: open-coach.yaml
+- tapOn: "Coach settings|Réglages du coach"
+- assertVisible: "Source du coach|Coach source"
+- tapOn: "Done|Terminé|Close coach settings|Fermer les réglages du coach"

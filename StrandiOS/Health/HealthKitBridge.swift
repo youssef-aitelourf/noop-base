@@ -598,9 +598,13 @@ final class HealthKitBridge: ObservableObject {
             var a = agg(day); a.waterMl = v; byDay[day] = a
         }
 
-        let sleepIntervals = await collectSleepIntervals(start: start, end: end)
+        // Sleep spans local midnights: start the sample query a calendar day earlier so the oldest
+        // night in the window is complete, then persist only nights whose wake day is inside `start…end`.
+        let sleepQueryStart = cal.date(byAdding: .day, value: -1, to: start) ?? start
+        let earliestWakeDay = HealthKitBridge.dayString(start)
+        let sleepIntervals = await collectSleepIntervals(start: sleepQueryStart, end: end)
         let sleepNights = AppleHealthSleep.sleepDaily(sleepIntervals)
-        for (day, night) in sleepNights {
+        for (day, night) in sleepNights where day >= earliestWakeDay {
             var a = agg(day)
             a.asleepMin = night.asleep
             a.deepMin = night.deep
@@ -687,7 +691,9 @@ final class HealthKitBridge: ObservableObject {
             try await store.upsertAppleDaily(appleRows, deviceId: appleDeviceId)
             try await store.upsertDailyMetrics(dmRows, deviceId: appleDeviceId)
             try await store.upsertMetricSeries(points, deviceId: appleDeviceId)
-            let sleepSessions = AppleHealthImport.sleepSessions(from: sleepIntervals)
+            let sleepSessions = AppleHealthImport.sleepSessions(
+                from: sleepIntervals, earliestWakeDay: earliestWakeDay
+            )
             if !sleepSessions.isEmpty {
                 _ = try await store.upsertSleepSessions(sleepSessions, deviceId: appleDeviceId)
             }

@@ -51,19 +51,19 @@ struct ProductDraft: Equatable {
     var problems: [String] {
         var problems: [String] = []
         if !kcal.isEmpty, Self.value(kcal, upTo: 1000) == nil {
-            problems.append(String(localized: "Les calories vont de 0 à 1 000."))
+            problems.append(nutritionText( "Les calories vont de 0 à 1 000."))
         }
         if [protein, netCarbs, fat].contains(where: { !$0.isEmpty && Self.value($0, upTo: 100) == nil }) {
-            problems.append(String(localized: "Protéines, glucides et lipides vont de 0 à 100 g."))
+            problems.append(nutritionText( "Protéines, glucides et lipides vont de 0 à 100 g."))
         }
         // The server leaves a margin for rounded labels.
         if let per100, per100.protein + per100.netCarbs + per100.fat > 105 {
-            problems.append(String(localized: "Les macros dépassent 100 g pour 100 g. Vérifie les valeurs."))
+            problems.append(nutritionText( "Les macros dépassent 100 g pour 100 g. Vérifie les valeurs."))
         }
         if trimmedPortion.isEmpty != !hasPortionWeight {
-            problems.append(String(localized: "Une portion a besoin d'un nom et d'un poids."))
+            problems.append(nutritionText( "Une portion a besoin d'un nom et d'un poids."))
         } else if hasPortionWeight, portion == nil {
-            problems.append(String(localized: "Le poids d'une portion va de 0 à 5 000 g, zéro exclu."))
+            problems.append(nutritionText( "Le poids d'une portion va de 0 à 5 000 g, zéro exclu."))
         }
         return problems
     }

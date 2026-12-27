@@ -7,8 +7,8 @@ extension SessionExercise {
         var parts: [String] = []
         switch (sets, reps) {
         case let (sets?, reps?): parts.append("\(sets) x \(reps)")
-        case let (sets?, nil): parts.append(String(localized: "\(sets) séries"))
-        case let (nil, reps?): parts.append(String(localized: "\(reps) répétitions"))
+        case let (sets?, nil): parts.append(nutritionFormatString("%lld séries", sets))
+        case let (nil, reps?): parts.append(nutritionFormatString("%lld répétitions", reps))
         case (nil, nil): break
         }
         if let kilograms {

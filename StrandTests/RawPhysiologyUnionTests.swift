@@ -22,6 +22,24 @@ final class RawPhysiologyUnionTests: XCTestCase {
     }
 
     @MainActor
+    func testAllSleepSessionsKeepsAppleHealthNightBesideStrap() async throws {
+        let store = try await WhoopStore.inMemory()
+        let start = Int(Date().timeIntervalSince1970) - 86_400
+        let strap = CachedSleepSession(startTs: start, endTs: start + 28_800, efficiency: nil,
+                                       restingHr: nil, avgHrv: nil, stagesJSON: nil)
+        let apple = CachedSleepSession(startTs: start + 86_400, endTs: start + 115_200, efficiency: 0.9,
+                                       restingHr: nil, avgHrv: nil, stagesJSON: nil)
+        _ = try await store.upsertSleepSessions([strap], deviceId: "my-whoop")
+        _ = try await store.upsertSleepSessions([apple], deviceId: "apple-health")
+        let repo = Repository(deviceId: "my-whoop")
+        repo.setStoreForTesting(store)
+
+        let sessions = await repo.allSleepSessions()
+        XCTAssertEqual(sessions.count, 2)
+        XCTAssertTrue(sessions.contains { $0.deviceId == "apple-health" })
+    }
+
+    @MainActor
     func testAllSleepSessionsCollapsesRingAndImportedWhoopNight() async throws {
         let store = try await WhoopStore.inMemory()
         let start = Int(Date().timeIntervalSince1970) - 86_400

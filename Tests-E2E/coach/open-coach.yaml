@@ -1,0 +1,8 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- tapOn:
+    id: "ellipsis"
+- tapOn: "Coach"
+- extendedWaitUntil:
+    visible: "Ask your first question|Posez votre première question|Connect a provider|Connecter un fournisseur"
+    timeout: 20000

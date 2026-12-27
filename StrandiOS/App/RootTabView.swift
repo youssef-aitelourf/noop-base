@@ -20,7 +20,17 @@ struct RootTabView: View {
     /// Not tab chrome: with this off the AI is off. The tab goes, the Today launcher card goes, and the
     /// daily brief is cancelled, because the brief calls a provider from the BACKGROUND with no UI
     /// attached and would otherwise keep posting AI notifications for a feature the wearer switched off.
-    @AppStorage("noop.coachEnabled") private var coachEnabled = true
+    @State private var coachEnabled = true
+    /// Six primary tabs do not fit on iPhone; iOS omits the fifth slot (Coach) when Nutrition is present.
+    private let promoteCoachToTabBar = false
+
+    /// Tab tags actually present in `tabShell`, in left-to-right order (tag 4 is skipped when Coach is not promoted).
+    private var tabBarTags: [Int] {
+        var tags = [0, 1, 2, 3]
+        if coachEnabled && promoteCoachToTabBar { tags.append(4) }
+        tags.append(5)
+        return tags
+    }
     @AppStorage("noop.bottomBarAutoHide") private var bottomBarAutoHide = false
 
     /// The live gym session, owned at the app root — see `LiftSessionController`.
@@ -120,7 +130,11 @@ struct RootTabView: View {
                 guard selectedTab != 0 else { return }
                 let dx = v.translation.width, dy = v.translation.height
                 guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                let next = min(5, max(0, selectedTab + (dx < 0 ? 1 : -1)))
+                let step = dx < 0 ? 1 : -1
+                guard let idx = tabBarTags.firstIndex(of: selectedTab) else { return }
+                let nextIdx = idx + step
+                guard tabBarTags.indices.contains(nextIdx) else { return }
+                let next = tabBarTags[nextIdx]
                 if next != selectedTab {
                     withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = next }
                 }
@@ -133,6 +147,11 @@ struct RootTabView: View {
         // the corresponding system material and safe-area behaviour from the same TabView.
         tabShell
             .environment(nutritionState)
+            .onAppear { coachEnabled = NoopPreferenceBool.read("noop.coachEnabled", default: true) }
+            .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
+                let next = NoopPreferenceBool.read("noop.coachEnabled", default: true)
+                if next != coachEnabled { coachEnabled = next }
+            }
     }
 
     private var tabShell: some View {
@@ -151,7 +170,7 @@ struct RootTabView: View {
             // Coach is absent: `tabPaths` and `scrollTop` are indexed by tag, and More stays tag 4 in both
             // shapes, so a wearer's More tab keeps its identity, its navigation path and its scroll
             // position across a flip instead of inheriting Coach's.
-            if coachEnabled {
+            if coachEnabled && promoteCoachToTabBar {
                 tab(CoachView(), "Coach", "sparkles", path: $tabPaths[4], scrollSignal: scrollTop[4]).tag(4)
             }
             moreTab(path: $tabPaths[5], scrollSignal: scrollTop[5]).tag(5)
@@ -244,7 +263,12 @@ struct RootTabView: View {
                     router.requestedDestination = nil
                     break
                 }
-                withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = 4 }
+                if promoteCoachToTabBar {
+                    withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = 4 }
+                } else {
+                    withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = 5 }
+                    tabPaths[5].append(MoreDestination.coach)
+                }
                 router.requestedDestination = nil
             case .trends:
                 // Trends is a primary tab on iPhone (not a pillar sheet) — switch to it.
@@ -485,9 +509,12 @@ struct RootTabView: View {
                            onRefresh: { await repo.refresh() },
                            topBackground: liquidScaffoldSky()) {
                 moreSection("Insights") {
+                    if coachEnabled && !promoteCoachToTabBar {
+                        MoreRow("Coach", "sparkles", .coach)
+                    }
                     MoreRow("What Moves You", "wand.and.sparkles", .insightsHub)
                     MoreRow("Intelligence", "brain.head.profile", .intelligence)
-                    // K3: Coach promoted to a top-level tab — no longer listed under More.
+                    // K3: Coach is a top-level tab when it fits the iPhone bar; otherwise listed here.
                     MoreRow("Insights", "lightbulb.fill", .insights)
                     MoreRow("Explore", "square.grid.2x2.fill", .explore)
                     MoreRow("Compare", "rectangle.split.2x1.fill", .compare)

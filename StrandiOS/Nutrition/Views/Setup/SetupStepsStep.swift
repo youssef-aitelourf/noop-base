@@ -33,7 +33,7 @@ struct SetupStepsStep: View {
                 if StepCounter.isDenied {
                     appState.nutrition.markStepsAsked()
                 } else {
-                    errorText = String(localized: "Impossible de lire les pas. Réessaie, ou passe cette étape.")
+                    errorText = nutritionText( "Impossible de lire les pas. Réessaie, ou passe cette étape.")
                 }
             }
         }

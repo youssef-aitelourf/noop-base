@@ -65,7 +65,7 @@ struct NutritionSummary: View {
         let left = NutritionFigure.tenths(goalKcal.rounded() - NutritionFigure.tenths(totals.kcal))
         return (
             NutritionFigure.text(abs(left)),
-            left < 0 ? String(localized: "kcal au-dessus") : String(localized: "kcal restantes")
+            left < 0 ? nutritionText( "kcal au-dessus") : nutritionText( "kcal restantes")
         )
     }
 
@@ -148,13 +148,13 @@ struct NutritionSummary: View {
                             burnedText(burned)
                             if burned.isEstimated {
                                 Text(verbatim: "·").accessibilityHidden(true)
-                                Text("estimées")
+                                nutritionLabel("estimées")
                             }
                         }
                         VStack(alignment: .leading, spacing: 0) {
                             burnedText(burned)
                             if burned.isEstimated {
-                                Text("estimées")
+                                nutritionLabel("estimées")
                             }
                         }
                     }
@@ -175,7 +175,7 @@ struct NutritionSummary: View {
     }
 
     private func burnedText(_ burned: EnergyBurned) -> Text {
-        Text("\(rounded(burned.total)) dépensées")
+        nutritionFormatted("%@ dépensées", rounded(burned.total))
     }
 
     private func rounded(_ value: Double) -> String {

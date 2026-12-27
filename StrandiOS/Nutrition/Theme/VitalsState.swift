@@ -22,9 +22,9 @@ struct VitalsState {
     static func recovery(_ zone: RecoveryZone) -> VitalsState {
         let color = NoopTheme.recoveryColor(for: zone)
         return switch zone {
-        case .green: VitalsState(level: .high, word: String(localized: "Haute"), color: color)
-        case .yellow: VitalsState(level: .middle, word: String(localized: "Moyenne"), color: color)
-        case .red: VitalsState(level: .low, word: String(localized: "Basse"), color: color)
+        case .green: VitalsState(level: .high, word: nutritionText( "Haute"), color: color)
+        case .yellow: VitalsState(level: .middle, word: nutritionText( "Moyenne"), color: color)
+        case .red: VitalsState(level: .low, word: nutritionText( "Basse"), color: color)
         }
     }
 
@@ -36,22 +36,22 @@ struct VitalsState {
     static func strain(_ value: Double, target: ClosedRange<Double>) -> VitalsState {
         let color = NoopTheme.textPrimary
         return if value < target.lowerBound {
-            VitalsState(level: .low, word: String(localized: "Sous la cible"), color: color)
+            VitalsState(level: .low, word: nutritionText( "Sous la cible"), color: color)
         } else if value > target.upperBound {
-            VitalsState(level: .high, word: String(localized: "Au-dessus"), color: color)
+            VitalsState(level: .high, word: nutritionText( "Au-dessus"), color: color)
         } else {
-            VitalsState(level: .middle, word: String(localized: "Dans la cible"), color: color)
+            VitalsState(level: .middle, word: nutritionText( "Dans la cible"), color: color)
         }
     }
 
     /// `percent` of the sleep need.
     static func sleep(percent: Double) -> VitalsState {
         if percent >= 85 {
-            VitalsState(level: .high, word: String(localized: "Suffisant"), color: NoopTheme.recoveryGreen)
+            VitalsState(level: .high, word: nutritionText( "Suffisant"), color: NoopTheme.recoveryGreen)
         } else if percent >= 70 {
-            VitalsState(level: .middle, word: String(localized: "Court"), color: NoopTheme.recoveryYellow)
+            VitalsState(level: .middle, word: nutritionText( "Court"), color: NoopTheme.recoveryYellow)
         } else {
-            VitalsState(level: .low, word: String(localized: "Très court"), color: NoopTheme.recoveryRed)
+            VitalsState(level: .low, word: nutritionText( "Très court"), color: NoopTheme.recoveryRed)
         }
     }
 }

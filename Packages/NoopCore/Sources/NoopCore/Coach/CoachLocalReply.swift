@@ -84,14 +84,21 @@ extension NoopCoachService {
     private func localDailyAnswer(
         day: DaySummary, snapshot: DashboardSnapshot, telemetry: CoachTelemetryContext
     ) -> CoachLocalAnswer {
-        let bedtime = coreText("Ce soir, vise \(Self.formatHoursMinutes(milli: min(32_400_000, max(27_000_000, day.sleepNeededMilli)))) au lit.")
+        let bedtimeHint: String? = {
+            guard day.sleepNeededMilli > 0 else { return nil }
+            return coreText(
+                "Ce soir, vise \(Self.formatHoursMinutes(milli: min(32_400_000, max(27_000_000, day.sleepNeededMilli)))) au lit."
+            )
+        }()
         let requests: [CoachVisualRequest] = [
             .figures([.recovery, .sleep, .strain]), .trend([.recovery], days: 7),
         ]
         if Self.isAtRisk(telemetry) {
+            var sentences = [coreText("Surveille tes symptômes pendant 48 h.")]
+            if let bedtimeHint { sentences.append(bedtimeHint) }
             return CoachLocalAnswer(
                 headline: coreText("Repos aujourd'hui : ton corps montre des signes anormaux."),
-                sentences: [coreText("Surveille tes symptômes pendant 48 h."), bedtime],
+                sentences: sentences,
                 requests: [.figures([.respiratory, .skinTemperature, .spo2, .rhr]), .trend([.recovery], days: 7)]
             )
         }
@@ -105,7 +112,10 @@ extension NoopCoachService {
             action = Self.zoneAction(day.recoveryZone)
         }
         let flagged = Self.flaggedNames(snapshot)
-        let second = flagged.isEmpty ? bedtime : coreText("À surveiller : \(flagged), hors de ta normale.")
+        let second: String = {
+            if !flagged.isEmpty { return coreText("À surveiller : \(flagged), hors de ta normale.") }
+            return bedtimeHint ?? coreText("Garde une routine de coucher stable ce soir.")
+        }()
         return CoachLocalAnswer(headline: headline, sentences: [action, second], requests: requests)
     }
 
@@ -167,18 +177,23 @@ extension NoopCoachService {
     }
 
     private func localSleepAnswer(day: DaySummary) -> CoachLocalAnswer {
-        let efficiency = day.sleep?.score?.sleepEfficiencyPercentage ?? 88
-        let inBed = Int((Double(max(27_360_000, day.sleepNeededMilli)) / 60_000 / max(0.82, efficiency / 100)).rounded())
-        // Never before 21:30: a sleep debt is not repaid in one night.
-        let minutes = (31 * 60 - min(inBed, 9 * 60 + 30)) % (24 * 60)
-        let bedtime = String(
-            format: AppLanguage.current == .french ? "%02dh%02d" : "%02d:%02d", minutes / 60, minutes % 60
-        )
         let debt = day.sleepDebtMilli > 45 * 60_000
             ? coreText("Tu as du sommeil en retard : une sieste de 20 min aide.")
             : coreText("Tu as peu de sommeil en retard.")
+        let headline: String
+        if let efficiency = day.sleep?.score?.sleepEfficiencyPercentage, day.sleepNeededMilli > 0 {
+            let inBed = Int((Double(day.sleepNeededMilli) / 60_000 / max(0.5, efficiency / 100)).rounded())
+            // Never before 21:30: a sleep debt is not repaid in one night.
+            let minutes = (31 * 60 - min(inBed, 9 * 60 + 30)) % (24 * 60)
+            let bedtime = String(
+                format: AppLanguage.current == .french ? "%02dh%02d" : "%02d:%02d", minutes / 60, minutes % 60
+            )
+            headline = coreText("Couche-toi vers \(bedtime) pour te lever à 7 h.")
+        } else {
+            headline = coreText("Vise un coucher tôt ce soir pour récupérer.")
+        }
         return CoachLocalAnswer(
-            headline: coreText("Couche-toi vers \(bedtime) pour te lever à 7 h."),
+            headline: headline,
             sentences: [debt, coreText("Pas de café après 15 h.")],
             requests: [.figures([.sleep]), .trend([.sleep], days: 7)]
         )
@@ -198,7 +213,7 @@ extension NoopCoachService {
         let baselines = snapshot.baselines
         let week = snapshot.days.suffix(7).compactMap { $0.recovery?.score }
         let hrvDrop = Self.mean(week.compactMap(\.hrvRmssdMilli), fallback: baselines.avgHrv) - baselines.avgHrv
-        let rhrRise = Self.mean(week.map(\.restingHeartRate), fallback: baselines.avgRhr) - baselines.avgRhr
+        let rhrRise = Self.mean(week.compactMap(\.restingHeartRate), fallback: baselines.avgRhr) - baselines.avgRhr
         let tired = (hrvDrop < -5 && rhrRise > 2) || (telemetry.hrvCV7dPct ?? 0) > 8 || Self.isOverloaded(telemetry)
 
         let flagged = Self.flaggedNames(snapshot)

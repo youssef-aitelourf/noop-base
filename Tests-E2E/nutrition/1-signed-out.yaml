@@ -9,7 +9,7 @@ name: Sans compte, l'onglet Nutrition demande de se connecter
       "-noop.lastSeenChangelogVersion": "12.0.0"
       "-noop.account.asked": "YES"
       "-noop.coachEnabled": "NO"
-- extendedWaitUntil: { visible: "Aujourd'hui", timeout: 60000 }
+- extendedWaitUntil: { visible: "Aujourd'hui|Today", timeout: 60000 }
 - tapOn: { id: "fork.knife" }
 - extendedWaitUntil: { visible: "Se connecter", timeout: 15000 }
 - assertNotVisible: "Petit-déjeuner"

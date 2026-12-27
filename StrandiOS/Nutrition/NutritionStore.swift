@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import NoopCloud
 import NoopCore
@@ -63,7 +62,8 @@ final class NutritionStore {
             boundKey = key
             file = newFile
             if key == nil {
-                clearLocalState(keepSetupFlags: false)
+                dropAccountMemory(keepSetupFlags: false)
+                reload()
             } else {
                 // A missing cache for the new account must not keep the previous account's meals.
                 dropAccountMemory()
@@ -85,14 +85,15 @@ final class NutritionStore {
 
     private static func cacheFile(forKey key: String?) -> URL {
         let base = NoopPersistence.shared.fileURL.deletingLastPathComponent()
-        guard let key else { return base.appending(path: "nutrition-guest.json") }
-        let digest = SHA256.hash(data: Data(key.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
-        return base.appending(path: "nutrition-\(digest).json")
+        return NutritionAccountCacheFile.url(accountKey: key, in: base)
     }
 
-    private func clearLocalState(keepSetupFlags: Bool) {
-        dropAccountMemory(keepSetupFlags: keepSetupFlags)
-        save()
+    /// Removes on-disk meals and activity for one signed-in account. Not used when only the session lapses.
+    static func purgeAccountFiles(forKey key: String) {
+        let manager = FileManager.default
+        for url in [cacheFile(forKey: key), NutritionActivityPersistence.fileURL(accountKey: key)] {
+            try? manager.removeItem(at: url)
+        }
     }
 
     /// Clears in-memory meals without writing. Used when switching accounts so a missing cache
@@ -122,18 +123,13 @@ final class NutritionStore {
 
     /// Also called once an unreadable file can be read.
     func reload() {
-        let read = StoredFile.read(at: file) { try JSONDecoder().decode(Saved.self, from: $0) }
+        let read = StoredFile.read(at: file) { try JSONDecoder().decode(NutritionAccountCachePayload.self, from: $0) }
         isUnreadable = read.isUnreadable
         wasCorrupt = read.isCorrupt
         // The copy is kept: a clean file, so that the damage is reported once.
         if read.isCorrupt { save() }
         guard let saved = read.value else { return }
-        if saved.account != nil { account = saved.account }
-        profile = saved.profile
-        goals = saved.goals ?? []
-        days = saved.days ?? [:]
-        setupPostponed = saved.setupPostponed ?? false
-        stepsAsked = saved.stepsAsked ?? false
+        applyPayload(saved)
     }
 
     // MARK: Account
@@ -165,7 +161,7 @@ final class NutritionStore {
     /// Legacy login form: account sign-in lives in `AccountStore`. This only refreshes profile data.
     func login(address: String, email: String, password: String) async throws {
         guard let accounts else {
-            throw NoopServerError.unauthorized(String(localized: "Connecte-toi à ton compte Noop."))
+            throw NoopServerError.unauthorized(nutritionText( "Connecte-toi à ton compte Noop."))
         }
         guard let url = NoopServerClient.baseURL(from: address) else { throw NoopServerError.invalidAddress }
         try await accounts.login(server: url, email: email, password: password)
@@ -186,9 +182,9 @@ final class NutritionStore {
         save()
     }
 
-    /// Clears cached meals for the signed-out account on this device.
+    /// Clears in-memory meals for sign-out. On-disk files for this account stay for the next sign-in.
     func logout() {
-        clearLocalState(keepSetupFlags: true)
+        dropAccountMemory(keepSetupFlags: true)
     }
 
     // MARK: Days
@@ -419,7 +415,7 @@ final class NutritionStore {
         _ request: @Sendable (NoopServerClient) async throws -> Answer
     ) async throws -> Answer {
         guard let accounts, isConnected, !needsPassword else {
-            throw NoopServerError.unauthorized(String(localized: "Connecte-toi à ton compte Noop."))
+            throw NoopServerError.unauthorized(nutritionText( "Connecte-toi à ton compte Noop."))
         }
         let emailBefore = accounts.email
         do {
@@ -428,41 +424,65 @@ final class NutritionStore {
             if accounts.email != emailBefore { throw CancellationError() }
             isOffline = false
             return answer
+        } catch let error as NoopServerError {
+            if accounts.email != emailBefore { throw CancellationError() }
+            applyTransportError(error)
+            throw error
+        } catch CloudError.unauthorized {
+            if accounts.email != emailBefore { throw CancellationError() }
+            needsPassword = true
+            throw NoopServerError.unauthorized(nutritionText( "Ta session a expiré. Reconnecte-toi."))
         } catch CloudError.offline {
             if accounts.email != emailBefore { throw CancellationError() }
             isOffline = true
             throw NoopServerError.offline
-        } catch CloudError.unauthorized {
-            if accounts.email != emailBefore { throw CancellationError() }
-            needsPassword = true
-            throw NoopServerError.unauthorized(String(localized: "Ta session a expiré. Reconnecte-toi."))
         } catch let error as CloudError {
             if accounts.email != emailBefore { throw CancellationError() }
-            throw NoopServerError(error)
+            let mapped = NoopServerError(error)
+            applyTransportError(mapped)
+            throw mapped
         } catch {
             if accounts.email != emailBefore { throw CancellationError() }
             throw error
         }
     }
 
+    private func applyTransportError(_ error: NoopServerError) {
+        switch error {
+        case .offline: isOffline = true
+        case .unauthorized: needsPassword = true
+        default: break
+        }
+    }
+
     // MARK: Saving
 
-    private struct Saved: Codable {
-        var account: Account?
-        var profile: BodyProfile?
-        var goals: [NutritionGoal]?
-        var days: [String: NutritionDay]?
-        var setupPostponed: Bool?
-        var stepsAsked: Bool?
+    private func applyPayload(_ saved: NutritionAccountCachePayload) {
+        if let savedAccount = saved.account {
+            account = Account(serverURL: savedAccount.serverURL, email: savedAccount.email)
+        }
+        profile = saved.profile
+        goals = saved.goals ?? []
+        days = saved.days ?? [:]
+        setupPostponed = saved.setupPostponed ?? false
+        stepsAsked = saved.stepsAsked ?? false
+    }
+
+    private func makePayload() -> NutritionAccountCachePayload {
+        NutritionAccountCachePayload(
+            account: account.map { .init(serverURL: $0.serverURL, email: $0.email) },
+            profile: profile,
+            goals: goals,
+            days: days,
+            setupPostponed: setupPostponed,
+            stepsAsked: stepsAsked
+        )
     }
 
     private func save() {
         guard !isUnreadable else { return }
         for date in days.keys.sorted().dropLast(Self.keptDays) where date != selectedDate { days[date] = nil }
-        let saved = Saved(
-            account: account, profile: profile, goals: goals, days: days,
-            setupPostponed: setupPostponed, stepsAsked: stepsAsked
-        )
+        let saved = makePayload()
         guard let data = try? JSONEncoder().encode(saved) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])

@@ -1,20 +1,22 @@
-# État du projet au 26 décembre 2026
+# État du projet au 27 décembre 2026
 
 ## En bref
 
-- **L'app actuelle est en service** : version 0.1.70 dans SideStore, avec son serveur en ligne. Elle reste en place jusqu'à l'étape 7.
-- **La nouvelle app part de NOOP 12** (`ryanbr/noop`, v12.0.0). Les étapes 0 et 1 sont codées et testées sur Mac.
-- **Les comptes ne sont pas en ligne** : le serveur du VPS tourne encore avec l'ancienne version.
-- **Rien n'a été testé sur un vrai iPhone** pour la nouvelle app, **ni avec un vrai bracelet** pour les deux.
+- **Noop 1, l'app actuelle, est en service** : version 0.1.72 dans SideStore, avec son serveur. Depuis le 27 décembre, elle enregistre toutes les données brutes du bracelet et les copie sur le VPS. **On n'y touche plus.** Elle reste en place jusqu'à l'étape 7.
+- **Noop 2, la nouvelle app, part de NOOP 12** (`ryanbr/noop`, v12.0.0). Étapes 0, 1 et 2 faites, étape 3 en correction.
+- **Noop 2 n'a pas encore de serveur en ligne.** Il aura le sien, séparé de Noop 1.
+- **Rien n'a été testé sur un vrai iPhone** pour Noop 2, **ni avec un vrai bracelet** pour les deux.
+- Ce qu'il faut faire maintenant : [HANDOFF.md](../HANDOFF.md).
 
 ## Où est le code
 
 | Quoi | Dépôt | Branche |
 | --- | --- | --- |
-| App actuelle, publiée | `noop-whoop` | `main` |
+| Noop 1 : app et serveur publiés | `noop-whoop` | `main`, étiquette `noop-1`. À ne pas toucher |
 | Serveur avec les comptes (étape 1) | `noop-whoop` | `feat/comptes-invitation`, pas fusionnée, pas déployée |
 | Base de la nouvelle app (étape 0) | `noop-base` | `main` |
-| Nouvelle app avec les comptes (étape 1) | `noop-base` | `feat/comptes`, pas fusionnée |
+| Nouvelle app : comptes et nutrition (étapes 1 et 2) | `noop-base` | `feat/comptes`, pas fusionnée dans `main` |
+| Nouvelle app : coach (étape 3) | `noop-base` | `cursor/feat-coach-m1-2782`, PR 2 ouverte vers `feat/comptes` |
 
 Les autres branches de `noop-whoop` sont d'anciens travaux déjà repris dans `main`. Ne pas repartir d'elles.
 
@@ -64,21 +66,50 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 
 **Pas vérifié** : les tests de l'app Mac de NOOP (`StrandTests`) depuis l'ajout des comptes, le parcours « sécurité » en thème clair, un vrai iPhone, le vrai serveur.
 
-**Reste pour finir l'étape 1**, avec l'accord de Youssef :
+**Reste pour finir l'étape 1**, avec l'accord de Youssef. L'ancien plan mettait à jour le serveur en place : **c'est annulé**, ce serveur est Noop 1.
 
-1. Fusionner `feat/comptes-invitation` dans `main` de `noop-whoop`. Cela publie aussi une nouvelle version de l'app actuelle dans SideStore.
-2. Déployer le serveur, puis lancer `make-owner` pour le compte de Youssef (voir [5-commandes.md](5-commandes.md)).
-3. Vérifier que le compte existant se connecte et que toutes ses données sont là.
+1. Préparer le serveur Noop 2 : son dossier, son conteneur, sa base, son adresse. Plan d'abord.
+2. Y mettre le code de `feat/comptes-invitation`, puis lancer `make-owner` pour le compte de Youssef.
+3. Y importer une **copie** des données de Noop 1, et vérifier que tout est là.
 4. Fusionner `feat/comptes` dans `main` de `noop-base`.
 
-## Étape 2 : la nutrition, en cours sur `feat/nutrition`
+## Étape 3 : le coach, en correction (PR 2)
+
+**Codé**
+
+- Fil du coach, cartes, dictée. Deux modes : coach du serveur, ou clé personnelle dans le trousseau.
+- Cartes avec Accepter, Modifier, Refuser. Conversation et mémoire séparées par compte, remise à zéro chaque jour.
+- Six onglets ne tiennent pas dans la barre de l'iPhone : le coach est dans **Plus → Coach**.
+- Données de NOOP données au coach : récupération, effort, stress, dette de sommeil, séances, journal. Tendances en graphiques.
+
+**Revue du 27 décembre, 22 points** : lots A, B et C codés, avec des défauts trouvés à la vérification. Lot D pas commencé. Détail et liste à faire dans [HANDOFF.md](../HANDOFF.md).
+
+**Vérifié le 27 décembre par Claude**
+
+Sur `970e8d2d` avec les 8 fichiers non enregistrés.
+
+| Vérification | Résultat |
+| --- | --- |
+| Construction de l'app iPhone (simulateur) | Réussie |
+| Tests `NoopCore` | 219 réussis |
+| Tests `NoopCloud` | 6 réussis |
+| Tests `StrandImport` | 333 lancés, 1 ignoré, **1 test en échec** : `testSleepStageMinuteSums` |
+| Tests `StrandTests`, en anglais | 2 273 lancés, 2 ignorés, **1 vrai échec** : `testEfficiencyUsesNightSpanNotOverlappingInBedMinutes`. `AppLanguageTests` échoue aussi, mais seulement à cause de l'option qui force l'anglais |
+| Traductions (`NutritionCoachLocalizationTests`) | Réussis |
+| Maestro, vrai iPhone, vrai serveur | **Pas lancés** |
+
+**Pas vérifié** : Maestro n'a pas été relancé depuis les corrections. Le dernier passage complet annoncé (13 sur 13) date de `420228b2`, avant elles, et les parcours du coach ouvrent seulement la page et ses réglages. Aucune capture n'est disponible : elles étaient sur la machine en ligne.
+
+**Point d'arrêt** : pas d'étape 4, pas de fusion, pas de publication, pas de déploiement.
+
+## Étape 2 : la nutrition, sur `feat/comptes`
 
 - `Packages/NoopCore` réduit (nutrition, dépense, coach) + `NoopCloud` unifié ; écrans sous `StrandiOS/Nutrition/`.
 - Onglet Nutrition, cartes Repas / Macros sur Aujourd'hui, dépense branchée sur le dépôt NOOP (`RepositoryNutritionHost`).
 - Écriture Apple Santé nutrition : **désactivée par défaut** (étape 7).
 - Permissions : micro, caméra et reconnaissance vocale déclarées dans `project.yml`.
 
-**Vérifié (simulateur, 26 déc. 2026)**
+**Annoncé par Grok (simulateur, 26 déc. 2026)**
 
 | Vérification | Résultat |
 | --- | --- |
@@ -91,7 +122,7 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 | Maestro nutrition après la revue d'isolation | 6/6 (26 déc. 2026, après vidage mémoire et rejet des réponses tardives) |
 | Maestro comptes + nutrition sur la même branche | 4/4 + 6/6 (26 déc. 2026) |
 | Construction iOS staging (`Tests-E2E/build.sh`) | Réussie |
-| Captures simulateur nutrition (FR clair/sombre, grand texte, EN clair) | `/opt/cursor/artifacts/noop-step2-screenshots/nutrition-*.png` |
+| Captures simulateur nutrition | À refaire : elles étaient sur la machine en ligne, perdues |
 
 **Pas fini / pas vérifié**
 
@@ -99,20 +130,21 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 - `StrandTests` macOS : `SleepCarriedStampTests` et `SkinTempAbsoluteDisplayTests` échouaient déjà sur `origin/feat/comptes` (fuseau UTC sur les clés `yyyy-MM-dd`) — corrigés sur cette branche (parse en zone locale, parité Kotlin).
 - iPhone réel, caméra / micro.
 
-**Point d'arrêt** : ne pas commencer l'étape 3 (coach), ne pas fusionner ni déployer tant que Youssef n'a pas validé.
-
 ## Les données en ligne
 
 Le serveur garde un compte, avec les aliments notés, objectifs, aliments personnels, profil, lignes du coach, poids et séances. Un test automatique prouve que la mise à jour des comptes garde tout. Une sauvegarde chiffrée part chaque nuit, 14 sont gardées.
 
-L'app actuelle copie ses données vers le serveur. **La nouvelle app ne copie encore rien** : c'est l'étape 4.
+Ce serveur est **Noop 1**. Depuis le 27 décembre, il garde aussi les fichiers bruts du bracelet, dans `/opt/noop/data/raw`. Leur format est décrit dans `noop-whoop/docs/raw-format.md`, et `server/scripts/read_raw.py` les relit. Le décodeur de NOOP 12 a relu des paquets d'essai avec les bonnes valeurs.
+
+**La nouvelle app ne copie encore rien** : c'est l'étape 4.
 
 ## Défauts connus
 
 | Défaut | Quand le corriger |
 | --- | --- |
-| Page Sommeil de NOOP vide quand le sommeil vient seulement d'Apple Santé | Étape 2 |
-| Sommeil d'avant minuit compté la veille (lu dans le code, à prouver par un test) | Étape 2 |
+| Sommeil d'Apple Santé : temps au lit perdu, efficacité à 100 % (deux tests en échec) | Maintenant, voir HANDOFF |
+| Conversation du coach réécrite après la suppression du compte | Maintenant, voir HANDOFF |
+| Mémoire du coach envoyée sans accord | Maintenant, voir HANDOFF |
 | Traduction française incomplète, « vous » au lieu de « tu » | Étape 6 |
 | D'autres langues disent encore qu'il n'y a pas de cloud | Étape 6 |
 | L'audit de traduction de NOOP signale 21 lignes : nos textes sont dans leur propre fichier `Account.xcstrings` | Attendu |
@@ -121,9 +153,9 @@ L'app actuelle copie ses données vers le serveur. **La nouvelle app ne copie en
 
 ## Le bracelet
 
-Attendu le lundi 28 ou le mardi 29 décembre 2026.
+Attendu le lundi 28 décembre 2026. Il sera d'abord relié à **Noop 1**, qui enregistre tout. Un bracelet n'accepte qu'une app à la fois : ne pas le relier à Noop 2 sans l'accord de Youssef, cela couperait l'enregistrement.
 
-Dans l'app actuelle, six défauts ont été corrigés dans la 0.1.68 par comparaison avec NOOP 12 : réponses lues au mauvais endroit, mesures inconnues perdues, heure jamais réglée, mémoire lue trop rarement, appairage refusé non signalé, températures inventées. La 0.1.70 a retiré la VFC estimée. Rien n'a servi sur un vrai bracelet.
+Dans l'app actuelle, six défauts ont été corrigés dans la 0.1.68 par comparaison avec NOOP 12 : réponses lues au mauvais endroit, mesures inconnues perdues, heure jamais réglée, mémoire lue trop rarement, appairage refusé non signalé, températures inventées. La 0.1.70 a retiré la VFC estimée. La 0.1.72 enregistre toutes les données brutes. Rien n'a servi sur un vrai bracelet.
 
 Dans la nouvelle app, c'est la liaison de NOOP qui sert. Nos corrections n'ont pas à y être reportées.
 
