@@ -52,7 +52,7 @@ xcrun simctl spawn "$device" defaults write $app noop.lastSeenChangelogVersion 1
 xcrun simctl spawn "$device" defaults write $app noop.account.testServer "http://127.0.0.1:$port"
 xcrun simctl spawn "$device" defaults write $app noop.account.asked -bool YES
 xcrun simctl spawn "$device" defaults write $app more.expandedSections 'Insights,Body,Data,App'
-xcrun simctl spawn "$device" defaults write $app noop.coachEnabled -bool NO
+xcrun simctl spawn "$device" defaults write $app noop.coachEnabled -bool YES
 
 common="-e EMAIL=$email -e PASSWORD=$password -e BARCODE=$barcode -e EMAIL_A=$email_a -e EMAIL_B=$email_b"
 for flow in Tests-E2E/nutrition/*.yaml; do
