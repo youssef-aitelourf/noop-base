@@ -1427,7 +1427,13 @@ final class Repository: ObservableObject {
         var importedDays = Set<Date>()
         for s in imported { importedDays.insert(endDay(s)) }
         let computedKept = computed.filter { !importedDays.contains(endDay($0)) }
-        return (imported + computedKept).sorted { $0.effectiveStartTs < $1.effectiveStartTs }
+        var coveredDays = importedDays
+        for session in computedKept { coveredDays.insert(endDay(session)) }
+        let apple = Self.dedupBlocks(
+            await unionRawSleepBlocks(store: store, ids: [Self.appleHealthSource], from: lo, to: hi)
+        )
+        let appleKept = apple.filter { !coveredDays.contains(endDay($0)) }
+        return (imported + computedKept + appleKept).sorted { $0.effectiveStartTs < $1.effectiveStartTs }
     }
 
     /// The persisted per-epoch MOTION series for each of `starts` (detected session start keys), keyed by
