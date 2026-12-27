@@ -85,6 +85,11 @@ enum AppleHealthImport {
         }
         let workoutsWritten = try await store.upsertWorkouts(workouts, deviceId: deviceId)
 
+        let sleepSessions = AppleHealthImport.sleepSessions(from: result.sleepIntervals)
+        if !sleepSessions.isEmpty {
+            _ = try await store.upsertSleepSessions(sleepSessions, deviceId: deviceId)
+        }
+
         // Import & Data Ingest test mode: emit the per-stage / reject / day-delta trace iff the mode is on
         // (the caller passes a non-nil `trace` only when TestCentre.active(.dataImport)). The numbers are
         // exactly the import's own parsed + persisted counts, so emission changes nothing about what saved.
@@ -104,5 +109,18 @@ enum AppleHealthImport {
         }
 
         return result.summary
+    }
+
+    static func sleepSessions(from intervals: [SleepStageInterval]) -> [CachedSleepSession] {
+        AppleHealthSleep.sleepSessions(from: intervals).map { night in
+            CachedSleepSession(
+                startTs: Int(night.start.timeIntervalSince1970),
+                endTs: Int(night.end.timeIntervalSince1970),
+                efficiency: night.asleepMin > 0
+                    ? night.asleepMin / max(night.asleepMin + night.awakeMin + night.inBedMin, night.asleepMin)
+                    : nil,
+                restingHr: nil, avgHrv: nil, stagesJSON: night.stagesJSON
+            )
+        }
     }
 }

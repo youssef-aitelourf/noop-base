@@ -45,7 +45,7 @@ final class AccountStore {
     }
 
     private func signedInClient() throws -> CloudClient {
-        guard let credentials, !sessionEnded else { throw CloudError.refused(401) }
+        guard let credentials, !sessionEnded else { throw CloudError.unauthorized(nil) }
         return CloudClient(baseURL: credentials.server, token: credentials.session.token)
     }
 
@@ -111,9 +111,9 @@ final class AccountStore {
         let token = credentials?.session.token
         do {
             return try await call(client)
-        } catch CloudError.refused(401) {
+        } catch CloudError.unauthorized {
             if credentials?.session.token == token { sessionEnded = true }
-            throw CloudError.refused(401)
+            throw CloudError.unauthorized(nil)
         }
     }
 }
@@ -129,16 +129,16 @@ func accountErrorText(_ error: Error, during request: AccountRequest) -> String 
     switch (error, request) {
     case (.invalidAddress, _): return accountText("This server address is not valid.")
     case (.offline, _): return accountText("The server cannot be reached. Check your connection, then try again.")
-    case (.refused(401), .login): return accountText("Wrong email or password.")
-    case (.refused(401), .recover): return accountText("Wrong email or recovery code.")
-    case (.refused(403), .register): return accountText("This invitation code is not valid or has expired.")
-    case (.refused(409), .register): return accountText("An account already exists with this email.")
-    case (.refused(422), .register): return accountText("Check the email, and the password: 12 characters at least.")
-    case (.refused(422), _): return accountText("The password needs 12 characters at least.")
-    case (.refused(403), .password): return accountText("Wrong password.")
-    case (.refused(401), _): return accountText("Your session has ended. Sign in again.")
-    case (.refused(429), _): return accountText("Too many attempts. Wait a few minutes.")
-    case (.refused(409), .password): return accountText("Other people use this server, and their access depends on your account.")
+    case (.unauthorized(_), .login): return accountText("Wrong email or password.")
+    case (.unauthorized(_), .recover): return accountText("Wrong email or recovery code.")
+    case (.refused(403, _), .register): return accountText("This invitation code is not valid or has expired.")
+    case (.refused(409, _), .register): return accountText("An account already exists with this email.")
+    case (.refused(422, _), .register): return accountText("Check the email, and the password: 12 characters at least.")
+    case (.refused(422, _), _): return accountText("The password needs 12 characters at least.")
+    case (.refused(403, _), .password): return accountText("Wrong password.")
+    case (.unauthorized(_), _): return accountText("Your session has ended. Sign in again.")
+    case (.refused(429, _), _): return accountText("Too many attempts. Wait a few minutes.")
+    case (.refused(409, _), .password): return accountText("Other people use this server, and their access depends on your account.")
     default: return accountText("Something went wrong. Try again.")
     }
 }

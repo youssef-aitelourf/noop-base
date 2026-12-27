@@ -59,7 +59,7 @@ final class NoopCloudTests: XCTestCase {
     }
 
     func testRefusals() async {
-        for (status, expected) in [(401, CloudError.refused(401)), (502, .offline), (200, .unexpectedAnswer)] {
+        for (status, expected) in [(401, CloudError.unauthorized(nil)), (502, .offline), (200, .unexpectedAnswer)] {
             FakeServer.answer = (status, "{}")
             do {
                 _ = try await client(token: "t").account()

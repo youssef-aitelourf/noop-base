@@ -69,6 +69,9 @@ packages:
   # Our own addition: accounts on the user's server.
   NoopCloud:
     path: Packages/NoopCloud
+  # Nutrition, coach and shared input logic ported from the published app.
+  NoopCore:
+    path: Packages/NoopCore
   # Compresses the full-database `.noopbak` backup (single-entry deflate ZIP) in DataBackup.swift.
   # Already resolved transitively via StrandImport; linked directly so the app target can
   # `import ZIPFoundation`. Same exact version as StrandImport's, so SPM resolves one copy.
@@ -365,6 +368,7 @@ targets:
       - package: ZIPFoundation
       - package: PolarProtocol
       - package: NoopCloud
+      - package: NoopCore
       - target: NOOPiOSWidgets
       # Embed the watchOS app so the iPhone app carries it (NOOP.app/Watch/NOOPWatch.app). A watch app
       # installs by riding inside its iOS companion; without this it would never reach a paired watch.

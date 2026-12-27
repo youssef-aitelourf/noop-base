@@ -598,10 +598,14 @@ final class HealthKitBridge: ObservableObject {
             var a = agg(day); a.waterMl = v; byDay[day] = a
         }
 
-        // Sleep minutes per day (asleep stages summed; attributed to wake day).
-        await collectSleep(start: start, end: end) { day, asleepMin, deepMin, remMin, coreMin in
+        let sleepIntervals = await collectSleepIntervals(start: start, end: end)
+        let sleepNights = AppleHealthSleep.sleepDaily(sleepIntervals)
+        for (day, night) in sleepNights {
             var a = agg(day)
-            a.asleepMin = asleepMin; a.deepMin = deepMin; a.remMin = remMin; a.coreMin = coreMin
+            a.asleepMin = night.asleep
+            a.deepMin = night.deep
+            a.remMin = night.rem
+            a.coreMin = night.core
             byDay[day] = a
         }
 
@@ -683,6 +687,10 @@ final class HealthKitBridge: ObservableObject {
             try await store.upsertAppleDaily(appleRows, deviceId: appleDeviceId)
             try await store.upsertDailyMetrics(dmRows, deviceId: appleDeviceId)
             try await store.upsertMetricSeries(points, deviceId: appleDeviceId)
+            let sleepSessions = AppleHealthImport.sleepSessions(from: sleepIntervals)
+            if !sleepSessions.isEmpty {
+                _ = try await store.upsertSleepSessions(sleepSessions, deviceId: appleDeviceId)
+            }
             if !workoutRows.isEmpty { try await store.upsertWorkouts(workoutRows, deviceId: appleDeviceId) }
             // Imported water (#949) goes to the hydration source, not apple-health, because the hydration
             // screen is what reads it. Every day in the window is written — including the ones with no
@@ -1538,37 +1546,38 @@ final class HealthKitBridge: ObservableObject {
         }
     }
 
-    private func collectSleep(start: Date, end: Date,
-                              sink: @escaping (String, Double?, Double?, Double?, Double?) -> Void) async {
-        guard let type = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return }
+    private func collectSleepIntervals(start: Date, end: Date) async -> [SleepStageInterval] {
+        guard let type = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else { return [] }
         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
             HKQuery.predicateForSamples(withStart: start, end: end, options: []),
             Self.notNoopAuthored,
         ])
-        await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+        return await withCheckedContinuation { (cont: CheckedContinuation<[SleepStageInterval], Never>) in
             let q = HKSampleQuery(sampleType: type, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, _ in
-                var asleep: [String: Double] = [:], deep: [String: Double] = [:]
-                var rem: [String: Double] = [:], core: [String: Double] = [:]
+                let offsetMin = TimeZone.current.secondsFromGMT() / 60
+                var intervals: [SleepStageInterval] = []
                 for case let s as HKCategorySample in samples ?? [] {
-                    let mins = s.endDate.timeIntervalSince(s.startDate) / 60
-                    let day = HealthKitBridge.dayString(s.endDate)
-                    switch s.value {
-                    case HKCategoryValueSleepAnalysis.asleepDeep.rawValue:
-                        deep[day, default: 0] += mins; asleep[day, default: 0] += mins
-                    case HKCategoryValueSleepAnalysis.asleepREM.rawValue:
-                        rem[day, default: 0] += mins; asleep[day, default: 0] += mins
-                    case HKCategoryValueSleepAnalysis.asleepCore.rawValue, HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue:
-                        core[day, default: 0] += mins; asleep[day, default: 0] += mins
-                    default:
-                        break
-                    }
+                    guard let stage = Self.sleepStage(sample: s) else { continue }
+                    intervals.append(SleepStageInterval(
+                        stage: stage, start: s.startDate, end: s.endDate,
+                        tzOffsetMin: offsetMin, sourceName: "HealthKit"
+                    ))
                 }
-                for day in Set(asleep.keys) {
-                    sink(day, asleep[day], deep[day], rem[day], core[day])
-                }
-                cont.resume()
+                cont.resume(returning: intervals)
             }
             store.execute(q)
+        }
+    }
+
+    private static func sleepStage(sample: HKCategorySample) -> SleepStage? {
+        switch sample.value {
+        case HKCategoryValueSleepAnalysis.asleepDeep.rawValue: return .asleepDeep
+        case HKCategoryValueSleepAnalysis.asleepREM.rawValue: return .asleepREM
+        case HKCategoryValueSleepAnalysis.asleepCore.rawValue: return .asleepCore
+        case HKCategoryValueSleepAnalysis.asleepUnspecified.rawValue: return .asleepUnspecified
+        case HKCategoryValueSleepAnalysis.awake.rawValue: return .awake
+        case HKCategoryValueSleepAnalysis.inBed.rawValue: return .inBed
+        default: return nil
         }
     }
 
