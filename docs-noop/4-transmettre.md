@@ -1,83 +1,44 @@
-# Ce qu'il faut transmettre
+# Travailler avec Antigravity
 
-## 1. Choisir macOS chez Grok
+Depuis le 27 décembre 2026, le développement se fait avec Antigravity, sur le Mac de Youssef. Grok est arrêté. Un seul agent modifie le code à la fois ; Claude relit dans la PR.
 
-Le projet se poursuit sur les machines de Grok. **Par défaut, elles sont sous Linux** : là, impossible de construire l'app ou de voir un écran. macOS existe aussi, en version bêta, avec Xcode et le simulateur iPhone. Il faut le choisir.
+## 1. Ouvrir le projet
 
-1. Dans Grok, connecter GitHub et donner accès à `noop-base` et `noop-whoop`.
-2. Ouvrir le [tableau de bord Cloud Agents](https://grok.com/dashboard/cloud-agents), puis **New environment**.
-3. Choisir **les deux dépôts**, et nommer l'environnement « Noop ».
-4. Mettre **Platform** sur **macOS**. Si le réglage n'apparaît pas, mettre d'abord `environment.json location` sur `None`.
-5. Choisir **Skip & save**, puis coller le contenu de `Tests-E2E/cloud-setup.sh` dans **Install script**. Il installe les outils, prépare l'identifiant de l'app et reconstruit la base d'aliments.
-6. Enregistrer et attendre que le **Build** réussisse.
-7. Lancer l'agent sur cet environnement, avec la branche `feat/comptes` pour `noop-base`.
+1. Ouvrir le dossier `~/Documents/Projets/noop-base` dans Antigravity. `noop-whoop` est juste à côté : le serveur de test s'y trouve.
+2. Rester sur la branche `cursor/feat-coach-m1-2782`. **Ne pas jeter les 8 fichiers modifiés.**
+3. Coller le premier message ci-dessous.
 
-La machine a macOS 26 et Xcode 27.2. Sur le Mac de Youssef, l'app a été construite avec Xcode 27.3. Pour comparer avec GitHub, Xcode 26.6 est aussi installé.
+Antigravity lit tout seul `.agents/rules/noop.md`, qui contient les règles essentielles et renvoie au reste. `AGENTS.md` dépasse sa limite de 24 000 octets par fichier : il peut n'en charger qu'un lien. D'où ce petit fichier, à garder court. Source : [règles d'Antigravity](https://antigravity.google/docs/rules-workflows).
 
-À savoir :
+## 2. Le premier message
 
-- Une machine macOS vit **7 jours au plus**. Pousser le travail sur GitHub à chaque étape : ce qui n'est pas poussé peut être perdu.
-- Le service est en bêta : il peut manquer de place. Il est inclus dans les abonnements qui ont les Cloud Agents, sans supplément pendant la bêta.
-- Il ne marche pas avec le mode confidentialité (Privacy Mode) d'une équipe.
-- Pas de Docker sur macOS. Le serveur se teste sans Docker ; Docker ne sert que sur le VPS.
+```text
+Tu reprends le projet Noop, dans ce dossier. Lis en entier .agents/rules/noop.md, HANDOFF.md, la partie 1 de AGENTS.md, puis docs-noop/LISEZ-MOI.md, 1-etat.md, 2-plan.md, 3-consignes.md et 5-commandes.md.
 
-Documentation : [macOS chez Grok](https://docs.grok.com/build/agents-window/cloud-agent/macos), [préparer un environnement](https://docs.grok.com/build/agents-window/cloud-agent/setup).
+Vérifie l'état avec git status et git log. Reste sur la branche cursor/feat-coach-m1-2782 et garde les fichiers modifiés.
 
-## 2. Les bonnes branches
+Fais ensuite la liste « À faire » de HANDOFF.md, dans l'ordre, un commit par correction, avec un test chaque fois que c'est possible. Après chaque correction, lance seulement les tests concernés. Dis-moi les vrais résultats, échecs compris.
 
-| Dépôt | Branche |
-| --- | --- |
-| `noop-base` | `feat/comptes` |
-| `noop-whoop` | `feat/comptes-invitation` |
-
-La documentation n'est pas encore sur `main`.
+Ne fusionne, ne publie et ne déploie rien. Ne touche jamais au serveur Noop 1. Ne commence pas l'étape 4. Réponds en français simple, avec « tu ».
+```
 
 ## 3. Les secrets
 
-Rien n'est obligatoire pour commencer la nutrition. Les secrets s'ajoutent dans le tableau de bord de l'environnement, **jamais dans la conversation**.
+Rien n'est nécessaire pour finir l'étape 3 : les tests ont leur serveur local et des comptes inventés. **Jamais de secret dans la conversation.**
 
-| Nom | Quand | Remarque |
-| --- | --- | --- |
-| `OPENROUTER_API_KEY` | Repas décrits et coach en local | Une clé à part, avec une petite limite de dépense |
-| `NOOP_SERVER` | App reliée au vrai serveur | Nom du serveur, sans `https://`. Pas utile pour les tests, qui ont leur serveur local |
+Ne pas donner à un agent :
 
-La base d'aliments n'est pas à copier : elle est reconstruite depuis Ciqual et Open Food Facts.
+- le mot de passe du VPS et celui du compte Noop ;
+- `~/.config/noop/age.key`, qui ouvre les sauvegardes ;
+- le fichier `.env` du serveur ;
+- de vraies données de santé.
 
-**Le déploiement reste sur ton Mac actuel.** Ne donne pas l'accès au VPS à une machine en ligne : quand une version est prête, lance le déploiement d'ici, ou demande-le à Claude.
+Une clé SSH avait été préparée pour Grok, `~/.ssh/noop-grok-deploy`. Elle n'a jamais été installée sur le VPS et ne sert plus.
 
-## 4. Ce qu'il ne faut pas transmettre
-
-- Le mot de passe de ton VPS et celui de ton compte Noop.
-- `~/.config/noop/age.key`, qui ouvre les sauvegardes. Garde-la sur ton Mac et fais-en une copie sûre. Elle ne sert qu'à restaurer.
-- Ton compte Apple, sauf pour l'étape Apple Santé, que tu fais toi-même sur ton Mac.
-- Tes vraies données de santé.
-
-Le mot de passe de ton VPS a été écrit dans une ancienne conversation : change-le.
-
-## 5. Vérifier
-
-Le premier message demande à Grok de confirmer qu'il est sous macOS. S'il répond Linux, arrêter et revoir le réglage **Platform**.
-
-## 6. Le premier message
-
-```text
-Tu reprends le projet Noop. Les dépôts noop-base et noop-whoop sont clonés côte à côte.
-
-0. Lance sw_vers et xcodebuild -version. Si tu n'es pas sous macOS avec Xcode, arrête-toi et dis-le-moi. Passe noop-base sur la branche feat/comptes et noop-whoop sur feat/comptes-invitation.
-1. Lis noop-base/AGENTS.md, puis docs-noop/LISEZ-MOI.md, 1-etat.md, 2-plan.md, 3-consignes.md et 5-commandes.md. Lis aussi noop-whoop/AGENTS.md.
-2. Dis-moi ce que cette machine peut construire et tester, et ce qui manque.
-3. Lance Tests-E2E/build.sh et les tests, sans rien modifier.
-4. Prépare l'étape 2, la nutrition : crée la branche feat/nutrition depuis feat/comptes, montre-moi les croquis et le plan, puis attends mon accord avant de coder.
-5. Pousse ta branche sur GitHub à la fin de chaque étape : la machine est temporaire.
-
-Réponds en français simple, avec « tu ». Ne fusionne, ne publie et ne déploie rien sans mon accord. À la fin de l'étape 2, arrête-toi : on décide ensemble de la suite.
-```
-
-## 7. À décider
+## 4. À décider avec Youssef
 
 | Question | Avant |
 | --- | --- |
-| Mettre les comptes en ligne | L'essai de l'app avec ton vrai compte |
-| Qui paie l'IA du coach | L'étape 3 |
-| Copier les mesures brutes du bracelet | L'étape 4 |
+| L'adresse et la mise en place du serveur Noop 2 | L'essai de l'app avec un vrai compte |
+| Qui paie l'IA du coach | La mise en ligne du coach |
 | Les onglets de la barre | L'étape 6 |

@@ -14,7 +14,9 @@ Tout ce que Youssef a demandé et qui reste valable, rangé par sujet. Quand il 
 - Il est très exigeant sur l'expérience : symétrie, espacements, alignements, lisibilité.
 - Dire clairement ce qui n'est pas testé ou pas fait.
 - Après une correction, retester seulement ce qui a été corrigé.
-- **À la fin de l'étape 2, s'arrêter et faire le point avec lui.**
+- **À la fin de l'étape 3, s'arrêter et faire le point avec lui.**
+- Réponses courtes. Pas de longs messages qu'il n'a pas demandés.
+- Bien documenter : un autre agent doit pouvoir reprendre avec les fichiers seuls.
 
 ## Accords
 
@@ -22,6 +24,7 @@ Tout ce que Youssef a demandé et qui reste valable, rangé par sujet. Quand il 
 | --- | --- |
 | Coder un plan validé | Pas d'autre accord à demander |
 | Pousser une branche | Autorisé le 26 décembre pour la reprise |
+| Toucher à Noop 1 (app, API, base, serveur) | **Non.** Seulement s'il le demande lui-même |
 | Fusionner dans `main`, publier dans SideStore, déployer le serveur | Demander. Une fois l'accord donné, tout faire jusqu'au bout |
 | Caddy, opération destructive sur le serveur | Toujours demander |
 | Message public, par exemple à SideStore | Toujours demander |
@@ -32,7 +35,7 @@ Une règle plus ancienne disait de fusionner et déployer seul quand la CI est v
 
 ## Rôles des modèles
 
-Avec Claude, l'organisation était : le modèle le plus fort organise et relit, un modèle moyen code, un petit modèle teste dans le simulateur. À garder avec Grok si plusieurs modèles sont disponibles. Pas de sous-agents pour une petite tâche. Deux agents ne modifient jamais le même fichier.
+Avec Claude, l'organisation était : le modèle le plus fort organise et relit, un modèle moyen code, un petit modèle teste dans le simulateur. À garder avec Antigravity si plusieurs modèles sont disponibles. Pas de sous-agents pour une petite tâche. Deux agents ne modifient jamais le même fichier.
 
 ## L'app
 
@@ -105,6 +108,9 @@ Croquis validés : [bouton +](croquis/bouton-plus.png), [check-in et cartes](cro
 
 ## Comptes et serveur
 
+- **Deux serveurs séparés : Noop 1, à ne pas toucher, et Noop 2 pour la nouvelle app.**
+- **Toutes les données du bracelet sont gardées, brutes ou non**, pour pouvoir les importer plus tard.
+- À la déconnexion, les repas, poids et séances du compte restent sur l'iPhone, cachés aux autres comptes. Ils partent seulement quand le compte est supprimé.
 - Tout sur son VPS, dans Docker. Le serveur garde la clé OpenRouter et choisit les modèles.
 - Comptes sur invitation. **Son compte et ses données doivent être conservés**, surtout la nutrition.
 - Il tape lui-même son mot de passe.
