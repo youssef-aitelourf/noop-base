@@ -30,18 +30,25 @@ public enum AppleHealthSleep {
         }
     }
 
-    /// Builds one row per night, keyed by local wake day. All asleep minutes in a night land on that day,
-    /// including the portion before local midnight (fixes pre-midnight sleep counted on the previous day).
+    /// Builds one row per night, keyed by local wake day. Multiple sessions on the same wake day add together.
     public static func sleepDaily(
         _ intervals: [SleepStageInterval]
     ) -> [String: (asleep: Double, deep: Double, rem: Double, core: Double, awake: Double, inBed: Double)] {
         var out: [String: (asleep: Double, deep: Double, rem: Double, core: Double, awake: Double, inBed: Double)] = [:]
         for session in sleepSessions(from: intervals) {
-            let asleep = session.coreMin + session.deepMin + session.remMin
+            let row = out[session.wakeDay] ?? (0, 0, 0, 0, 0, 0)
             out[session.wakeDay] = (
-                asleep: asleep, deep: session.deepMin, rem: session.remMin, core: session.coreMin,
-                awake: session.awakeMin, inBed: session.inBedMin
+                asleep: row.asleep + session.asleepMin,
+                deep: row.deep + session.deepMin,
+                rem: row.rem + session.remMin,
+                core: row.core + session.coreMin,
+                awake: row.awake + session.awakeMin,
+                inBed: row.inBed + session.inBedMin
             )
+        }
+        for iv in intervals where iv.stage == .unknown {
+            let day = AppleHealthAggregator.localDay(iv.end, tzOffsetMin: iv.tzOffsetMin)
+            if out[day] == nil { out[day] = (0, 0, 0, 0, 0, 0) }
         }
         return out
     }
@@ -50,26 +57,41 @@ public enum AppleHealthSleep {
         let asleepKinds: Set<SleepStage> = [.asleepCore, .asleepDeep, .asleepREM, .asleepUnspecified]
         let sorted = intervals.sorted { $0.start < $1.start }
         var nights: [[SleepStageInterval]] = []
-        var current: [SleepStageInterval] = []
+        var currentAsleep: [SleepStageInterval] = []
         var lastAsleepEnd: Date?
 
-        for iv in sorted {
-            let isAsleep = asleepKinds.contains(iv.stage)
-            if isAsleep, let last = lastAsleepEnd {
+        for iv in sorted where asleepKinds.contains(iv.stage) {
+            if let last = lastAsleepEnd {
                 let gapMin = iv.start.timeIntervalSince(last) / 60
-                if gapMin > nightBreakGapMin, !current.isEmpty {
-                    nights.append(current)
-                    current = []
+                if gapMin > nightBreakGapMin, !currentAsleep.isEmpty {
+                    nights.append(currentAsleep)
+                    currentAsleep = []
                 }
             }
-            if isAsleep || !current.isEmpty {
-                current.append(iv)
-                if isAsleep { lastAsleepEnd = iv.end }
-            }
+            currentAsleep.append(iv)
+            lastAsleepEnd = iv.end
         }
-        if !current.isEmpty { nights.append(current) }
+        if !currentAsleep.isEmpty { nights.append(currentAsleep) }
 
-        return nights.compactMap { session(from: $0) }
+        return nights.compactMap { asleepCluster in
+            guard let firstAsleep = asleepCluster.first, let lastAsleep = asleepCluster.last else { return nil }
+            let spanStart = firstAsleep.start
+            var spanEnd = lastAsleep.end
+            for iv in sorted where iv.start >= spanStart {
+                if asleepKinds.contains(iv.stage) {
+                    if iv.start > lastAsleep.end {
+                        let gap = iv.start.timeIntervalSince(lastAsleep.end) / 60
+                        if gap > nightBreakGapMin { break }
+                    }
+                    continue
+                }
+                let gap = iv.start.timeIntervalSince(spanEnd) / 60
+                if gap > nightBreakGapMin { break }
+                spanEnd = max(spanEnd, iv.end)
+            }
+            let related = sorted.filter { iv in iv.end > spanStart && iv.start < spanEnd }
+            return session(from: related)
+        }
     }
 
     private static func session(from intervals: [SleepStageInterval]) -> Session? {
@@ -89,7 +111,6 @@ public enum AppleHealthSleep {
         }
         let asleep = core + deep + rem + unspecified
         guard asleep > 0 else { return nil }
-        core += unspecified
         let wakeDay = AppleHealthAggregator.localDay(last.end, tzOffsetMin: last.tzOffsetMin)
         return Session(
             start: first.start, end: last.end, wakeDay: wakeDay,

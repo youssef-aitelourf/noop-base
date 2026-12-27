@@ -428,20 +428,34 @@ final class NutritionStore {
             if accounts.email != emailBefore { throw CancellationError() }
             isOffline = false
             return answer
-        } catch CloudError.offline {
+        } catch let error as NoopServerError {
             if accounts.email != emailBefore { throw CancellationError() }
-            isOffline = true
-            throw NoopServerError.offline
+            applyTransportError(error)
+            throw error
         } catch CloudError.unauthorized {
             if accounts.email != emailBefore { throw CancellationError() }
             needsPassword = true
             throw NoopServerError.unauthorized(String(localized: "Ta session a expiré. Reconnecte-toi."))
+        } catch CloudError.offline {
+            if accounts.email != emailBefore { throw CancellationError() }
+            isOffline = true
+            throw NoopServerError.offline
         } catch let error as CloudError {
             if accounts.email != emailBefore { throw CancellationError() }
-            throw NoopServerError(error)
+            let mapped = NoopServerError(error)
+            applyTransportError(mapped)
+            throw mapped
         } catch {
             if accounts.email != emailBefore { throw CancellationError() }
             throw error
+        }
+    }
+
+    private func applyTransportError(_ error: NoopServerError) {
+        switch error {
+        case .offline: isOffline = true
+        case .unauthorized: needsPassword = true
+        default: break
         }
     }
 

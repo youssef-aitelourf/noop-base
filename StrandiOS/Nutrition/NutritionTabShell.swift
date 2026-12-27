@@ -4,7 +4,7 @@ import SwiftUI
 /// Nutrition tab root: theme options, food-add flow, and status toasts for every nutrition screens.
 struct NutritionTabShell: View {
     let nutritionState: NoopNutritionAppState
-    @State private var accessibility = AccessibilityOptions()
+    @Environment(AccessibilityOptions.self) private var accessibility
 
     var body: some View {
         Group {
@@ -13,7 +13,6 @@ struct NutritionTabShell: View {
                 .statusToast()
         }
         .environment(nutritionState)
-        .environment(accessibility)
     }
 }
 #endif

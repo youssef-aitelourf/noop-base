@@ -91,9 +91,18 @@ final class NoopNutritionAppState {
                     lastKey = key
                     reloadActivity()
                 }
+                await refreshNutritionFromServerIfNeeded()
             }
         }
         applyNutritionAccountBinding()
+        Task { await refreshNutritionFromServerIfNeeded() }
+    }
+
+    /// Profile, goals, and the open day after sign-in or relaunch — not only on pull-to-refresh.
+    private func refreshNutritionFromServerIfNeeded() async {
+        guard nutrition.isConnected, !nutrition.needsPassword else { return }
+        await nutrition.refreshAccountState()
+        try? await nutrition.loadDay(nutrition.selectedDate)
     }
 
     /// Nutrition UI mounts with the main tab shell. Do not attach server meal state until the first-run
@@ -110,7 +119,8 @@ final class NoopNutritionAppState {
     }
 
     static func accountKey(credentials: CloudCredentials?, sessionEnded: Bool) -> String? {
-        guard let credentials, !sessionEnded else { return nil }
+        guard let credentials else { return nil }
+        _ = sessionEnded
         return "\(credentials.server.absoluteString)|\(credentials.session.email)"
     }
 

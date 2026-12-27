@@ -463,6 +463,7 @@ struct StrandiOSApp: App {
 /// `WhatsNewView`, `AppChangelog`, and `Terms` symbols all compile into the iOS target unchanged.
 private struct iOSRootView: View {
     var nutritionState: NoopNutritionAppState
+    @State private var nutritionAccessibility = AccessibilityOptions()
     @AppStorage("noop.onboarded") private var onboarded = false
     @AppStorage("noop.lastSeenChangelogVersion") private var lastSeenChangelog = ""
     @AppStorage("noop.acceptedTermsVersion") private var acceptedTerms = ""
@@ -510,6 +511,7 @@ private struct iOSRootView: View {
                 )
                 .environment(nutritionState)
                 .environment(\.noopNutrition, nutritionState)
+                .environment(nutritionAccessibility)
             } else {
                 StrandPalette.surfaceBase.ignoresSafeArea()
             }
