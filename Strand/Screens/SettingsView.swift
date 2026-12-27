@@ -2239,6 +2239,27 @@ struct SettingsView: View {
                 }
                 .buttonStyle(LiquidPressStyle())
                 .accessibilityLabel("Open Backup and Sync to a folder")
+
+                #if os(iOS) && canImport(NoopRaw)
+                // Vigie A3: raw copy to the owner's server (iOS only; NOOPiOS links NoopRaw).
+                NavigationLink {
+                    ServerCopySettingsView()
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "server.rack")
+                            .accessibilityHidden(true)
+                        Text("Copy to my server", tableName: "RawCopy")
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(StrandFont.caption)
+                            .foregroundStyle(StrandPalette.textTertiary)
+                            .accessibilityHidden(true)
+                    }
+                    .font(StrandFont.subhead)
+                    .foregroundStyle(StrandPalette.accent)
+                }
+                .buttonStyle(LiquidPressStyle())
+                #endif
             }
         }
     }

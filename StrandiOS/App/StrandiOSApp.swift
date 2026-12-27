@@ -86,6 +86,12 @@ struct StrandiOSApp: App {
         NotificationPresenter.shared.onCoachBriefTapped = { [weak router] in router?.openCoach() }
         let model = AppModel()
         _model = StateObject(wrappedValue: model)
+        // Vigie A3: raw `.nraw` journal, daily `.noopbak` copy to the owner's server, and the
+        // full-signal gate. Wired once here, before any scene is built.
+        RawDataSync.shared.attach(ble: model.ble, checkpoint: { [weak model] in
+            await model?.repo.checkpointForBackup() ?? false
+        })
+        RawDataSync.shared.start()
         CoachBriefScheduler.register(generateBrief: { [weak coach = model.coach] in
             await coach?.generateBrief()
         }, log: { [weak model] line in
