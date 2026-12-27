@@ -58,6 +58,9 @@ final class NutritionStore {
     }
 
     func bindAccount(key: String?, credentials: CloudCredentials?, sessionEnded: Bool) {
+        if let old = boundKey, old != key, !sessionEnded {
+            Self.purgeAccountFiles(forKey: old)
+        }
         let newFile = Self.cacheFile(forKey: key)
         if key != boundKey || file != newFile {
             boundKey = key
@@ -88,6 +91,14 @@ final class NutritionStore {
         guard let key else { return base.appending(path: "nutrition-guest.json") }
         let digest = SHA256.hash(data: Data(key.utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
         return base.appending(path: "nutrition-\(digest).json")
+    }
+
+    /// Removes on-disk meals and activity for one signed-in account. Not used when only the session lapses.
+    static func purgeAccountFiles(forKey key: String) {
+        let manager = FileManager.default
+        for url in [cacheFile(forKey: key), NutritionActivityPersistence.fileURL(accountKey: key)] {
+            try? manager.removeItem(at: url)
+        }
     }
 
     private func clearLocalState(keepSetupFlags: Bool) {
@@ -165,7 +176,7 @@ final class NutritionStore {
     /// Legacy login form: account sign-in lives in `AccountStore`. This only refreshes profile data.
     func login(address: String, email: String, password: String) async throws {
         guard let accounts else {
-            throw NoopServerError.unauthorized(String(localized: "Connecte-toi à ton compte Noop."))
+            throw NoopServerError.unauthorized(nutritionText( "Connecte-toi à ton compte Noop."))
         }
         guard let url = NoopServerClient.baseURL(from: address) else { throw NoopServerError.invalidAddress }
         try await accounts.login(server: url, email: email, password: password)
@@ -188,6 +199,7 @@ final class NutritionStore {
 
     /// Clears cached meals for the signed-out account on this device.
     func logout() {
+        if let boundKey { Self.purgeAccountFiles(forKey: boundKey) }
         clearLocalState(keepSetupFlags: true)
     }
 
@@ -419,7 +431,7 @@ final class NutritionStore {
         _ request: @Sendable (NoopServerClient) async throws -> Answer
     ) async throws -> Answer {
         guard let accounts, isConnected, !needsPassword else {
-            throw NoopServerError.unauthorized(String(localized: "Connecte-toi à ton compte Noop."))
+            throw NoopServerError.unauthorized(nutritionText( "Connecte-toi à ton compte Noop."))
         }
         let emailBefore = accounts.email
         do {
@@ -435,7 +447,7 @@ final class NutritionStore {
         } catch CloudError.unauthorized {
             if accounts.email != emailBefore { throw CancellationError() }
             needsPassword = true
-            throw NoopServerError.unauthorized(String(localized: "Ta session a expiré. Reconnecte-toi."))
+            throw NoopServerError.unauthorized(nutritionText( "Ta session a expiré. Reconnecte-toi."))
         } catch CloudError.offline {
             if accounts.email != emailBefore { throw CancellationError() }
             isOffline = true

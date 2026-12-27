@@ -81,18 +81,18 @@ final class NoopNutritionAppState {
     // MARK: - Account
 
     private func bindAccounts() {
-        Task { @MainActor [weak self] in
+        NotificationCenter.default.addObserver(
+            forName: .noopAccountSessionChanged,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
             guard let self else { return }
-            var lastKey = accountKey
-            for await _ in NotificationCenter.default.notifications(named: .noopAccountSessionChanged) {
-                applyNutritionAccountBinding()
-                let key = accountKey
-                if key != lastKey {
-                    lastKey = key
-                    reloadActivity()
-                }
-                await refreshNutritionFromServerIfNeeded()
+            let previousKey = accountKey
+            applyNutritionAccountBinding()
+            if accountKey != previousKey {
+                reloadActivity()
             }
+            Task { await self.refreshNutritionFromServerIfNeeded() }
         }
         applyNutritionAccountBinding()
         Task { await refreshNutritionFromServerIfNeeded() }
@@ -108,6 +108,14 @@ final class NoopNutritionAppState {
     /// Nutrition UI mounts with the main tab shell. Do not attach server meal state until the first-run
     /// account gate is dismissed, or SwiftUI builds home cards before the tab environment is ready.
     private func applyNutritionAccountBinding() {
+        if accounts.credentials == nil, !accounts.sessionEnded {
+            nutrition.logout()
+            accountKey = nil
+            nutrition.bindAccount(key: nil, credentials: nil, sessionEnded: false)
+            activity.bindAccount(key: nil)
+            touchActivity()
+            return
+        }
         let key: String?
         if UserDefaults.standard.bool(forKey: "noop.account.asked") {
             key = Self.accountKey(credentials: accounts.credentials, sessionEnded: accounts.sessionEnded)
@@ -178,7 +186,7 @@ final class NoopNutritionAppState {
     func deleteWeight(on date: String) {
         activity.deleteWeight(on: date)
         touchActivity()
-        showStatus(String(localized: "Pesée supprimée"))
+        showStatus(nutritionText( "Pesée supprimée"))
     }
 
     func mergeSteps(_ steps: [String: Int], meters: [String: Double]) {
@@ -195,7 +203,7 @@ final class NoopNutritionAppState {
     func saveSession(_ session: ManualSession) {
         activity.saveSession(session)
         touchActivity()
-        showStatus(String(localized: "Séance enregistrée"))
+        showStatus(nutritionText( "Séance enregistrée"))
     }
 
     func deleteSession(id: UUID) {
@@ -208,13 +216,13 @@ final class NoopNutritionAppState {
     func applyCalibration(_ kilocaloriesPerDay: Double) {
         activity.applyCalibration(kilocaloriesPerDay)
         touchActivity()
-        showStatus(String(localized: "Correction appliquée"))
+        showStatus(nutritionText( "Correction appliquée"))
     }
 
     func removeCalibration() {
         activity.removeCalibration()
         touchActivity()
-        showStatus(String(localized: "Correction retirée"))
+        showStatus(nutritionText( "Correction retirée"))
     }
 
     @discardableResult
