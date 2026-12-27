@@ -136,11 +136,11 @@ extension NoopCoachService {
             }
         }
         if let strain = day.cycle?.score?.strain {
-            lines.append(coreText("- Strain : \(String(format: "%.1f", strain)) / 21"))
+            lines.append(coreText("- Effort : \(CoachEffortFormat.withScale(strain))"))
         }
         if day.recovery?.score != nil {
             let target = day.strainTarget
-            lines.append(coreText("- Cible Strain : \(String(format: "%.1f", target.min))–\(String(format: "%.1f", target.max)) (\(target.label))"))
+            lines.append(coreText("- Cible effort : \(CoachEffortFormat.format(target.min))–\(CoachEffortFormat.format(target.max)) (\(target.label))"))
         }
         if day.caloriesBurned > 0 { lines.append(coreText("- Dépense : \(String(day.caloriesBurned)) kcal")) }
         for workout in day.workouts {
@@ -153,7 +153,12 @@ extension NoopCoachService {
             }
         }
         guard !lines.isEmpty else { return [] }
-        let source = snapshot.mode == .bluetooth ? coreText("Bracelet WHOOP 4.0 :") : coreText("Compte WHOOP :")
+        let source: String
+        switch snapshot.mode {
+        case .bluetooth: source = coreText("Bracelet WHOOP 4.0 :")
+        case .phone: source = coreText("Mesures NOOP (bracelet et app) :")
+        default: source = coreText("Compte WHOOP :")
+        }
         return [source] + lines
     }
 
@@ -218,7 +223,7 @@ extension NoopCoachService {
         }
         return [
             line("Recovery (WHOOP)", days.compactMap { $0.recovery?.score?.recoveryScore }, "%"),
-            line("Strain (WHOOP)", days.compactMap { $0.cycle?.score?.strain }, "/ 21"),
+            line(coreText("Effort (NOOP)"), days.compactMap { $0.cycle?.score?.strain }, "/ \(Int(CoachEffortFormat.scaleMax))"),
             line(coreText("VFC RMSSD (WHOOP)"), days.compactMap { $0.recovery?.score?.hrvRmssdMilli }, "ms"),
             line(coreText("FC repos (WHOOP)"), days.compactMap { $0.recovery?.score?.restingHeartRate }, "bpm"),
             line(coreText("Sommeil (Apple Santé)"), health.compactMap { $0.asleepMinutes.map { $0 / 60 } }, "h"),

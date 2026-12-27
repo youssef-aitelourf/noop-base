@@ -190,7 +190,7 @@ public struct NoopCoachService: Sendable {
         let rhrText = day.recovery?.score.map { "\(Int($0.restingHeartRate.rounded())) bpm" } ?? "N/A"
         let spo2Text = day.recovery?.score?.spo2Percentage.map { String(format: "%.1f%%", $0) } ?? "N/A"
         let skinText = day.recovery?.score?.skinTempCelsius.map { String(format: "%.2f °C", $0) } ?? "N/A"
-        let strainText = day.cycle?.score.map { String(format: "%.1f / 21", $0.strain) } ?? "0.0 / 21"
+        let strainText = day.cycle?.score.map { CoachEffortFormat.withScale($0.strain) } ?? CoachEffortFormat.withScale(0)
 
         // 7-day window trends vs 30-day baselines
         let recent7 = Array(snapshot.days.suffix(7))

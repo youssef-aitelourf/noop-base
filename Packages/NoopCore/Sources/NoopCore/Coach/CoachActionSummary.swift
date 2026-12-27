@@ -35,6 +35,10 @@ extension CoachAction {
             }
             if let notes { parts.append(coreText("note « \(notes) »")) }
             return Self.dated(coreText("Journal"), date) + " : " + parts.joined(separator: ", ")
+        case .logWater(let milliliters, let date):
+            return Self.dated(coreText("Eau \(String(milliliters)) ml"), date)
+        case .logCaffeine(let milligrams, let date):
+            return Self.dated(coreText("Caféine \(String(milligrams)) mg"), date)
         case .remember(_, let content):
             return coreText("Retenir : \(content)")
         case .forget(let item):

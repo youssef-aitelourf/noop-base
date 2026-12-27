@@ -138,6 +138,8 @@ enum CoachActionPrompt {
             let habits = HabitKey.allCases.map { "\($0.rawValue) (\($0.label))" }.joined(separator: ", ")
             lines.append(coreText("<action>{\"type\":\"journal\",\"date\":\"?\",\"habits\":{\"alcohol\":true},\"notes\":\"?\"}</action> remplir le journal ; habitudes : \(habits) ;"))
         }
+        lines.append(coreText("<action>{\"type\":\"water\",\"milliliters\":250,\"date\":\"?\"}</action> noter de l'eau bu ;"))
+        lines.append(coreText("<action>{\"type\":\"caffeine\",\"milligrams\":80,\"date\":\"?\"}</action> noter de la caféine ;"))
         lines.append(coreText("<action>{\"type\":\"remember\",\"category\":\"goal\",\"content\":\"...\"}</action> retenir une chose durable (goal, injury, preference, physiology, note) ;"))
         if !context.memory.isEmpty {
             lines.append(coreText("<action>{\"type\":\"forget\",\"item\":\"M1\"}</action> oublier une note."))

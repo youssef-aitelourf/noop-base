@@ -111,6 +111,8 @@ private struct ActionDraft {
         case "edit_session": try editSession()
         case "delete_session": .deleteSession(try item("S", in: context.listedSessions))
         case "journal": try journal()
+        case "water": try logWater()
+        case "caffeine": try logCaffeine()
         case "remember": try remember()
         case "forget": .forget(try item("M", in: context.listedMemory))
         default: throw Unusable()
@@ -221,6 +223,20 @@ private struct ActionDraft {
             guard after.start.addingTimeInterval(Double(after.minutes * 60)) <= context.now else { throw Unusable() }
         }
         return .editSession(before: before, after: after)
+    }
+
+    private func logWater() throws -> CoachAction {
+        guard let ml = try number("milliliters").map({ Int($0.rounded()) }), (1...10_000).contains(ml) else {
+            throw Unusable()
+        }
+        return .logWater(milliliters: ml, date: try date())
+    }
+
+    private func logCaffeine() throws -> CoachAction {
+        guard let mg = try number("milligrams").map({ Int($0.rounded()) }), (1...2000).contains(mg) else {
+            throw Unusable()
+        }
+        return .logCaffeine(milligrams: mg, date: try date())
     }
 
     private func journal() throws -> CoachAction {

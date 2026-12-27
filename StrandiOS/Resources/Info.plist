@@ -76,7 +76,7 @@
 	<key>NSMotionUsageDescription</key>
 	<string>NOOP reads your iPhone's step count for a walking or running workout to show steps in the activity summary. It stays on your device.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>NOOP transcribes your question on-device so you can ask the coach out loud instead of typing. Audio never leaves your iPhone.</string>
+	<string>NOOP transcribes your coach questions and meal descriptions on-device when you dictate instead of typing. Audio never leaves your iPhone.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NoopServer</key>

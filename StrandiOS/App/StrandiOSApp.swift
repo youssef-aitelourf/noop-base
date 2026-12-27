@@ -87,7 +87,11 @@ struct StrandiOSApp: App {
         NotificationPresenter.shared.onCoachBriefTapped = { [weak router] in router?.openCoach() }
         let model = AppModel()
         _model = StateObject(wrappedValue: model)
-        _nutritionState = State(initialValue: NoopNutritionAppState(repo: model.repo))
+        let nutrition = NoopNutritionAppState(repo: model.repo)
+        let coachRuntime = NoopCoachRuntime(repo: model.repo, engine: model.coach)
+        coachRuntime.attach(nutrition: nutrition)
+        model.coach.noopCoachRuntime = coachRuntime
+        _nutritionState = State(initialValue: nutrition)
         CoachBriefScheduler.register(generateBrief: { [weak coach = model.coach] in
             await coach?.generateBrief()
         }, log: { [weak model] line in
