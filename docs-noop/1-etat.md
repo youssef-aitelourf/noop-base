@@ -87,14 +87,15 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 | `swift test` `StrandImport` | 200 réussis |
 | Totaux sur 7 jours (fixture partagée) | `NutritionSevenDayTotalsTests` |
 | Maestro comptes (4) | 4/4 sur la branche |
-| Maestro nutrition « sans compte » | 1/1 |
+| Maestro nutrition (`Tests-E2E/nutrition.sh`, base 838k + serveur local) | 6/6 (sans compte, recherche, code-barres, phrase, CRUD/annulation, isolation 2 comptes) |
+| Maestro comptes + nutrition sur la même branche | 4/4 + 6/6 (26 déc. 2026) |
 | Construction iOS staging (`Tests-E2E/build.sh`) | Réussie |
+| Captures simulateur nutrition (FR clair/sombre, grand texte, EN clair) | `/opt/cursor/artifacts/noop-step2-screenshots/nutrition-*.png` |
 
 **Pas fini / pas vérifié**
 
-- Parcours Maestro complets avec la base aliments 838k (recherche, code-barres, repas à la phrase, CRUD, isolation de deux comptes).
-- Grille de captures (clair / sombre / grand texte / FR / EN) — à faire sur iPhone avant fusion.
-- `StrandTests` macOS : 2 échecs connus hors nutrition (`SkinTempAbsoluteDisplayTests`, `SleepCarriedStampTests`).
+- Captures **Aujourd'hui** (cartes Repas/Macros) dans la même grille : l’onglet Nutrition est couvert ; Aujourd’hui demande un réglage Maestro (barre d’onglets réduite après scroll).
+- `StrandTests` macOS : `SleepCarriedStampTests` et `SkinTempAbsoluteDisplayTests` échouaient déjà sur `origin/feat/comptes` (fuseau UTC sur les clés `yyyy-MM-dd`) — corrigés sur cette branche (parse en zone locale, parité Kotlin).
 - iPhone réel, caméra / micro.
 
 **Point d'arrêt** : ne pas commencer l'étape 3 (coach), ne pas fusionner ni déployer tant que Youssef n'a pas validé.

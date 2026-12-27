@@ -46,9 +46,7 @@ internal data class Metric(
 
         /** "12 Jul" for a "yyyy-MM-dd" key — the SAME format the Today carry stamp uses, so a carried
          *  Rest on Today and a carried metric on Sleep read identically. */
-        private val dayKeyParser = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).apply {
-            timeZone = java.util.TimeZone.getTimeZone("UTC")
-        }
+        private val dayKeyParser = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
 
         fun shortDayLabel(key: String): String {
             val date = runCatching { dayKeyParser.parse(key) }.getOrNull() ?: return key

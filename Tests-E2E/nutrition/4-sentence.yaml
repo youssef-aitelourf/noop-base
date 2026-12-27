@@ -1,0 +1,25 @@
+appId: com.youssefaitelourf.essai.noop
+name: Repas écrit en phrase
+---
+- launchApp:
+    clearState: false
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "NO"
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL}
+      PASSWORD: ${PASSWORD}
+- tapOn: "Ajouter un aliment, Déjeuner"
+- tapOn: "Décrire"
+- extendedWaitUntil: { visible: "Dis ce que tu as mangé", timeout: 10000 }
+- tapOn: "Dis ce que tu as mangé"
+- inputText: "une banane au petit-déjeuner"
+- tapOn: "Continuer"
+- extendedWaitUntil: { visible: "Ajouter 1 aliment", timeout: 180000 }
+- tapOn: "Ajouter 1 aliment"
+- extendedWaitUntil: { visible: "Banane.*", timeout: 30000 }

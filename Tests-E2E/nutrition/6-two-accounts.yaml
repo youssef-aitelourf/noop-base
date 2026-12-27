@@ -1,0 +1,48 @@
+appId: com.youssefaitelourf.essai.noop
+name: Isolation des repas entre deux comptes
+---
+- launchApp:
+    clearState: true
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "NO"
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL_A}
+      PASSWORD: ${PASSWORD}
+- tapOn: "Ajouter un aliment, Déjeuner"
+- tapOn: "Chercher"
+- inputText: "banane"
+- tapOn: "Banane, chair sans peau, crue.*"
+- tapOn: { text: "Ajouter", below: "Quantité" }
+- extendedWaitUntil: { visible: "Banane, chair sans peau, crue.*", timeout: 20000 }
+- tapOn: { id: "square.grid.2x2" }
+- tapOn: { id: "ellipsis" }
+- runFlow: ../accounts/ouvrir-compte.yml
+- scrollUntilVisible: { element: "Se déconnecter" }
+- tapOn: "Se déconnecter"
+- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
+- tapOn: { id: "fork.knife" }
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL_B}
+      PASSWORD: ${PASSWORD}
+- assertNotVisible: "Banane, chair sans peau, crue.*"
+- tapOn: { id: "square.grid.2x2" }
+- tapOn: { id: "ellipsis" }
+- runFlow: ../accounts/ouvrir-compte.yml
+- scrollUntilVisible: { element: "Se déconnecter" }
+- tapOn: "Se déconnecter"
+- tapOn: { text: "Se déconnecter", below: "Ce qui est sur ce téléphone y reste." }
+- tapOn: { id: "fork.knife" }
+- runFlow:
+    file: connect.yml
+    env:
+      EMAIL: ${EMAIL_A}
+      PASSWORD: ${PASSWORD}
+- extendedWaitUntil: { visible: "Banane, chair sans peau, crue.*", timeout: 30000 }

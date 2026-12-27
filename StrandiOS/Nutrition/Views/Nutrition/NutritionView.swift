@@ -88,6 +88,11 @@ struct NutritionView: View {
         .sheet(isPresented: $showAccount) {
             NavigationStack {
                 AccountView()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Fermer") { showAccount = false }
+                        }
+                    }
             }
         }
     }
