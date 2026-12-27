@@ -55,7 +55,7 @@ struct ProductEditorView: View {
                         input("Nom", $draft.name, .name)
                         input("Marque (facultatif)", $draft.brand, .brand)
                         if let barcode {
-                            nutritionLabel("Code-barres : \(barcode)")
+                            nutritionFormatted("Code-barres : %@", barcode)
                                 .font(.footnote)
                                 .monospacedDigit()
                                 .foregroundStyle(NoopTheme.textSecondary)

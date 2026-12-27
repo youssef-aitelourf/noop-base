@@ -115,7 +115,10 @@ struct FoodSearchList: View {
         .noopKeyboard()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(NoopTheme.background.ignoresSafeArea())
-        .navigationTitle(meal.map { nutritionLabel("Ajouter : \($0.title)") } ?? nutritionLabel("Ajouter un aliment"))
+        .navigationTitle(
+            meal.map { nutritionFormatString("Ajouter : %@", $0.title) }
+                ?? nutritionText("Ajouter un aliment")
+        )
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {

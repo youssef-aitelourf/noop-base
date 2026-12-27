@@ -124,12 +124,16 @@ struct FoodForm: View {
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             if let origin = entry?.source ?? food?.source {
-                nutritionLabel("Source : \(origin.title)")
+                nutritionFormatted("Source : %@", origin.title)
                     .font(.footnote)
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             if let logged = entry?.createdAt {
-                nutritionLabel("Enregistré le \(DayKey.inSentence(LocalDay.key(for: logged))) à \(logged.formatted(date: .omitted, time: .shortened))")
+                nutritionFormatted(
+                    "Enregistré le %@ à %@",
+                    DayKey.inSentence(LocalDay.key(for: logged)),
+                    logged.formatted(date: .omitted, time: .shortened)
+                )
                     .font(.footnote)
                     .foregroundStyle(NoopTheme.textSecondary)
                     .monospacedDigit()

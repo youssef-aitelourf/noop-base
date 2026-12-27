@@ -99,9 +99,9 @@ struct EnergyCalibrationView: View {
             nextStep(counts)
             SettingsNote("Seuls les 28 derniers jours comptent, sans aujourd'hui. Un jour sans pas reçus ou avec trop peu de calories notées n'est pas compté.")
         case .tooVariable(let margin):
-            card(nutritionText( "Ton poids varie trop pour conclure : le résultat serait à \(CalibrationFigure.text(margin)) près. Pèse-toi le matin, dans les mêmes conditions, et reviens dans quelques jours."))
+            card(nutritionFormatString("Ton poids varie trop pour conclure : le résultat serait à %@ près. Pèse-toi le matin, dans les mêmes conditions, et reviens dans quelques jours.", CalibrationFigure.text(margin)))
         case .implausible(let measured, let estimate):
-            card(nutritionText( "Le résultat n'est pas crédible : \(CalibrationFigure.text(measured)) par jour d'après tes repas et ton poids, contre \(CalibrationFigure.text(estimate)) calculées. Des repas manquent sûrement, ou ton profil n'est pas exact."))
+            card(nutritionFormatString("Le résultat n'est pas crédible : %@ par jour d'après tes repas et ton poids, contre %@ calculées. Des repas manquent sûrement, ou ton profil n'est pas exact.", CalibrationFigure.text(measured), CalibrationFigure.text(estimate)))
         case .ready(let proposal):
             ready(proposal)
         }
@@ -112,7 +112,7 @@ struct EnergyCalibrationView: View {
             DetailRow(
                 name: nutritionText( "Correction appliquée"),
                 value: CalibrationFigure.signed(correction.kilocaloriesPerDay),
-                explanation: nutritionText( "Par jour, depuis le \(DayKey.withYear(correction.appliedOn)). Elle ne change pas les jours mesurés par le bracelet ou WHOOP.")
+                explanation: nutritionFormatString("Par jour, depuis le %@. Elle ne change pas les jours mesurés par le bracelet ou WHOOP.", DayKey.withYear(correction.appliedOn))
             )
             SettingsButton(title: "Retirer la correction") { appState.removeCalibration() }
         }
@@ -127,7 +127,7 @@ struct EnergyCalibrationView: View {
             CalibrationFigure.rounded($0.kilocaloriesPerDay) == CalibrationFigure.rounded(proposal.correction)
         } ?? false
         return VStack(alignment: .leading, spacing: NoopTheme.Space.s) {
-            nutritionLabel("Ta dépense réelle : environ \(measured) par jour, à \(margin) près")
+            nutritionFormatted("Ta dépense réelle : environ %@ par jour, à %@ près", measured, margin)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(NoopTheme.textPrimary)
                 .monospacedDigit()
@@ -166,7 +166,7 @@ struct EnergyCalibrationView: View {
                 .accessibilityHidden(true)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(nutritionText( "\(name) : \(shown) sur \(need)"))
+        .accessibilityLabel(nutritionFormatString("%@ : %lld sur %lld", name, shown, need))
     }
 
     @ViewBuilder

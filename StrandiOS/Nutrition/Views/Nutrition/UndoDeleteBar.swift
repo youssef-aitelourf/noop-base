@@ -36,7 +36,7 @@ struct UndoDeleteBar: View {
     }
 
     private var message: some View {
-        nutritionLabel("Supprimé : \(deleted.name)")
+        nutritionFormatted("Supprimé : %@", deleted.name)
             .font(.subheadline)
             .foregroundStyle(NoopTheme.textPrimary)
     }

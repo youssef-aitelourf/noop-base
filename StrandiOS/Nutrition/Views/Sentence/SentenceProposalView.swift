@@ -160,7 +160,7 @@ struct SentenceProposalView: View {
 
     private var totals: some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.xs) {
-            nutritionLabel("Total : \(model.totals.kcal.kcalText)")
+            nutritionFormatted("Total : %@", model.totals.kcal.kcalText)
                 .font(.headline)
                 .foregroundStyle(NoopTheme.textPrimary)
             MacroBoxes(nutrients: model.totals)
@@ -226,7 +226,7 @@ struct SentenceProposalView: View {
                 } else if model.pendingCount == 1 {
                     nutritionLabel("Ajouter 1 aliment")
                 } else {
-                    nutritionLabel("Ajouter \(model.pendingCount) aliments")
+                    nutritionFormatted("Ajouter %lld aliments", model.pendingCount)
                 }
             }
         }

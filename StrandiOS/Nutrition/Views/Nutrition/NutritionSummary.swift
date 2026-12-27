@@ -175,7 +175,7 @@ struct NutritionSummary: View {
     }
 
     private func burnedText(_ burned: EnergyBurned) -> Text {
-        nutritionLabel("\(rounded(burned.total)) dépensées")
+        nutritionFormatted("%@ dépensées", rounded(burned.total))
     }
 
     private func rounded(_ value: Double) -> String {

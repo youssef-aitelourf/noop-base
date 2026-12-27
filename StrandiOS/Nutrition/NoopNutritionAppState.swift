@@ -3,6 +3,7 @@ import NoopCloud
 import NoopCore
 import Observation
 import SwiftUI
+import UIKit
 import WhoopStore
 
 /// Nutrition screens' shared state: server-backed meals plus NOOP strain/steps for energy.
@@ -103,6 +104,15 @@ final class NoopNutritionAppState {
                 reloadActivity()
             }
             Task { await self.refreshNutritionFromServerIfNeeded() }
+        }
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.protectedDataDidBecomeAvailableNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            nutrition.reload()
+            refreshActivityAfterUnlock()
         }
         applyNutritionAccountBinding()
         Task { await refreshNutritionFromServerIfNeeded() }

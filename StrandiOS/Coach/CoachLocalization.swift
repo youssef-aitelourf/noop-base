@@ -8,3 +8,8 @@ func coachText(_ key: String.LocalizationValue) -> String {
 func coachLabel(_ key: LocalizedStringKey) -> Text {
     Text(key, tableName: "Coach")
 }
+
+func coachFormatted(_ key: String.LocalizationValue, _ arguments: CVarArg...) -> Text {
+    let pattern = coachText(key)
+    return Text(String(format: pattern, locale: AppLocale.current, arguments: arguments))
+}

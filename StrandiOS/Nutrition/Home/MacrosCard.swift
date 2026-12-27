@@ -36,7 +36,7 @@ struct MacrosCard: View {
                 }
                 if !averages.isEmpty {
                     Hairline()
-                    CardNote(nutritionText( "Moyenne sur \(content.averagedDays) jours notés"))
+                    CardNote(nutritionFormatString("Moyenne sur %lld jours notés", content.averagedDays))
                     MacroChips(grams: averages)
                 }
             }
@@ -65,7 +65,7 @@ struct MacrosCard: View {
     }
 
     private func proteinNote(_ content: HomeCardContent) -> String {
-        content.goal.map { nutritionText( "sur \($0.appFormatted(decimals: 0)) g de protéines") }
+        content.goal.map { nutritionFormatString("sur %@ g de protéines", $0.appFormatted(decimals: 0)) }
             ?? nutritionText( "de protéines")
     }
 
@@ -84,7 +84,7 @@ struct MacrosCard: View {
                     let grams = macro.grams(in: eaten)
                     guard let targets else { return "\(macro.title) \(grams.gramsText)" }
                     let target = macro.grams(in: targets).appFormatted(decimals: 0)
-                    return "\(macro.title) \(nutritionText( "\(NutritionFigure.text(grams)) sur \(target) g"))"
+                    return "\(macro.title) \(nutritionFormatString("%@ sur %@ g", NutritionFigure.text(grams), target))"
                 }
             } else {
                 parts.append("\(eaten.protein.gramsText) \(proteinNote(content))")
@@ -93,7 +93,7 @@ struct MacrosCard: View {
             parts.append(appState.nutrition.spokenEmptyDay)
         }
         if !averages.isEmpty {
-            parts.append(nutritionText( "Moyenne sur \(content.averagedDays) jours notés"))
+            parts.append(nutritionFormatString("Moyenne sur %lld jours notés", content.averagedDays))
             parts += averages.map { "\($0.0.title) \($0.1.gramsText)" }
         }
         return parts.joined(separator: ". ")

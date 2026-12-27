@@ -151,7 +151,7 @@ struct SessionEditorView: View {
             if let minutes, let end {
                 if let kilograms = WeightLog.value(on: date, in: appState.weights) ?? appState.weights.first?.kilograms {
                     let burned = EnergyExpenditure.kilocalories(of: draft(minutes: minutes, steps: 0), kilograms: kilograms)
-                    nutritionLabel("Environ \(burned.wholeKcalText) en plus du repos")
+                    nutritionFormatted("Environ %@ en plus du repos", burned.wholeKcalText)
                         .font(.headline)
                         .monospacedDigit()
                         .foregroundStyle(NoopTheme.textPrimary)

@@ -56,7 +56,7 @@ struct MacroRows: View {
                 }
             }
             if let surplus {
-                nutritionLabel("\(surplus) g au-dessus")
+                nutritionFormatted("%lld g au-dessus", surplus)
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(NoopTheme.textSecondary)
             }
@@ -89,9 +89,9 @@ struct MacroRows: View {
 
     private func spoken(_ grams: Double, of target: Double?, excess: String?) -> String {
         guard let target else { return grams.gramsText }
-        let figures = nutritionText( "\(NutritionFigure.text(grams)) sur \(rounded(target)) g")
+        let figures = nutritionFormatString("%@ sur %@ g", NutritionFigure.text(grams), rounded(target))
         guard let excess else { return figures }
-        return "\(figures), \(nutritionText( "\(excess) g au-dessus"))"
+        return "\(figures), \(nutritionFormatString("%@ g au-dessus", excess))"
     }
 
     private func rounded(_ value: Double) -> String {

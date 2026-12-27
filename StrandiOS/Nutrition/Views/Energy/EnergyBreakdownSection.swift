@@ -84,10 +84,10 @@ struct EnergyBreakdownSection: View {
 
     private var dailyExplanation: String {
         let share = (appState.dayActivity ?? .seated).share.formatted(.percent.locale(AppLocale.current))
-        let base = nutritionText( "Digestion, station debout et petits gestes que les pas ne montrent pas : \(share) du repos.")
+        let base = nutritionFormatString("Digestion, station debout et petits gestes que les pas ne montrent pas : %@ du repos.", share)
         guard let correction = appState.energyCorrection else { return base }
         let amount = CalibrationFigure.signed(correction.kilocaloriesPerDay)
-        return base + " " + nutritionText( "Correction du calibrage comprise : \(amount) par jour.")
+        return base + " " + nutritionFormatString("Correction du calibrage comprise : %@ par jour.", amount)
     }
 
     /// The figures used are written out, so that a wrong one can be seen.
@@ -102,7 +102,7 @@ struct EnergyBreakdownSection: View {
         }
         let weight = VitalsTile.weight.format(kilograms)
         let height = "\(profile.heightCm.appFormatted(decimals: 0))\u{00A0}cm"
-        return nutritionText( "Calculé avec \(weight), \(height), \(age) ans, \(sex.lowercased()). À corriger dans Réglages, Profil.")
+        return nutritionFormatString("Calculé avec %@, %@, %lld ans, %@. À corriger dans Réglages, Profil.", weight, height, age, sex.lowercased())
     }
 
     private var knowsSteps: Bool { appState.stepsByDay[date] != nil || appState.metersByDay[date] != nil }

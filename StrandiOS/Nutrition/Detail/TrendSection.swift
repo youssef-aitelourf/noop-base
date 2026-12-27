@@ -41,8 +41,8 @@ struct TrendSeriesStyle {
         guard grouping != .day, !summed, let value else { return text(value) }
         let figure = format(value)
         return averagesPerDay
-            ? nutritionText( "\(figure) par jour")
-            : nutritionText( "\(figure) en moyenne")
+            ? nutritionFormatString("%@ par jour", figure)
+            : nutritionFormatString("%@ en moyenne", figure)
     }
 }
 
@@ -99,8 +99,8 @@ struct TrendSection: View {
             }
         } else if series.showsAverage, let average = window.average {
             Text(verbatim: leavesOutToday
-                ? nutritionText( "Moyenne des jours terminés : \(series.format(average))")
-                : nutritionText( "Moyenne sur \(browse.period.spokenName) : \(series.format(average))"))
+                ? nutritionFormatString("Moyenne des jours terminés : %@", series.format(average))
+                : nutritionFormatString("Moyenne sur %@ : %@", browse.period.spokenName, series.format(average)))
                 .font(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(NoopTheme.textSecondary)
@@ -131,23 +131,23 @@ struct TrendSection: View {
         if let point = points.last(where: { $0.date == selected }), let value = point.value {
             let text = series.format(value)
             sentences.append(series.state(point).map {
-                nutritionText( "\(series.title), \(day) : \(text), \($0.word).")
-            } ?? nutritionText( "\(series.title), \(day) : \(text)."))
+                nutritionFormatString("%@, %@ : %@, %@.", series.title, day, text, $0.word)
+            } ?? nutritionFormatString("%@, %@ : %@.", series.title, day, text))
         } else {
-            sentences.append(nutritionText( "\(series.title), \(day) : pas de mesure."))
+            sentences.append(nutritionFormatString("%@, %@ : pas de mesure.", series.title, day))
             if let missing, selected == date { sentences.append("\(missing).") }
         }
         guard let stats else {
-            sentences.append(nutritionText( "Aucune mesure sur \(days) jours."))
+            sentences.append(nutritionFormatString("Aucune mesure sur %lld jours.", days))
             return sentences.joined(separator: " ")
         }
         if stats.count == 1 {
-            sentences.append(nutritionText( "Sur \(days) jours, une seule mesure : \(series.format(stats.last))."))
+            sentences.append(nutritionFormatString("Sur %lld jours, une seule mesure : %@.", days, series.format(stats.last)))
         } else if let finished = PeriodStats(points, unfinished: series.unfinishedDay), finished.count > 1 {
-            sentences.append(nutritionText( "Sur \(days) jours : moyenne \(series.format(finished.average)), de \(series.format(finished.minimum)) à \(series.format(finished.maximum))."))
+            sentences.append(nutritionFormatString("Sur %lld jours : moyenne %@, de %@ à %@.", days, series.format(finished.average), series.format(finished.minimum), series.format(finished.maximum)))
         }
         if stats.missing > 0 {
-            sentences.append(nutritionText( "Jours sans mesure : \(stats.missing)."))
+            sentences.append(nutritionFormatString("Jours sans mesure : %@.", stats.missing))
         }
         return sentences.joined(separator: " ")
     }
@@ -157,23 +157,23 @@ struct TrendSection: View {
         let name = window.grouping.name(key)
         var sentences = [
             window.bar(key)?.value.map { value in
-                nutritionText( "\(series.title), \(name) : \(window.series.barText(of: value)).")
-            } ?? nutritionText( "\(series.title), \(name) : pas de mesure."),
+                nutritionFormatString("%@, %@ : %@.", series.title, name, window.series.barText(of: value))
+            } ?? nutritionFormatString("%@, %@ : pas de mesure.", series.title, name),
         ]
         guard let stats, let average = window.average else {
-            sentences.append(nutritionText( "Aucune mesure sur \(browse.period.spokenName)."))
+            sentences.append(nutritionFormatString("Aucune mesure sur %@.", browse.period.spokenName))
             return sentences.joined(separator: " ")
         }
-        sentences.append(nutritionText( "Sur \(browse.period.spokenName) : moyenne \(series.format(average))."))
+        sentences.append(nutritionFormatString("Sur %@ : moyenne %@.", browse.period.spokenName, series.format(average)))
         let low = series.format(stats.minimum)
         let high = series.format(stats.maximum)
         sentences.append(window.grouping == .week
-            ? nutritionText( "Par semaine, de \(low) à \(high).")
-            : nutritionText( "Par mois, de \(low) à \(high)."))
+            ? nutritionFormatString("Par semaine, de %@ à %@.", low, high)
+            : nutritionFormatString("Par mois, de %@ à %@.", low, high))
         if stats.missing > 0 {
             sentences.append(window.grouping == .week
-                ? nutritionText( "Semaines sans mesure : \(stats.missing).")
-                : nutritionText( "Mois sans mesure : \(stats.missing)."))
+                ? nutritionFormatString("Semaines sans mesure : %@.", stats.missing)
+                : nutritionFormatString("Mois sans mesure : %@.", stats.missing))
         }
         return sentences.joined(separator: " ")
     }
@@ -198,10 +198,10 @@ struct AverageCaption: View {
                     .accessibilityHidden(true)
             }
             Text(leavesOutToday
-                ? nutritionText( "Moyenne des jours terminés : \(average)")
+                ? nutritionFormatString("Moyenne des jours terminés : %@", average)
                 : stats.missing == 0
-                    ? nutritionText( "Moyenne des \(days) jours : \(average)")
-                    : nutritionText( "Moyenne des \(stats.count) jours mesurés : \(average)"))
+                    ? nutritionFormatString("Moyenne des %lld jours : %@", days, average)
+                    : nutritionFormatString("Moyenne des %lld jours mesurés : %@", stats.count, average))
                 .font(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(NoopTheme.textSecondary)

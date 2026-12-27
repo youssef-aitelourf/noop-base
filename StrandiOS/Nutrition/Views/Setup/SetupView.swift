@@ -97,7 +97,7 @@ struct SetupView: View {
     private func header(_ step: NutritionStore.SetupStep) -> some View {
         VStack(alignment: .leading, spacing: NoopTheme.Space.xxs) {
             if !nutrition.needsPassword, passed + remaining > 1 {
-                nutritionLabel("Étape \(passed + 1) sur \(max(passed + remaining, passed + 1))")
+                nutritionFormatted("Étape %lld sur %lld", passed + 1, max(passed + remaining, passed + 1))
                     .font(.footnote)
                     .monospacedDigit()
                     .foregroundStyle(NoopTheme.textSecondary)

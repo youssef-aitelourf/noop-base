@@ -17,14 +17,18 @@ struct NoopCoachFeedView: View {
                     if !feed.olderDays.isEmpty {
                         ForEach(feed.olderDays) { day in
                             if runtime.expandedOlderDays.contains(day.date) {
-                                coachLabel("Messages du \(day.date)")
+                                coachFormatted("Messages du %@", day.date)
                                     .font(StrandFont.footnote.weight(.semibold))
                                     .foregroundStyle(StrandPalette.textSecondary)
                             } else {
                                 Button {
                                     runtime.loadOlderDay(day.date)
                                 } label: {
-                                    Label("Messages du \(day.date)", systemImage: "clock.arrow.circlepath")
+                                    Label {
+                                        coachFormatted("Messages du %@", day.date)
+                                    } icon: {
+                                        Image(systemName: "clock.arrow.circlepath")
+                                    }
                                         .font(StrandFont.subhead)
                                 }
                                 .buttonStyle(.plain)

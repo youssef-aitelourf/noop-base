@@ -50,10 +50,13 @@ struct NoopCoachMacrosCard: View {
         VStack(alignment: .leading, spacing: 6) {
             coachLabel("Macros")
                 .font(StrandFont.subhead.weight(.semibold))
-            coachLabel("kcal \(NutritionFigure.text(eaten.kcal, grouping: false))")
+            coachFormatted("kcal %@", NutritionFigure.text(eaten.kcal, grouping: false))
                 .font(StrandFont.subhead)
             if let targets {
-                coachLabel("Objectif P/C/L : \(Int(targets.protein))/\(Int(targets.netCarbs))/\(Int(targets.fat)) g")
+                coachFormatted(
+                    "Objectif P/C/L : %lld/%lld/%lld g",
+                    Int(targets.protein), Int(targets.netCarbs), Int(targets.fat)
+                )
                     .font(StrandFont.footnote)
                     .foregroundStyle(StrandPalette.textSecondary)
             }
@@ -70,7 +73,7 @@ struct NoopCoachPlanCard: View {
             Text(title)
                 .font(StrandFont.headline)
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                coachLabel("\(index + 1). \(step.label) — \(step.detail)")
+                coachFormatted("%lld. %@ — %@", index + 1, step.label, step.detail)
                     .font(StrandFont.footnote)
                     .foregroundStyle(StrandPalette.textSecondary)
             }

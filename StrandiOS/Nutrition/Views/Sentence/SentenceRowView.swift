@@ -81,7 +81,7 @@ struct SentenceRowView: View {
                 .accessibilityElement(children: .combine)
         } else {
             VStack(alignment: .leading, spacing: NoopTheme.Space.xxs) {
-                nutritionLabel("Introuvable dans la base : « \(item.query) »")
+                nutritionFormatted("Introuvable dans la base : « %@ »", item.query)
                     .foregroundStyle(NoopTheme.textSecondary)
                 nutritionLabel("Toucher pour chercher un aliment")
                     .font(.footnote)
@@ -116,7 +116,7 @@ struct SentenceRowView: View {
                     .fixedSize()
             }
             MacroText(
-                quantity: item.estimated ? nutritionText( "\(quantityText), estimé") : quantityText,
+                quantity: item.estimated ? nutritionFormatString("%@, estimé", quantityText) : quantityText,
                 nutrients: nutrients
             )
             if model.keepsOwnMeals {

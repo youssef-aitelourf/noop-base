@@ -263,13 +263,14 @@ final class NoopCoachRuntime {
     }
 
     private func serverCoachRoute(instructions: String, turns: [CoachTurn]) async throws -> CoachServerReply {
-        let client = try await AccountStore.shared.perform { $0 }
-        do {
-            return try await client.coachReply(instructions: instructions, messages: turns)
-        } catch let error as NoopServerError {
-            throw error
-        } catch let error as CloudError {
-            throw NoopServerError(error)
+        try await AccountStore.shared.perform { client in
+            do {
+                return try await client.coachReply(instructions: instructions, messages: turns)
+            } catch let error as NoopServerError {
+                throw error
+            } catch let error as CloudError {
+                throw NoopServerError(error)
+            }
         }
     }
 

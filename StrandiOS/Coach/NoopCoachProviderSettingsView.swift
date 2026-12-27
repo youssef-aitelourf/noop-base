@@ -53,7 +53,7 @@ struct NoopCoachProviderSettingsView: View {
                 if loadingServer {
                     ProgressView()
                 } else if let serverState, serverState.available {
-                    coachLabel("Modèle : \(serverState.model)")
+                    coachFormatted("Modèle : %@", serverState.model)
                         .font(StrandFont.footnote)
                     coachLabel("Une limite quotidienne s'applique par compte. Si tu atteins la limite, le coach l'indiquera clairement.")
                         .font(StrandFont.footnote)

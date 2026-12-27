@@ -71,10 +71,10 @@ struct SentenceFoodDetailSheet: View {
                     .foregroundStyle(NoopTheme.textSecondary)
             }
             HStack(spacing: NoopTheme.Space.xs) {
-                nutritionLabel("Source : \(food.source.title)")
+                nutritionFormatted("Source : %@", food.source.title)
                 nutritionLabel("·")
                     .accessibilityHidden(true)
-                nutritionLabel("Quantité : \(displayAmount)")
+                nutritionFormatted("Quantité : %@", displayAmount)
             }
             .font(.footnote)
             .foregroundStyle(NoopTheme.textSecondary)

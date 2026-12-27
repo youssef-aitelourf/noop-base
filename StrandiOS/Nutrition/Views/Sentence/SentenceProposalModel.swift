@@ -207,7 +207,7 @@ final class SentenceProposalModel: Identifiable {
             } catch {
                 let left = pendingCount == 1
                     ? nutritionText( "Il reste 1 aliment à ajouter.")
-                    : nutritionText( "Il reste \(pendingCount) aliments à ajouter.")
+                    : nutritionFormatString("Il reste %lld aliments à ajouter.", pendingCount)
                 errorMessage = "\(left) \(error.localizedDescription)"
                 onFailure(error.localizedDescription)
                 return false
@@ -229,6 +229,6 @@ final class SentenceProposalModel: Identifiable {
     var addedMessage: String {
         addedCount == 1
             ? nutritionText( "1 aliment ajouté")
-            : nutritionText( "\(addedCount) aliments ajoutés")
+            : nutritionFormatString("%lld aliments ajoutés", addedCount)
     }
 }

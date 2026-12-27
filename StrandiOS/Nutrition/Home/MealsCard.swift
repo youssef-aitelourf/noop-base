@@ -73,8 +73,8 @@ struct MealsCard: View {
         // From the figures as written, so that eaten and left add up to the goal.
         let left = NutritionFigure.tenths(goal.rounded() - NutritionFigure.tenths(totals.kcal))
         return left < 0
-            ? nutritionText( "\(NutritionFigure.text(-left)) kcal au-dessus")
-            : nutritionText( "\(NutritionFigure.text(left)) kcal restantes")
+            ? nutritionFormatString("%@ kcal au-dessus", NutritionFigure.text(-left))
+            : nutritionFormatString("%@ kcal restantes", NutritionFigure.text(left))
     }
 
     private func spoken(_ content: HomeCardContent, eaten: Nutrients?, showsWeek: Bool, average: String?) -> String {

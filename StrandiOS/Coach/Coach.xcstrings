@@ -1,210 +1,18 @@
 {
-  "sourceLanguage": "en",
+  "sourceLanguage": "fr",
   "strings": {
-    "Accepter": {
+    "%lld. %@ — %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accepter"
+            "value": "%lld. %@ — %@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accepter"
-          }
-        }
-      }
-    },
-    "Accepté": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accepté"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accepté"
-          }
-        }
-      }
-    },
-    "Aliments modifiés": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aliments modifiés"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aliments modifiés"
-          }
-        }
-      }
-    },
-    "Aliments supprimés": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aliments supprimés"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aliments supprimés"
-          }
-        }
-      }
-    },
-    "Annuler": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annuler"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annuler"
-          }
-        }
-      }
-    },
-    "Caféine notée": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caféine notée"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caféine notée"
-          }
-        }
-      }
-    },
-    "Calories dépensées": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories dépensées"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories dépensées"
-          }
-        }
-      }
-    },
-    "Calories notées": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories notées"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calories notées"
-          }
-        }
-      }
-    },
-    "Catégorie": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Catégorie"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Catégorie"
-          }
-        }
-      }
-    },
-    "Ces aliments ont déjà été supprimés ou déplacés.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ces aliments ont déjà été supprimés ou déplacés."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ces aliments ont déjà été supprimés ou déplacés."
-          }
-        }
-      }
-    },
-    "Cette note n'existe plus dans la mémoire.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette note n'existe plus dans la mémoire."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette note n'existe plus dans la mémoire."
-          }
-        }
-      }
-    },
-    "Cette pesée n'existe plus.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette pesée n'existe plus."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette pesée n'existe plus."
-          }
-        }
-      }
-    },
-    "Cette séance n'existe plus.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette séance n'existe plus."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cette séance n'existe plus."
+            "value": "%lld. %@ — %@"
           }
         }
       }
@@ -220,7 +28,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Personal key"
+            "value": "Private key"
           }
         }
       }
@@ -236,23 +44,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI coach"
-          }
-        }
-      }
-    },
-    "Coach du serveur": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coach du serveur"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coach du serveur"
+            "value": "AI Coach"
           }
         }
       }
@@ -268,7 +60,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coach is thinking…"
+            "value": "The coach is thinking…"
           }
         }
       }
@@ -284,55 +76,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in to a Noop account for the server coach, or use your own key below."
-          }
-        }
-      }
-    },
-    "Eau notée": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eau notée"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eau notée"
-          }
-        }
-      }
-    },
-    "Entre un poids entre 30 et 300 kg.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entre un poids entre 30 et 300 kg."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entre un poids entre 30 et 300 kg."
-          }
-        }
-      }
-    },
-    "Fournisseur": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fournisseur"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fournisseur"
+            "value": "Link a Noop account for the server coach, or use your own key below."
           }
         }
       }
@@ -353,38 +97,6 @@
         }
       }
     },
-    "Journal mis à jour": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal mis à jour"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Journal mis à jour"
-          }
-        }
-      }
-    },
-    "La quantité de « \\(name) » est trop grande.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La quantité de « \\(name) » est trop grande."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La quantité de « \\(name) » est trop grande."
-          }
-        }
-      }
-    },
     "Le coach serveur n'est pas disponible sur ce compte.": {
       "localizations": {
         "fr": {
@@ -396,7 +108,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The server coach is not available for this account."
+            "value": "The Server Coach is not available on this account."
           }
         }
       }
@@ -417,130 +129,50 @@
         }
       }
     },
-    "Messages du \\(day.date)": {
+    "Messages du %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Messages du \\(day.date)"
+            "value": "Messages du %@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Messages du \\(day.date)"
+            "value": "Messages from %@"
           }
         }
       }
     },
-    "Modifier": {
+    "Modèle : %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modifier"
+            "value": "Modèle : %@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modifier"
+            "value": "Model:"
           }
         }
       }
     },
-    "Modèle : \\(serverState.model)": {
+    "Objectif P/C/L : %lld/%lld/%lld g": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modèle : \\(serverState.model)"
+            "value": "Objectif P/C/L : %lld/%lld/%lld g"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modèle : \\(serverState.model)"
-          }
-        }
-      }
-    },
-    "Mémorisé": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mémorisé"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mémorisé"
-          }
-        }
-      }
-    },
-    "Objectif P/C/L : \\(Int(targets.protein))/\\(Int(targets.netCarbs))/\\(Int(targets.fat)) g": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Objectif P/C/L : \\(Int(targets.protein))/\\(Int(targets.netCarbs))/\\(Int(targets.fat)) g"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Objectif P/C/L : \\(Int(targets.protein))/\\(Int(targets.netCarbs))/\\(Int(targets.fat)) g"
-          }
-        }
-      }
-    },
-    "Objectif changé": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Objectif changé"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Objectif changé"
-          }
-        }
-      }
-    },
-    "Oublié": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oublié"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oublié"
-          }
-        }
-      }
-    },
-    "Pesée supprimée": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pesée supprimée"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pesée supprimée"
+            "value": "P/C/F target: %lld/%lld/%lld g"
           }
         }
       }
@@ -556,55 +188,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in again to accept."
-          }
-        }
-      }
-    },
-    "Refuser": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refuser"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refuser"
-          }
-        }
-      }
-    },
-    "Refusé": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refusé"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Refusé"
-          }
-        }
-      }
-    },
-    "Repas": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repas"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repas"
+            "value": "Log in again to accept."
           }
         }
       }
@@ -636,39 +220,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coach source"
-          }
-        }
-      }
-    },
-    "Supprimer": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Supprimer"
-          }
-        }
-      }
-    },
-    "Séance supprimée": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Séance supprimée"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Séance supprimée"
+            "value": "Coach's source"
           }
         }
       }
@@ -684,87 +236,23 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A daily limit applies per account. The coach will say clearly when you reach it."
+            "value": "A daily limit applies per account. If you reach the limit, the coach will make it clear."
           }
         }
       }
     },
-    "Utiliser ma propre clé API": {
+    "kcal %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utiliser ma propre clé API"
+            "value": "kcal %@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utiliser ma propre clé API"
-          }
-        }
-      }
-    },
-    "Vérifier": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifier"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifier"
-          }
-        }
-      }
-    },
-    "\\(index + 1). \\(step.label) — \\(step.detail)": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\\(index + 1). \\(step.label) — \\(step.detail)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "\\(index + 1). \\(step.label) — \\(step.detail)"
-          }
-        }
-      }
-    },
-    "kcal \\(NutritionFigure.text(eaten.kcal, grouping: false))": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kcal \\(NutritionFigure.text(eaten.kcal, grouping: false))"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "kcal \\(NutritionFigure.text(eaten.kcal, grouping: false))"
-          }
-        }
-      }
-    },
-    "« \\(name) » n'existe plus. Il a peut-être été supprimé.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "« \\(name) » n'existe plus. Il a peut-être été supprimé."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "« \\(name) » n'existe plus. Il a peut-être été supprimé."
+            "value": "kcal %@"
           }
         }
       }
