@@ -37,6 +37,10 @@ public final class Whoop4RawRecorder {
     public private(set) var isSessionActive = false
     /// Pending session note (`connected` or `restored`) awaiting GATT service confirmation.
     private var pendingSession: (note: String, strapId: String)?
+    /// Standard packets (`2A37`, `2A19`, DIS) buffered while `pendingSession` awaits WHOOP 4.0 confirmation.
+    /// Flushed immediately on WHOOP 4.0 confirmation; discarded on rejection so non-4.0 devices write nothing.
+    private var pendingReceived: [(normalizedUUID: String, uuidBytes: [UInt8], data: Data)] = []
+    private static let maxPendingReceived = 64
     /// Peripheral identifier of the active WHOOP 4.0 session.
     private var activeStrapId: String?
 
@@ -70,6 +74,7 @@ public final class Whoop4RawRecorder {
             endSession(reason: "reconnected")
         }
         pendingSession = nil
+        pendingReceived.removeAll()
 
         if let knownServiceUUIDs, !knownServiceUUIDs.isEmpty {
             let normalized = Set(knownServiceUUIDs.map { $0.lowercased() })
@@ -98,6 +103,7 @@ public final class Whoop4RawRecorder {
         guard isWhoop4 else {
             if pendingSession?.strapId == strapId {
                 pendingSession = nil
+                pendingReceived.removeAll()
             }
             if isSessionActive, activeStrapId == strapId {
                 endSession(reason: "non-whoop4", strapId: strapId)
@@ -122,8 +128,10 @@ public final class Whoop4RawRecorder {
     public func endSession(reason: String, strapId: String? = nil) {
         if let strapId, pendingSession?.strapId == strapId {
             pendingSession = nil
+            pendingReceived.removeAll()
         } else if strapId == nil {
             pendingSession = nil
+            pendingReceived.removeAll()
         }
 
         guard isSessionActive else { return }
@@ -151,6 +159,13 @@ public final class Whoop4RawRecorder {
             "timeZone": tz.identifier,
             "secondsFromUTC": String(tz.secondsFromGMT(for: now())),
         ])
+        if !pendingReceived.isEmpty {
+            let buffered = pendingReceived
+            pendingReceived.removeAll()
+            for item in buffered {
+                appendReceived(normalized: item.normalizedUUID, uuidBytes: item.uuidBytes, data: item.data)
+            }
+        }
     }
 
     // MARK: - BLE traffic
@@ -167,19 +182,27 @@ public final class Whoop4RawRecorder {
         // Never record WHOOP 5/MG puffin characteristics under any circumstance.
         guard !normalized.hasPrefix("fd4b") else { return }
 
-        // On iOS state restoration, a proprietary 61080003/4/5 notification can arrive before
-        // `didDiscoverServices` finishes. Those UUIDs belong exclusively to WHOOP 4.0, so promote
-        // the pending `restored`/`connected` note first so packet reassembly has its boundary.
-        if !isSessionActive,
-           let pending = pendingSession,
-           pending.strapId == strapId,
-           Self.notifyingUUIDs.contains(normalized) {
-            pendingSession = nil
-            beginSession(note: pending.note, strapId: strapId)
+        // On iOS state restoration, notifications can arrive before `didDiscoverServices` finishes.
+        // Proprietary 61080003/4/5 UUIDs belong exclusively to WHOOP 4.0, so they confirm the session
+        // immediately. Standard characteristics (2A37/2A19/DIS) are buffered in memory until WHOOP 4.0
+        // is confirmed, and discarded if the device turns out not to be a WHOOP 4.0.
+        if !isSessionActive, let pending = pendingSession, pending.strapId == strapId {
+            if Self.notifyingUUIDs.contains(normalized) {
+                pendingSession = nil
+                beginSession(note: pending.note, strapId: strapId)
+            } else {
+                if pendingReceived.count < Self.maxPendingReceived {
+                    pendingReceived.append((normalizedUUID: normalized, uuidBytes: uuidBytes, data: data))
+                }
+                return
+            }
         }
 
         guard isSessionActive, activeStrapId == strapId else { return }
+        appendReceived(normalized: normalized, uuidBytes: uuidBytes, data: data)
+    }
 
+    private func appendReceived(normalized: String, uuidBytes: [UInt8], data: Data) {
         let channel = Self.channel(ofUUIDBytes: uuidBytes)
         let tapped = tap.tap(channel: channel, data)
         let isAnswer = normalized != Self.standardHRUUID

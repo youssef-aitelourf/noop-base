@@ -160,6 +160,46 @@ final class Whoop4RawRecorderTests: XCTestCase {
         XCTAssertEqual(try noteJSON(records[2])["note"], "link-closed")
     }
 
+    @MainActor func testRestoredBuffersEarlyStandardHRUntilConfirmedAndDropsForNonWhoop4() throws {
+        let (recorder, journal) = makeRecorder()
+        let whoop4Id = "77777777-7777-7777-7777-777777777777"
+        let polarId = "88888888-8888-8888-8888-888888888888"
+
+        // 1. Non-WHOOP 4.0 sends early 2A37 while pending -> rejected on confirmServices -> 0 records written.
+        recorder.prepareSession(note: "restored", strapId: polarId, knownServiceUUIDs: ["180D", "180F"])
+        recorder.recordReceived(
+            characteristicUUID: "2A37",
+            uuidBytes: [0x2A, 0x37],
+            data: Data([0x00, 70]),
+            strapId: polarId
+        )
+        XCTAssertFalse(recorder.confirmServices(["180D", "180F"], strapId: polarId))
+        recorder.endSession(reason: "disconnected", strapId: polarId)
+        XCTAssertTrue(try allRecords(in: journal).isEmpty)
+
+        // 2. WHOOP 4.0 sends early 2A37 + 2A19 before didDiscoverServices -> flushed in order after "restored".
+        recorder.prepareSession(note: "restored", strapId: whoop4Id, knownServiceUUIDs: ["180D", "180F"])
+        let earlyHR = Data([0x10, 61, 0x00, 0x04])
+        let earlyBat = Data([88])
+        recorder.recordReceived(characteristicUUID: "2A37", uuidBytes: [0x2A, 0x37], data: earlyHR, strapId: whoop4Id)
+        recorder.recordReceived(characteristicUUID: "2A19", uuidBytes: [0x2A, 0x19], data: earlyBat, strapId: whoop4Id)
+        XCTAssertFalse(recorder.isSessionActive)
+
+        XCTAssertTrue(recorder.confirmServices([Whoop4UUID.service, "180D", "180F"], strapId: whoop4Id))
+        recorder.endSession(reason: "disconnected", strapId: whoop4Id)
+
+        let records = try allRecords(in: journal)
+        XCTAssertEqual(records.count, 4)
+        XCTAssertEqual(try noteJSON(records[0])["note"], "restored")
+        XCTAssertEqual(records[1].kind, .received)
+        XCTAssertEqual(records[1].channel, 0x2A37)
+        XCTAssertEqual(records[1].payload, earlyHR)
+        XCTAssertEqual(records[2].kind, .received)
+        XCTAssertEqual(records[2].channel, 0x2A19)
+        XCTAssertEqual(records[2].payload, earlyBat)
+        XCTAssertEqual(try noteJSON(records[3])["note"], "link-closed")
+    }
+
     // MARK: - Session notes ordering, tap reset, received/read/sent kinds
 
     @MainActor func testSessionLifecycleConnectedRestoredLinkClosedAndTapReset() throws {
