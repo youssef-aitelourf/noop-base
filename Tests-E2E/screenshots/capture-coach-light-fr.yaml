@@ -1,0 +1,6 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- runFlow: ../coach/_launch.yaml
+- runFlow: ../nutrition/connect.yml
+- runFlow: ../coach/open-coach.yaml
+- takeScreenshot: coach-light-fr

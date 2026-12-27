@@ -1,0 +1,9 @@
+appId: com.youssefaitelourf.essai.noop
+---
+- launchApp:
+    arguments:
+      "-noop.onboarded": "YES"
+      "-noop.acceptedTermsVersion": "2.0"
+      "-noop.lastSeenChangelogVersion": "12.0.0"
+      "-noop.account.asked": "YES"
+      "-noop.coachEnabled": "YES"

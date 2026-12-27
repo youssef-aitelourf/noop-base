@@ -255,6 +255,8 @@ final class AICoachEngine: ObservableObject {
     #if os(iOS)
     /// NoopCore-backed coach path (server + BYOK). Nil on macOS and until iOS wires nutrition.
     var noopCoachRuntime: NoopCoachRuntime?
+    /// Bumped when the Noop coach transcript / proposals change so `CoachView` refreshes.
+    @Published var noopCoachRevision: Int = 0
     #endif
 
     private static let providerKey = "ai.provider"
@@ -719,17 +721,23 @@ final class AICoachEngine: ObservableObject {
         droppedSummary = nil      // K13: reset the summary cache on clear
         droppedSummaryKey = []
         #if os(iOS)
-        noopCoachRuntime?.transcript = []
-        noopCoachRuntime?.pendingProposals = [:]
+        noopCoachRuntime?.clearLiveConversation()
         #endif
         Task { try? await repo.storeHandle()?.clearCoachMessages() }
     }
 
     #if os(iOS)
-    func appendNoopCoachTurn(user: String, assistantText: String) {
+    func syncNoopCoachDisplay(user: String, assistantText: String) {
         appendMessage(ChatMessage(role: .user, text: user))
         appendMessage(ChatMessage(role: .assistant, text: assistantText))
+        conversationDay = Self.localEpochDay()
         persistMessages()
+    }
+
+    func clearNoopCoachDisplay() {
+        messages = []
+        conversationDay = nil
+        Task { try? await repo.storeHandle()?.clearCoachMessages() }
     }
     #endif
 

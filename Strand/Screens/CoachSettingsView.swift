@@ -16,6 +16,9 @@ import StrandDesign
 struct CoachSettingsView: View {
     @EnvironmentObject var coach: AICoachEngine
     @Environment(\.dismiss) private var dismiss
+    #if os(iOS)
+    @Environment(\.noopNutrition) private var noopNutrition: NoopNutritionAppState?
+    #endif
 
     /// Morning-brief settings, read from `CoachBriefScheduler` on init exactly as `CoachView` did
     /// before the split. This screen can now be the first to render them.
@@ -48,6 +51,11 @@ struct CoachSettingsView: View {
                                .accessibilityLabel("Close coach settings")
                        }) {
             modelBar
+            #if os(iOS)
+            if let nutrition = noopNutrition {
+                NoopCoachProviderSettingsView(nutrition: nutrition)
+            }
+            #endif
             consentBar
             // v5: a SECOND opt-in, only meaningful once data access is on, folds a summary of the
             // new on-device signals (your strongest patterns + Lab Book) into the coach context.

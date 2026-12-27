@@ -6,9 +6,9 @@ Le but : NOOP 12 pour le corps et le bracelet, notre nutrition et notre coach, e
 | --- | --- | --- |
 | 0 | Essai de la base NOOP | Faite, sans l'essai sur iPhone |
 | 1 | Comptes sur invitation | Codée et testée, pas en ligne |
-| **2** | **Nutrition** | **Item 11 prêt pour revue** — Maestro 6/6 + comptes 4/4 ; captures nutrition simulateur ; point d'arrêt avant étape 3 |
-| — | **Arrêt : on fait le point avec Youssef** | Obligatoire |
-| 3 | Coach | À faire |
+| **2** | **Nutrition** | Terminée sur `feat/comptes` |
+| **3** | **Coach** | **Prêt pour revue** — UI + cartes Accepter/Modifier/Refuser, réglages serveur/BYOK, Maestro `coach.sh` 3/3, nutrition 6/6 ; captures `/opt/cursor/artifacts/noop-step3-screenshots/` ; **pas de merge / pas d'étape 4** |
+| — | **Arrêt : on fait le point avec Youssef** | Obligatoire avant étape 4 |
 | 4 | Synchronisation | À faire |
 | 5 | Bracelet | Dès qu'il arrive, même si 2 à 4 ne sont pas finies |
 | 6 | Design et accueil | À faire |

@@ -53,6 +53,9 @@ struct StrandiOSApp: App {
     @AppStorage(UnitPrefs.systemKey) private var unitSystemRaw = UnitSystem.metric.rawValue
 
     init() {
+        #if DEBUG
+        _ = E2EPrefsEarlyBoot.applied
+        #endif
         // #1008: pin the pre-change Overnight-only default for existing installs before
         // anything reads it. Idempotent; a no-op on fresh installs and after the first launch.
         PuffinExperiment.migrateContinuousHrvOvernightDefault()
@@ -506,6 +509,7 @@ private struct iOSRootView: View {
                     nutritionState: nutritionState
                 )
                 .environment(nutritionState)
+                .environment(\.noopNutrition, nutritionState)
             } else {
                 StrandPalette.surfaceBase.ignoresSafeArea()
             }

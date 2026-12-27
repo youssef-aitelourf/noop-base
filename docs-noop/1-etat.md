@@ -71,7 +71,18 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 3. Vérifier que le compte existant se connecte et que toutes ses données sont là.
 4. Fusionner `feat/comptes` dans `main` de `noop-base`.
 
-## Étape 2 : la nutrition, en cours sur `feat/nutrition`
+## Étape 3 : le coach, prêt pour revue (`cursor/feat-coach-m1-2782` → `feat/comptes`)
+
+- UI Noop Coach (fil, markdown/cartes, dictation, réglages **Coach du serveur** vs **clé personnelle** Keychain).
+- Cartes proposition **Accepter / Modifier / Refuser** (8 types) ; historique par compte + reset journalier.
+- Sur iPhone, **six onglets ne tiennent pas dans la barre** : le Coach est dans **Plus → Coach** (onglet dédié conservé quand la barre a la place).
+- Maestro `Tests-E2E/coach.sh` : **3/3** ; nutrition **6/6** ; comptes **3/4** (échec intermittent `1-inscription` à rejouer).
+- Unités : `NoopCore` **210** ; `NoopCloud` **6**.
+- Captures : `/opt/cursor/artifacts/noop-step3-screenshots/coach-*.png`.
+
+**Point d'arrêt** : pas d'étape 4 (sync), pas de merge, pas SideStore/VPS.
+
+## Étape 2 : la nutrition, sur `feat/comptes`
 
 - `Packages/NoopCore` réduit (nutrition, dépense, coach) + `NoopCloud` unifié ; écrans sous `StrandiOS/Nutrition/`.
 - Onglet Nutrition, cartes Repas / Macros sur Aujourd'hui, dépense branchée sur le dépôt NOOP (`RepositoryNutritionHost`).
@@ -98,8 +109,6 @@ Captures : [clair](croquis/comptes-resultat-clair.png), [sombre](croquis/comptes
 - Captures **Aujourd'hui** (cartes Repas/Macros) dans la même grille : l’onglet Nutrition est couvert ; Aujourd’hui demande un réglage Maestro (barre d’onglets réduite après scroll).
 - `StrandTests` macOS : `SleepCarriedStampTests` et `SkinTempAbsoluteDisplayTests` échouaient déjà sur `origin/feat/comptes` (fuseau UTC sur les clés `yyyy-MM-dd`) — corrigés sur cette branche (parse en zone locale, parité Kotlin).
 - iPhone réel, caméra / micro.
-
-**Point d'arrêt** : ne pas commencer l'étape 3 (coach), ne pas fusionner ni déployer tant que Youssef n'a pas validé.
 
 ## Les données en ligne
 

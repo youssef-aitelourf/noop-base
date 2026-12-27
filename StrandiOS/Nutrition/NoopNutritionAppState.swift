@@ -165,6 +165,12 @@ final class NoopNutritionAppState {
         Task { await NutritionHealthWriteController.shared.weightSaved(kilograms: (kilograms * 10).rounded() / 10, on: date) }
     }
 
+    func deleteWeight(on date: String) {
+        activity.deleteWeight(on: date)
+        touchActivity()
+        showStatus(String(localized: "Pesée supprimée"))
+    }
+
     func mergeSteps(_ steps: [String: Int], meters: [String: Double]) {
         activity.mergePhoneSteps(steps, meters: meters)
         touchActivity()

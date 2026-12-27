@@ -2,25 +2,36 @@
 import Foundation
 import NoopCore
 import NoopCloud
+import Observation
 import SwiftUI
 
 /// Bridges NOOP's Coach UI to the NoopCore coach engine (server coach + BYOK).
+@Observable
 @MainActor
 final class NoopCoachRuntime {
     static let usesOwnKeyDefaultsKey = "noop.coachUsesOwnKey"
 
     private let service = NoopCoachService()
     private weak var engine: AICoachEngine?
-    private let repo: Repository
-    private weak var nutrition: NoopNutritionAppState?
+    let repo: Repository
+    weak var nutrition: NoopNutritionAppState?
 
     private(set) var accountConversationKey: String?
     var transcript: [CoachMessage] = []
-    var pendingProposals: [String: [CoachProposal]] = [:]
+    var archived: [CoachMessage] = []
+    var expandedOlderDays: Set<String> = []
+
+    var applyingProposals: Set<String> = []
+    var proposalFailures: [String: String] = [:]
+    var attemptedDeletions: Set<String> = []
+    var uiRevision = 0
 
     var usesOwnApiKey: Bool {
         get { UserDefaults.standard.bool(forKey: Self.usesOwnKeyDefaultsKey) }
-        set { UserDefaults.standard.set(newValue, forKey: Self.usesOwnKeyDefaultsKey) }
+        set {
+            UserDefaults.standard.set(newValue, forKey: Self.usesOwnKeyDefaultsKey)
+            bumpUI()
+        }
     }
 
     var canUseServerCoach: Bool {
@@ -30,6 +41,10 @@ final class NoopCoachRuntime {
 
     var isActive: Bool { nutrition != nil }
 
+    var feed: CoachFeed {
+        CoachFeed(transcript, history: archived, now: Date(), timeZone: .current)
+    }
+
     init(repo: Repository, engine: AICoachEngine) {
         self.repo = repo
         self.engine = engine
@@ -38,7 +53,20 @@ final class NoopCoachRuntime {
 
     func attach(nutrition: NoopNutritionAppState) {
         self.nutrition = nutrition
-        accountConversationKey = currentAccountKey()
+        reloadForAccount()
+    }
+
+    func reloadForAccount() {
+        let key = currentAccountKey()
+        accountConversationKey = key
+        let file = CoachTranscriptPersistence.load(accountKey: key)
+        transcript = file.messages
+        archived = file.archived
+        expandedOlderDays = []
+        applyingProposals = []
+        proposalFailures = [:]
+        attemptedDeletions = []
+        bumpUI()
     }
 
     private func currentAccountKey() -> String? {
@@ -55,14 +83,31 @@ final class NoopCoachRuntime {
             for await _ in NotificationCenter.default.notifications(named: .noopAccountSessionChanged) {
                 let key = currentAccountKey()
                 if key != last {
+                    persistTranscript(accountKey: last)
                     last = key
-                    accountConversationKey = key
                     engine?.clearConversation()
-                    transcript = []
-                    pendingProposals = [:]
+                    reloadForAccount()
                 }
             }
         }
+    }
+
+    func clearLiveConversation() {
+        guard !transcript.isEmpty else { return }
+        archived.append(contentsOf: transcript)
+        transcript = []
+        persistTranscript()
+        engine?.clearNoopCoachDisplay()
+        bumpUI()
+    }
+
+    func loadOlderDay(_ date: String) {
+        guard let day = feed.olderDays.first(where: { $0.date == date }) else { return }
+        transcript = day.messages + transcript
+        archived.removeAll { msg in day.messages.contains { $0.id == msg.id } }
+        expandedOlderDays.insert(date)
+        persistTranscript()
+        bumpUI()
     }
 
     func send(_ userText: String) async {
@@ -144,9 +189,8 @@ final class NoopCoachRuntime {
 
         guard owner == accountConversationKey else { return }
 
-        if let proposals = reply.proposals, !proposals.isEmpty {
-            pendingProposals[reply.id] = proposals
-        }
+        transcript.append(CoachMessage(role: .user, content: trimmed))
+        transcript.append(reply)
 
         if reply.providerUsed == NoopCoachService.localProviderId,
            reply.content.contains("_Note :"),
@@ -157,9 +201,22 @@ final class NoopCoachRuntime {
             engine.keyRejected = false
         }
 
-        transcript.append(CoachMessage(role: .user, content: trimmed))
-        transcript.append(reply)
-        engine.appendNoopCoachTurn(user: trimmed, assistantText: reply.content)
+        persistTranscript()
+        engine.syncNoopCoachDisplay(user: trimmed, assistantText: reply.content)
+        bumpUI()
+    }
+
+    func persistTranscript(accountKey: String? = nil) {
+        let key = accountKey ?? accountConversationKey
+        CoachTranscriptPersistence.save(
+            CoachTranscriptPersistence.File(messages: transcript, archived: archived),
+            accountKey: key
+        )
+    }
+
+    func bumpUI() {
+        uiRevision &+= 1
+        engine?.noopCoachRevision = uiRevision
     }
 
     private func serverCoachRoute(instructions: String, turns: [CoachTurn]) async throws -> CoachServerReply {

@@ -144,6 +144,11 @@ final class RepositoryNutritionHost: NoopNutritionHost {
         persist()
     }
 
+    func deleteWeight(on date: String) {
+        weights.removeAll { $0.date == date }
+        persist()
+    }
+
     func saveSession(_ session: ManualSession) {
         sessions = (sessions.filter { $0.id != session.id } + [session]).sorted { $0.start < $1.start }
         persist()
