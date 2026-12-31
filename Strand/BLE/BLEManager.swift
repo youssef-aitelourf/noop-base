@@ -730,8 +730,8 @@ public final class BLEManager: NSObject, ObservableObject {
     /// actually advertises. (PR#195)
     private var scanFallbackWorkItem: DispatchWorkItem?
     static let scanFallbackDelaySeconds: TimeInterval = 8
-    /// #730 diagnostic. A direct `central.connect(p)` to a RESTORED peripheral never scans, so
-    /// `scanFallbackWorkItem` (which only fires while `central.isScanning`) does not cover it — and
+    /// #730 diagnostic. A direct `central?.connect(p)` to a RESTORED peripheral never scans, so
+    /// `scanFallbackWorkItem` (which only fires while `central?.isScanning`) does not cover it — and
     /// CoreBluetooth's connect has NO timeout, it pends indefinitely. A reporter's log showed exactly
     /// that: "reconnecting", then nothing, with `didFailToConnect` (which DOES log) never firing, so
     /// there was no way to tell pending from failed. Log once if the connect is still outstanding.
@@ -962,7 +962,7 @@ public final class BLEManager: NSObject, ObservableObject {
     }
 
     // MARK: CoreBluetooth
-    private var central: CBCentralManager!
+    private var central: CBCentralManager?
     private var peripheral: CBPeripheral?
     /// Multi-WHOOP: when non-nil, the scan/discover path connects ONLY to the peripheral whose
     /// `identifier == preferredPeripheralUUID` and ignores every other discovered WHOOP. When nil
@@ -1114,7 +1114,7 @@ public final class BLEManager: NSObject, ObservableObject {
     // The old reconnect armed a `DispatchQueue.main.asyncAfter` backoff, which does not fire in a suspended
     // app AND — the real damage — left NOTHING outstanding with CoreBluetooth after a failed connect, so iOS
     // had no reason to ever wake the app. Overnight that meant the strap stayed unreachable for hours
-    // (measured 10h46m on a 5/MG). The reconnect hands off to a STANDING `central.connect`, which has no
+    // (measured 10h46m on a 5/MG). The reconnect hands off to a STANDING `central?.connect`, which has no
     // timeout, stays outstanding, and lets iOS wake the app when the strap re-advertises — from suspension.
     //
     // #1413 follow-up: it hands off on the FIRST drop, not the third. Gating the handoff behind three
@@ -1179,7 +1179,7 @@ public final class BLEManager: NSObject, ObservableObject {
         }
     }
 
-    /// Hand the reconnect to CoreBluetooth: `central.connect` has NO timeout, so it stays outstanding and iOS
+    /// Hand the reconnect to CoreBluetooth: `central?.connect` has NO timeout, so it stays outstanding and iOS
     /// wakes the app when the strap advertises again, including while SUSPENDED — the whole point. Same call
     /// `connectFromSystem`'s targeted path already makes: no new outbound command, nothing written to the
     /// strap, so the BLE safety contract is unaffected. Twin of `OuraLiveSource.issueStandingConnect`.
@@ -1189,14 +1189,14 @@ public final class BLEManager: NSObject, ObservableObject {
         // #1539: the bond-loop pause suppresses this by default, but the paused paths deliberately opt in —
         // a parked, timeout-free connect is what lets that pause end without the user.
         guard whilePausedForBondLoop || !autoReconnectPausedForBondLoop else { return }
-        guard central.state == .poweredOn else {
-            log("Standing reconnect deferred — Bluetooth not powered on (state=\(central.state.rawValue))")
+        guard central?.state == .poweredOn else {
+            log("Standing reconnect deferred — Bluetooth not powered on (state=\(central?.state.rawValue))")
             return
         }
         // Resolve the target: the held peripheral if it's the pinned strap, else retrieve the pinned UUID.
         let target: CBPeripheral? = {
             if let p = peripheral, isPreferredPeripheral(p) { return p }
-            if let id = preferredPeripheralUUID { return central.retrievePeripherals(withIdentifiers: [id]).first }
+            if let id = preferredPeripheralUUID { return central?.retrievePeripherals(withIdentifiers: [id]).first }
             return peripheral
         }()
         guard let p = target else {
@@ -1217,7 +1217,7 @@ public final class BLEManager: NSObject, ObservableObject {
         standingConnectAt = Date()
         log("Leaving a STANDING connect outstanding for \(p.identifier) — CoreBluetooth will reconnect "
             + "whenever the strap is reachable, including while the app is suspended (#1413)")
-        central.connect(p, options: nil)
+        central?.connect(p, options: nil)
     }
 
     /// Multi-WHOOP stale-pin recovery (#52). The identifier of the last peripheral that reached a GENUINE
@@ -1435,7 +1435,11 @@ public final class BLEManager: NSObject, ObservableObject {
         // whole change removes. `seedLastSyncFromActiveStrap` fills it from the ACTIVE strap once the
         // registry exists (bootstrapStore); a blank moment is honest, another strap's timestamp is not.
         // Restore identifier + background-capable central (foundation for M3 state restoration).
-        #if os(iOS)
+        #if VIGIE_READ_ONLY
+        // Vigie Mac reads Socle only. Creating CBCentralManager would ask for Bluetooth.
+        central = nil
+        Task { @MainActor in await bootstrapStore() }
+        #elseif os(iOS)
         // iOS background state preservation/restoration: the restore identifier is what makes
         // CoreBluetooth relaunch the app into the background and deliver willRestoreState after
         // a suspend-then-jettison. Without it, willRestoreState is never called.
@@ -1658,7 +1662,10 @@ public final class BLEManager: NSObject, ObservableObject {
         // registry exists (bootstrapStore); a blank moment is honest, another strap's timestamp is not.
         // Restore identifier + background-capable central (mirrors the production initializer
         // so a restored manager matches by identifier; only exercised by tests/previews).
-        #if os(iOS)
+        #if VIGIE_READ_ONLY
+        central = nil
+        Task { @MainActor in await bootstrapStore() }
+        #elseif os(iOS)
         central = CBCentralManager(delegate: self, queue: .main,
                                    options: [CBCentralManagerOptionRestoreIdentifierKey: BLEManager.restoreID])
         #else
@@ -1746,8 +1753,8 @@ public final class BLEManager: NSObject, ObservableObject {
         // the GET_CLOCK correlation flow untouched. Re-applied after bootstrapStore builds the
         // collector so whichever runs last wins.
         configureCollectorFamily()
-        guard central.state == .poweredOn else {
-            log("Bluetooth not powered on (state=\(central.state.rawValue)); cannot scan yet")
+        guard central?.state == .poweredOn else {
+            log("Bluetooth not powered on (state=\(central?.state.rawValue)); cannot scan yet")
             return
         }
         // Reuse the already-held peripheral ONLY if it's the strap we're pinned to. Without this guard a
@@ -1785,12 +1792,12 @@ public final class BLEManager: NSObject, ObservableObject {
         // before it could only see one family and left that link alone. That is what the loop already says
         // it does ("not the selected strap"), and it only runs when a pin exists, so the default nil-pin
         // install is untouched. Naming it because it is a wire-visible widening, not a no-op.
-        let existing = central.retrieveConnectedPeripherals(
-            withServices: [model.scanService, model.fallbackScanModel.scanService])
+        let existing = central?.retrieveConnectedPeripherals(
+            withServices: [model.scanService, model.fallbackScanModel.scanService]) ?? []
         if preferredPeripheralUUID != nil {
             for other in existing where !isPreferredPeripheral(other) {
                 log("Dropping non-active WHOOP connection \(other.identifier) — not the selected strap")
-                central.cancelPeripheralConnection(other)
+                central?.cancelPeripheralConnection(other)
             }
         }
         if let p = existing.first(where: { isPreferredPeripheral($0) }) {
@@ -1805,17 +1812,17 @@ public final class BLEManager: NSObject, ObservableObject {
             // for an already-system-connected peripheral, which runs the normal discover, bond and notify
             // flow and only flips state.connected once OUR link is actually up, so we never falsely report
             // "connected" either.
-            central.connect(p, options: nil)
+            central?.connect(p, options: nil)
             return
         }
         // Pinned to a specific strap that isn't already open → connect it DIRECTLY by identifier. A scan
         // would let any in-range WHOOP satisfy the connect and could land on the wrong one; the targeted
         // retrieve can only ever return the strap we asked for.
         if let preferred = preferredPeripheralUUID,
-           let p = central.retrievePeripherals(withIdentifiers: [preferred]).first {
+           let p = central?.retrievePeripherals(withIdentifiers: [preferred]).first {
             log("Connecting to selected strap \(preferred) — targeted")
             preparePeripheral(p)
-            central.connect(p, options: nil)
+            central?.connect(p, options: nil)
             return
         }
         #if os(iOS)
@@ -1827,10 +1834,10 @@ public final class BLEManager: NSObject, ObservableObject {
         // unchanged, so a scan still finds a strap the user has switched to.
         if UIApplication.shared.applicationState != .active,
            let last = Self.lastConnectedPeripheralUUID,
-           let p = central.retrievePeripherals(withIdentifiers: [last]).first {
+           let p = central?.retrievePeripherals(withIdentifiers: [last]).first {
             log("Connecting to last strap \(last) — targeted (app not on screen; a background scan would not find it)")
             preparePeripheral(p)
-            central.connect(p, options: nil)
+            central?.connect(p, options: nil)
             return
         }
         #endif
@@ -1862,9 +1869,9 @@ public final class BLEManager: NSObject, ObservableObject {
         rawBridge.endSession(reason: "manual-disconnect", peripheral: peripheral)
         #endif
         if let p = peripheral {
-            central.cancelPeripheralConnection(p)   // cancels a live OR a pending (standing) connect
+            central?.cancelPeripheralConnection(p)   // cancels a live OR a pending (standing) connect
         }
-        central.stopScan()
+        central?.stopScan()
     }
 
     /// #78: fully RELEASE a strap when the user removes it from the Devices screen. Archiving the registry
@@ -1896,7 +1903,7 @@ public final class BLEManager: NSObject, ObservableObject {
             #if canImport(NoopRaw)
             rawBridge.endSession(reason: "device-forgotten", peripheral: p)
             #endif
-            central.cancelPeripheralConnection(p)
+            central?.cancelPeripheralConnection(p)
             peripheral = nil
             resetCharacteristics()
             state.connected = false
@@ -1916,7 +1923,7 @@ public final class BLEManager: NSObject, ObservableObject {
         bondGiveUp.reset()
         autoReconnectPausedForBondLoop = false
         bondLoopPausedAt = nil
-        central.stopScan()
+        central?.stopScan()
         log("Device removed — released the strap: stopped auto-reconnect, dropped the link, cleared targeting. Put it in pairing mode (blue LEDs) to re-pair if you want it back. (#78)")
     }
 
@@ -1975,7 +1982,7 @@ public final class BLEManager: NSObject, ObservableObject {
     /// at midnight stayed unclaimed until someone opened the app — six hours in the report, and unbounded
     /// in principle, which becomes real data loss once the gap outlives the strap's own buffer.
     ///
-    /// A standing connect is the right escape because it is NOT hammering: `central.connect` has no
+    /// A standing connect is the right escape because it is NOT hammering: `central?.connect` has no
     /// timeout, so it is one request the OS parks until the strap is reachable, with nothing written to the
     /// strap and no wakeups in between. The floor still applies to REFRESHES, so a strap that is reachable
     /// and keeps refusing the bond cannot spin connect → refuse → pause → connect; it gets one attempt per
@@ -2169,7 +2176,7 @@ public final class BLEManager: NSObject, ObservableObject {
     /// The one gate every WHOOP scan/connect entry point passes through (#1881).
     ///
     /// Deliberately at the CONNECT sites rather than only at `connectCore`: there are five
-    /// `central.connect` sites, and `connectCore` owns two. The rest are reached from `poweredOn` and
+    /// `central?.connect` sites, and `connectCore` owns two. The rest are reached from `poweredOn` and
     /// `willRestoreState` (via `connectRestored`), from `didDiscover`, and from the standing connect —
     /// which involves no scan at all and is honoured while the app is suspended, so no scan-side guard
     /// can cover it.
@@ -2233,16 +2240,16 @@ public final class BLEManager: NSObject, ObservableObject {
     /// The wizard MUST call `stopWhoopScan()` before any normal connect resumes — this mode owns the
     /// central while active. No-op-to-the-connect-path: it never touches `peripheral`/bond state.
     public func scanForWhoops() {
-        guard central.state == .poweredOn else {
-            log("Add-a-WHOOP scan: Bluetooth not powered on (state=\(central.state.rawValue))")
+        guard central?.state == .poweredOn else {
+            log("Add-a-WHOOP scan: Bluetooth not powered on (state=\(central?.state.rawValue))")
             return
         }
         cancelScanFallback()            // no family-rotation timer should fire during a present-scan
         isPresentingScan = true
         discoveredWhoops = []           // fresh list each time the wizard opens the scan
-        central.stopScan()
+        central?.stopScan()
         // Allow duplicates so the wizard's RSSI/signal readout updates as straps move.
-        central.scanForPeripherals(
+        central?.scanForPeripherals(
             withServices: [selectedModel.scanService],
             options: [CBCentralManagerScanOptionAllowDuplicatesKey: true]
         )
@@ -2254,7 +2261,7 @@ public final class BLEManager: NSObject, ObservableObject {
     public func stopWhoopScan() {
         guard isPresentingScan else { return }
         isPresentingScan = false
-        central.stopScan()
+        central?.stopScan()
         log("Add-a-WHOOP scan: stopped")
     }
 
@@ -4861,7 +4868,7 @@ public final class BLEManager: NSObject, ObservableObject {
             selectedModel.deviceFamily == .whoop5 ? 600 : 120
         if Date().timeIntervalSince(lastDataAt) > bounceFuse {
             log("No data for >\(Int(bounceFuse))s — bouncing link to resume streaming")
-            if let p = peripheral { central.cancelPeripheralConnection(p) }
+            if let p = peripheral { central?.cancelPeripheralConnection(p) }
             return
         }
         // #2332: re-read link RSSI on a ~60 s throttle, for BOTH families and BOTH bond states. It sits
@@ -5150,18 +5157,18 @@ public final class BLEManager: NSObject, ObservableObject {
         router.family = model.deviceFamily
         router.deviceId = deviceId   // #1706: attribute this connection's alarm readback
         configureCollectorFamily()
-        central.stopScan()
+        central?.stopScan()
         log("Scanning for \(model.displayName)…")
         let diagnosticServices = [model.scanService] + WhoopGattServiceFamily.unsupportedServiceUUIDStrings
             .map { CBUUID(string: $0) }
-        central.scanForPeripherals(
+        central?.scanForPeripherals(
             withServices: diagnosticServices,
             options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
         )
         guard allowFallback else { return }
         let fallback = model.fallbackScanModel
         let work = DispatchWorkItem { [weak self] in
-            guard let self, self.central.isScanning, !self.state.connected else { return }
+            guard let self, self.central?.isScanning == true, !self.state.connected else { return }
             self.log("No \(model.displayName) found yet — trying \(fallback.displayName)")
             self.startScan(for: fallback, allowFallback: true)
         }
@@ -5190,7 +5197,7 @@ public final class BLEManager: NSObject, ObservableObject {
     private func connectRestored(_ p: CBPeripheral, reason: String) {
         guard whoopConnectAllowed("restored/\(reason)") else { return }
         log("Connecting to restored peripheral (\(reason)) — peripheral state=\(peripheralStateName(p.state))")
-        central.connect(p, options: nil)
+        central?.connect(p, options: nil)
         pendingConnectProbe?.cancel()
         let probe = DispatchWorkItem { [weak self] in
             guard let self, !self.state.connected, self.peripheral?.state != .connected else { return }

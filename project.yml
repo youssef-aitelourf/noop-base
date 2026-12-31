@@ -1,7 +1,7 @@
 name: Strand
 options:
   deploymentTarget:
-    macOS: "13.0"
+    macOS: "14.0"
   createIntermediateGroups: true
   groupSortPosition: top
   # Base/development language. The in-source UI strings are authored in English (US);
@@ -83,7 +83,7 @@ targets:
   Strand:
     type: application
     platform: macOS
-    deploymentTarget: "13.0"
+    deploymentTarget: "14.0"
     sources:
       - path: Strand
         excludes:
@@ -105,13 +105,13 @@ targets:
     info:
       path: Strand/Resources/Info.plist
       properties:
-        CFBundleName: NOOP
-        CFBundleDisplayName: NOOP
+        CFBundleName: Vigie
+        CFBundleDisplayName: Vigie
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "198"
         LSMinimumSystemVersion: "13.0"
         LSApplicationCategoryType: public.app-category.healthcare-fitness
-        NSBluetoothAlwaysUsageDescription: "NOOP connects directly to your WHOOP strap over Bluetooth to read heart rate, R-R intervals, battery, and sensor data locally on your Mac. Nothing leaves your device."
+        NSBluetoothAlwaysUsageDescription: "Vigie does not use Bluetooth. Strap data is read from your own server."
         NSLocationWhenInUseUsageDescription: "NOOP records your route during an outdoor workout to show distance, pace, and a map. The route stays on your device. Nothing leaves it."
         # The AI Coach's "Custom (OpenAI-compatible)" provider talks to a LOCAL LLM server over plain
         # HTTP on loopback (Ollama / LM Studio / llama.cpp at http://localhost:…). ATS blocks cleartext
@@ -132,7 +132,6 @@ targets:
       path: Strand/Resources/Strand.entitlements
       properties:
         com.apple.security.app-sandbox: true
-        com.apple.security.device.bluetooth: true
         com.apple.security.files.user-selected.read-write: true
         # Outbound client access — used ONLY by the opt-in, consent-gated, BYOK AI Coach.
         # The ad-hoc distributed build applies NO entitlements (unsigned build + ad-hoc
@@ -142,7 +141,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).noop.staging
-        PRODUCT_NAME: "NOOP Staging"
+        PRODUCT_NAME: "Vigie"
         # Pin the Swift module name so `@testable import Strand` resolves even though PRODUCT_NAME is
         # NOOP — the test target and shared sources refer to the app module as `Strand`.
         PRODUCT_MODULE_NAME: Strand
@@ -152,6 +151,7 @@ targets:
         # distributed (ad-hoc) build. The app uses no JIT / unsigned-exec memory, so it's safe.
         ENABLE_HARDENED_RUNTIME: YES
         COMBINE_HIDPI_IMAGES: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) VIGIE_READ_ONLY"
     dependencies:
       - package: WhoopProtocol
       - package: WhoopStore
@@ -162,10 +162,11 @@ targets:
       - package: ZIPFoundation
       - package: OuraProtocol
       - package: PolarProtocol
+      - package: NoopRaw
   StrandTests:
     type: bundle.unit-test
     platform: macOS
-    deploymentTarget: "13.0"
+    deploymentTarget: "14.0"
     sources:
       - StrandTests
       # Compile the exact cross-target snapshot source into the test bundle so the AltStore App Group
@@ -198,7 +199,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_PREFIX).strandtests
         # Host the unit tests in the app so `@testable import Strand` links against the real app module.
         # NOTE: must track the app target's PRODUCT_NAME ("NOOP Staging" since the staging rename).
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/NOOP Staging.app/Contents/MacOS/NOOP Staging"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Vigie.app/Contents/MacOS/Vigie"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
   # ---------------------------------------------------------------------------

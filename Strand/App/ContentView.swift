@@ -4,7 +4,12 @@ import StrandDesign
 /// Root — the sidebar shell, with the first-run onboarding/pairing wizard overlaid until complete,
 /// and a "What's New" changelog sheet shown automatically after an update.
 struct ContentView: View {
+    #if VIGIE_READ_ONLY
+    @ObservedObject private var vigiePull = VigieServerPull.shared
+    @AppStorage("noop.onboarded") private var onboarded = true
+    #else
     @AppStorage("noop.onboarded") private var onboarded = false
+    #endif
     @AppStorage("noop.lastSeenChangelogVersion") private var lastSeenChangelog = ""
     @AppStorage("noop.acceptedTermsVersion") private var acceptedTerms = ""
     /// Local timestamp of the last terms acceptance — the on-device consent record (version + when).
@@ -12,6 +17,20 @@ struct ContentView: View {
     @State private var showWhatsNew = false
 
     var body: some View {
+        #if VIGIE_READ_ONLY
+        Group {
+            if vigiePull.isConnected && vigiePull.readyForMain {
+                RootView()
+                    .alert(String(localized: "Restart needed"), isPresented: $vigiePull.needsRelaunch) {
+                        Button(String(localized: "OK"), role: .cancel) {}
+                    } message: {
+                        Text("Your data has been restored. Quit and reopen Vigie for it to take effect.")
+                    }
+            } else {
+                VigieConnectView()
+            }
+        }
+        #else
         ZStack {
             RootView()
             if !onboarded {
@@ -64,6 +83,7 @@ struct ContentView: View {
             }
         }
         .onChangeCompat(of: acceptedTerms) { _ in showWhatsNewIfDue() }
+        #endif
     }
 
     private func showWhatsNewIfDue() {

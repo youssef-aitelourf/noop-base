@@ -59,6 +59,31 @@ public struct RawServerSummary: Codable, Equatable, Sendable {
     }
 }
 
+/// One row from `GET /v1/raw`.
+public struct RawServerFile: Codable, Equatable, Sendable {
+    public let seq: Int
+    public let sha256: String
+    public let lane: String
+    public let startedMs: Int64
+    public let endedMs: Int64
+    public let records: Int
+    public let size: Int
+    public let receivedAt: Date
+}
+
+/// Read-only payload of `GET /v1/backup/steps`.
+public struct RawStepsBackup: Equatable, Sendable {
+    public let updatedAt: Date?
+    public let stepsByDay: [String: Int]
+    public let metersByDay: [String: Double]
+
+    public init(updatedAt: Date?, stepsByDay: [String: Int], metersByDay: [String: Double]) {
+        self.updatedAt = updatedAt
+        self.stepsByDay = stepsByDay
+        self.metersByDay = metersByDay
+    }
+}
+
 /// Calls to the owner's Noop server for raw files only.
 ///
 /// Replaces the nutrition account client for the raw copy: exactly three calls — login, raw upload
@@ -142,6 +167,52 @@ public struct RawServerClient: Sendable {
         let answer = try await data("GET", ["raw", "summary"], query: [:], body: nil, timeout: 15)
         do {
             return try Self.decoder.decode([RawServerSummary].self, from: answer)
+        } catch {
+            throw RawServerError.unexpectedAnswer
+        }
+    }
+
+    /// `GET /v1/raw`: one page of files, oldest first. `after` is the last `seq` already seen.
+    public func listRaw(after: Int = 0, limit: Int = 500, lane: String? = nil) async throws -> [RawServerFile] {
+        var query = ["after": String(after), "limit": String(limit)]
+        if let lane { query["lane"] = lane }
+        let answer = try await data("GET", ["raw"], query: query, body: nil, timeout: 30)
+        do {
+            return try Self.decoder.decode([RawServerFile].self, from: answer)
+        } catch {
+            throw RawServerError.unexpectedAnswer
+        }
+    }
+
+    /// `GET /v1/raw/{sha256}`: the stored `.nraw` bytes.
+    public func downloadRaw(sha256: String) async throws -> Data {
+        try await data("GET", ["raw", sha256], query: [:], body: nil, timeout: 120)
+    }
+
+    /// `GET /v1/backup/steps`: read-only daily step totals saved by the iPhone app.
+    /// Returns nil if the server has no steps backup yet (`404`).
+    public func fetchStepsBackup() async throws -> RawStepsBackup? {
+        struct Envelope: Decodable {
+            struct Payload: Decodable {
+                let steps: [String: Int]?
+                let meters: [String: Double]?
+            }
+            let updatedAt: Date?
+            let data: Payload?
+        }
+        let body: Data
+        do {
+            body = try await data("GET", ["backup", "steps"], query: [:], body: nil, timeout: 30)
+        } catch RawServerError.refused(status: 404, message: _) {
+            return nil
+        }
+        do {
+            let env = try Self.decoder.decode(Envelope.self, from: body)
+            return RawStepsBackup(
+                updatedAt: env.updatedAt,
+                stepsByDay: env.data?.steps ?? [:],
+                metersByDay: env.data?.meters ?? [:]
+            )
         } catch {
             throw RawServerError.unexpectedAnswer
         }

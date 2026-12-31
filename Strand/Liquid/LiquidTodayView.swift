@@ -369,7 +369,10 @@ struct LiquidTodayView: View {
                         case .hero:
                             heroCard
                             if chargeLegacyRRGap { ChargeLegacyRRGapNote() }
-                        case .liveSession: if liveSessionsBeta { liveSessionStartRow }
+                        case .liveSession:
+                            #if !VIGIE_READ_ONLY
+                            if liveSessionsBeta { liveSessionStartRow }
+                            #endif
                         case .synthesis: synthesisSection
                         case .keyMetrics: keyMetricsSection
                         case .workouts: lastWorkoutsSection

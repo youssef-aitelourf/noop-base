@@ -23,6 +23,7 @@ enum NavItem: String, CaseIterable, Identifiable, Hashable {
     case xiaomi = "Mi Band"
     case dataSources = "Data Sources"
     case backupSync = "Backup & Sync"
+    case myServer = "My server"
     case fusedRecord = "Your Data, Fused"
     case devices = "Devices"
     case noopLimitations = "NOOP Limitations"
@@ -60,6 +61,7 @@ enum NavItem: String, CaseIterable, Identifiable, Hashable {
         case .xiaomi: return "Mi Band"
         case .dataSources: return "Data Sources"
         case .backupSync: return "Backup & Sync"
+        case .myServer: return "My server"
         case .fusedRecord: return "Your Data, Fused"
         case .devices: return "Devices"
         case .noopLimitations: return "NOOP Limitations"
@@ -104,6 +106,7 @@ enum NavItem: String, CaseIterable, Identifiable, Hashable {
         case .xiaomi: return String(localized: "Mi Band")
         case .dataSources: return String(localized: "Data Sources")
         case .backupSync: return String(localized: "Backup & Sync")
+        case .myServer: return String(localized: "My server")
         case .fusedRecord: return String(localized: "Your Data, Fused")
         case .devices: return String(localized: "Devices")
         case .noopLimitations: return String(localized: "NOOP Limitations")
@@ -140,6 +143,7 @@ enum NavItem: String, CaseIterable, Identifiable, Hashable {
         case .xiaomi: return "figure.walk.motion"
         case .dataSources: return "square.and.arrow.down.fill"
         case .backupSync: return "externaldrive.fill.badge.icloud"
+        case .myServer: return "externaldrive.badge.icloud"
         case .fusedRecord: return "square.stack.3d.up.fill"
         case .devices: return "badge.plus.radiowaves.right"
         case .noopLimitations: return "list.bullet.rectangle"
@@ -181,7 +185,7 @@ struct NavGroup: Identifiable {
             .labBook, .rhythm, .trends,
         ]),
         NavGroup(title: "Data & App", id: "data_app", items: [
-            .devices, .noopLimitations, .dataSources, .appleHealth, .xiaomi, .backupSync, .fusedRecord,
+            .devices, .noopLimitations, .dataSources, .appleHealth, .xiaomi, .backupSync, .myServer, .fusedRecord,
             .notifications, .automation, .smartAlarm, .powerSaving, .settings, .testCentre,
         ]),
     ]
@@ -193,6 +197,13 @@ struct NavGroup: Identifiable {
 }
 
 struct RootView: View {
+    #if VIGIE_READ_ONLY
+    /// Render-time filter only — `NavGroup.all` stays complete for MoreListParityTests.
+    private static let vigieSidebarItems: Set<NavItem> = [
+        .today, .sleep, .workouts, .trends, .health, .myServer, .settings,
+    ]
+    @ObservedObject private var vigiePull = VigieServerPull.shared
+    #endif
     // Observe only Repository (changes on data refresh, not the ~1 Hz HR/frame stream). The live
     // status pill is isolated into SidebarStatus so HR/frame ticks don't re-render the whole
     // NavigationSplitView shell + sidebar list.
@@ -276,7 +287,12 @@ struct RootView: View {
                 .searchable(text: $searchQuery, placement: .sidebar, prompt: "Search")
 
                 Divider().overlay(StrandPalette.hairline)
+                #if VIGIE_READ_ONLY
+                VigieSidebarStatus(pull: vigiePull)
+                    .padding(.horizontal, 14).padding(.vertical, 12)
+                #else
                 SidebarStatus().padding(.horizontal, 14).padding(.vertical, 12)
+                #endif
             }
             // One continuous flat WHOOP-grey surface behind the brand header, the list rows, and the
             // status pill, no black-vs-vibrancy seam (Design Reset, 2026-06-23).
@@ -303,6 +319,7 @@ struct RootView: View {
         }
         .task {
             await repo.refresh()
+            #if !VIGIE_READ_ONLY
             // Backup & Sync: on-launch catch-up. Gated on the auto toggle being ON (default OFF). A
             // whole-DB ZIP can be 100MB+, so it must never block startup: fire it in a DETACHED,
             // utility-priority task AFTER the launch-critical refresh, fully off the main actor (the
@@ -312,6 +329,9 @@ struct RootView: View {
             Task.detached(priority: .utility) {
                 await FolderBackup.catchUpIfDue(checkpoint: { await backupRepo.checkpointForBackup() })
             }
+            #else
+            if vigiePull.isConnected { try? await vigiePull.refreshSummary() }
+            #endif
         }
         // Honour a cross-screen request to open a top-level destination (e.g. Live's "Manage devices"),
         // then clear it so the same tap can fire again later. Devices maps to the `.devices` sidebar item.
@@ -390,7 +410,10 @@ struct RootView: View {
         // filtering the source would trade a hidden row for a failing invariant. Hiding it here keeps the
         // catalogue honest and still leaves the destination routable, which matters because a saved
         // `selection` or a deep link can still name `.coach` after the switch goes off.
-        let items = coachEnabled ? group.items : group.items.filter { $0 != .coach }
+        var items = coachEnabled ? group.items : group.items.filter { $0 != .coach }
+        #if VIGIE_READ_ONLY
+        items = items.filter { Self.vigieSidebarItems.contains($0) }
+        #endif
         let query = trimmedQuery
         guard !query.isEmpty else { return items }
         return items.filter { $0.localizedTitle.localizedStandardContains(query) }
@@ -413,15 +436,26 @@ struct RootView: View {
         )
     }
 
+    private var brandTitle: String {
+        #if VIGIE_READ_ONLY
+        return "Vigie"
+        #else
+        return "NOOP"
+        #endif
+    }
+
     private var brand: some View {
-        HStack(spacing: 8) {
-            // In-app logo: the open recovery-ring mark so the wordmark reads as a true lockup
-            // (README logo system — mark + "NOOP"). Flat gold gradient, low glow per the v3 restraint.
-            BrandMark(size: 22)
-            Text("NOOP")
-                .font(StrandFont.rounded(20, weight: .bold))
-                .foregroundStyle(StrandPalette.textPrimary)
-            Spacer()
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                BrandMark(size: 22)
+                Text(brandTitle)
+                    .font(StrandFont.rounded(20, weight: .bold))
+                    .foregroundStyle(StrandPalette.textPrimary)
+                Spacer()
+            }
+            #if VIGIE_READ_ONLY
+            vigieBackupHeader
+            #endif
         }
         // Top padding clears the traffic-light controls (the window hides its title bar, so they sit
         // over the sidebar's top edge); the lockup sits just below them.
@@ -429,6 +463,31 @@ struct RootView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(StrandPalette.surfaceBase)
     }
+
+    #if VIGIE_READ_ONLY
+    private var vigieBackupHeader: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(String(localized: "Last backup"))
+                    .font(StrandFont.rounded(10, weight: .semibold))
+                    .foregroundStyle(StrandPalette.textTertiary)
+                    .textCase(.uppercase)
+                Text(vigiePull.displayedLastBackupDate.map {
+                    $0.formatted(date: .abbreviated, time: .shortened)
+                } ?? String(localized: "absent"))
+                    .font(StrandFont.rounded(12, weight: .medium))
+                    .foregroundStyle(StrandPalette.textPrimary)
+            }
+            Spacer()
+            Button(vigiePull.busy ? String(localized: "Working…") : String(localized: "Refresh")) {
+                Task { await vigiePull.pull() }
+            }
+            .disabled(vigiePull.busy)
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+        }
+    }
+    #endif
 
     @ViewBuilder private var detail: some View {
         switch selection ?? .today {
@@ -453,6 +512,7 @@ struct RootView: View {
         case .xiaomi: XiaomiBandView()
         case .dataSources: DataSourcesView()
         case .backupSync: BackupSyncView()
+        case .myServer: VigieServerView()
         case .fusedRecord: FusedRecordHost()
         case .devices: DevicesView()
         case .noopLimitations: NoopLimitationsView()
@@ -582,3 +642,37 @@ private struct SidebarStatus: View {
         live.connectionStatusLabel
     }
 }
+
+#if VIGIE_READ_ONLY
+/// Server / backup line — replaces the strap Bluetooth pill in Vigie.
+private struct VigieSidebarStatus: View {
+    @ObservedObject var pull: VigieServerPull
+
+    var body: some View {
+        HStack(spacing: 9) {
+            Circle()
+                .fill(pull.isConnected ? StrandPalette.statusPositive : StrandPalette.statusCritical)
+                .frame(width: 9, height: 9)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(pull.isConnected ? String(localized: "Server connected") : String(localized: "Not signed in"))
+                    .font(StrandFont.rounded(12, weight: .medium))
+                    .foregroundStyle(StrandPalette.textPrimary)
+                Text(backupSubtitle)
+                    .font(StrandFont.rounded(11))
+                    .foregroundStyle(StrandPalette.textTertiary)
+                    .lineLimit(2)
+            }
+            Spacer()
+        }
+        .padding(10)
+        .background(NoopPanelSurface(cornerRadius: 10))
+    }
+
+    private var backupSubtitle: String {
+        if let date = pull.displayedLastBackupDate {
+            return String(localized: "Backup \(date.formatted(date: .abbreviated, time: .shortened))")
+        }
+        return String(localized: "Backup absent")
+    }
+}
+#endif

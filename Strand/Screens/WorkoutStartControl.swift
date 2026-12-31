@@ -21,6 +21,9 @@ struct WorkoutStartControl: View {
     @State private var showStartSport = false
 
     var body: some View {
+        #if VIGIE_READ_ONLY
+        EmptyView()
+        #else
         Group {
             if showsActiveIndicator, let active = ActiveWorkoutIndicatorModel.make(from: model.activeWorkout) {
                 ActiveWorkoutIndicatorCard(model: active) {
@@ -56,5 +59,6 @@ struct WorkoutStartControl: View {
                 showLiveWorkout = true
             }
         }
+        #endif
     }
 }

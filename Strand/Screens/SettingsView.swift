@@ -264,7 +264,9 @@ struct SettingsView: View {
                 profileCard.staggeredAppear(index: 0)
                 unitsCard.staggeredAppear(index: 1)
                 appearanceCard.staggeredAppear(index: 2)
+                #if !VIGIE_READ_ONLY
                 strapCard.staggeredAppear(index: 3)
+                #endif
                 #if os(iOS)
                 liveNotificationsCard.staggeredAppear(index: 3)
                 #endif

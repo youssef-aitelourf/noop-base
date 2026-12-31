@@ -77,13 +77,17 @@ struct StrandApp: App {
                 // Single-param form (not the two-param `{ _, phase in }`) — that overload needs macOS 14,
                 // this target is macOS 13.
                 .onChange(of: scenePhase) { phase in
+                    #if !VIGIE_READ_ONLY
                     if phase == .active { model.ble.requestSync(.foreground) }
+                    #endif
                 }
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1180, height: 820)
 
         // Menu-bar extra: glanceable live HR + a compact popover.
+        // Vigie has no strap link, so the live menu is omitted.
+        #if !VIGIE_READ_ONLY
         MenuBarExtra {
             MenuBarContent()
                 .environmentObject(model)
@@ -98,5 +102,6 @@ struct StrandApp: App {
                 .environment(\.locale, AppLanguage.activeLocale)
         }
         .menuBarExtraStyle(.window)
+        #endif
     }
 }

@@ -178,6 +178,9 @@ struct ActiveWorkoutIndicatorSection: View {
     @EnvironmentObject var router: NavRouter
 
     var body: some View {
+        #if VIGIE_READ_ONLY
+        EmptyView()
+        #else
         if showStart {
             // Keep this host mounted when a workout starts so its picker and live view survive the update.
             WorkoutStartControl(showsActiveIndicator: true)
@@ -188,6 +191,7 @@ struct ActiveWorkoutIndicatorSection: View {
             }
             .transition(.opacity)
         }
+        #endif
     }
 }
 
@@ -1943,7 +1947,9 @@ struct TodayView: View {
         case .hero:
             classicHeroSection
         case .liveSession:
+            #if !VIGIE_READ_ONLY
             if liveSessionsBeta { liveSessionStartSection }
+            #endif
         case .synthesis:
             synthesisSection
         case .keyMetrics:

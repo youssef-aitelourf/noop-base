@@ -25,7 +25,13 @@ struct HealthView: View {
 
     var body: some View {
         ScreenScaffold(title: "Health Monitor",
-                       subtitle: "Live vitals, streamed from the strap.",
+                       subtitle: {
+                           #if VIGIE_READ_ONLY
+                           "Vitals from the last backup."
+                           #else
+                           "Live vitals, streamed from the strap."
+                           #endif
+                       }(),
                        // PERF (scroll): lazy column — byte-identical layout (LazyVStack == eager VStack
                        // alignment/spacing/header); builds the trailing vitals/skin-temp/age sections on
                        // demand instead of all up-front.
@@ -58,6 +64,7 @@ struct HealthView: View {
 private struct HealthSectionsStack: View {
     var body: some View {
         VStack(alignment: .leading, spacing: NoopMetrics.sectionGap) {
+            #if !VIGIE_READ_ONLY
             // Manual "Sync now" + honest sync status (#364). Its own view so the ~1Hz HR stream
             // doesn't re-render it; depends on `live` (connection/backfill state) + `model`.
             SyncStatusSection()
@@ -65,6 +72,7 @@ private struct HealthSectionsStack: View {
             // so the ~1Hz HR stream re-renders only this subtree — the static
             // vitals grid below does not re-render on each HR tick.
             HeartRateSection()
+            #endif
             // Fitness Age (weekly, computed by IntelligenceEngine and read back from the
             // "fitness_age" metricSeries). Its own view depending only on `repo`/`profile`,
             // so the live HR stream never re-renders it.
@@ -111,10 +119,14 @@ private struct HealthFirstRunContent: View {
     var body: some View {
         if !hasLiveHR {
             VStack(alignment: .leading, spacing: NoopMetrics.sectionGap) {
+                #if !VIGIE_READ_ONLY
                 // Even with no history yet, a freshly-connected strap can be told to sync now (#364) —
                 // so the control is reachable before the screen has any data to show.
                 SyncStatusSection()
                 ComingSoon(what: "No biometrics yet. Import your WHOOP export (and Apple Health if you have it) in Data Sources to fill this in.")
+                #else
+                ComingSoon(what: "No biometrics yet. Refresh from your server to load the last backup.")
+                #endif
             }
         } else {
             HealthSectionsStack()
